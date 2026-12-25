@@ -34,8 +34,6 @@
 
 **合成した波形**です。回路（プルアップ抵抗、配線の容量、入力のしきい値）から計算しているので、おかしい所は 1 つだけで、原因がはっきりしています。`python make.py` で全部を作り直し、WireSkein が各ページの説明どおりに読めることを確かめます（`image` コマンドのある版の wireskein と numpy が要ります）。
 
-実機で取った記録は [wireskein-captures](https://github.com/open-embedded-probe/wireskein-captures) にあります。
-
 ## ライセンス
 
 MIT License（[LICENSE](LICENSE)）。画像と記録も、そのまま記事や教材に使えます。

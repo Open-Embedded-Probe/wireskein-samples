@@ -34,8 +34,6 @@ What a bus looks like when it works, and when it does not. Each sample has a pic
 
 They are **synthetic**: worked out from the circuit (the pull-up resistor, the wire's capacitance, an input's threshold), so each has exactly one thing wrong and the cause is known. `python make.py` makes them all again and checks that WireSkein reads each as its page says. (It needs numpy and a wireskein with the `image` command.)
 
-Recordings of real hardware are in [wireskein-captures](https://github.com/open-embedded-probe/wireskein-captures).
-
 ## License
 
 MIT License ([LICENSE](LICENSE)). The pictures and the recordings too: use them in an article or a lesson as they are.
