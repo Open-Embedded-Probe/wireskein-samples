@@ -1,10 +1,10 @@
 # UART: the speed is a little off
 
-[日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md)
 
-[![UART: the speed is a little off](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/uart-baud/uart-baud.wireskein)
+[![UART: the speed is a little off](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-baud/uart-baud.wireskein)
 
-[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/uart-baud/uart-baud.wireskein) ・ [uart-baud.wireskein](uart-baud.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
+[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-baud/uart-baud.wireskein) ・ [uart-baud.wireskein](uart-baud.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
 The text of [the normal line](../uart-clean/), sent by a board whose clock runs 6 % slow: about 108300 baud, where both sides are set to 115200. WireSkein measures the speed from the line, so it reads the text. A receiver set to 115200 does not:
 

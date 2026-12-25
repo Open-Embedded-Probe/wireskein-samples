@@ -1,0 +1,4 @@
+# GitHub Pages (https://open-embedded-probe.github.io/wireskein-samples/): the pages as they are, from main's root
+title: WireSkein samples
+description: Sample waveforms, explained
+exclude: [make.py, __pycache__]

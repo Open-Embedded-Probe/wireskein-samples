@@ -1,10 +1,10 @@
 # UART: 正常なテキスト
 
-[English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md)
 
-[![UART: 正常なテキスト](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/uart-clean/uart-clean.wireskein)
+[![UART: 正常なテキスト](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-clean/uart-clean.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/uart-clean/uart-clean.wireskein) ・ [uart-clean.wireskein](uart-clean.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-clean/uart-clean.wireskein) ・ [uart-clean.wireskein](uart-clean.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 ボードが 115200 ボー、データ 8 ビット、パリティなし、ストップ 1 ビット（8N1）で、2 行のテキストを出しています。ほかの UART のサンプルは、これと同じテキストのどこか 1 か所がおかしくなったものです。見比べてください。
 

@@ -1,10 +1,10 @@
 # I2C: nobody answers the address
 
-[日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md)
 
-[![I2C: nobody answers the address](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-nak/i2c-nak.wireskein)
+[![I2C: nobody answers the address](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-nak/i2c-nak.wireskein)
 
-[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-nak/i2c-nak.wireskein) ・ [i2c-nak.wireskein](i2c-nak.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
+[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-nak/i2c-nak.wireskein) ・ [i2c-nak.wireskein](i2c-nak.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
 The master calls 0x48 three times and nobody answers. This is the most common I2C trouble, and the waveform is electrically fine.
 

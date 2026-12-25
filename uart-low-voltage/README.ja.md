@@ -1,10 +1,10 @@
 # UART: 電圧が入力に足りない
 
-[English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md)
 
-[![UART: 電圧が入力に足りない](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/uart-low-voltage/uart-low-voltage.wireskein)
+[![UART: 電圧が入力に足りない](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-low-voltage/uart-low-voltage.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/uart-low-voltage/uart-low-voltage.wireskein) ・ [uart-low-voltage.wireskein](uart-low-voltage.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-low-voltage/uart-low-voltage.wireskein) ・ [uart-low-voltage.wireskein](uart-low-voltage.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 [正常なテキスト](../uart-clean/README.ja.md)と同じ内容を、1.8 V で動く部品が、3.3 V のロジック入力へ送っています。入力は 2.0 V 以上を High と読みますが、そこまで上がりません。そのため**ロジックの線は動かず**、何も送られていないように見えます。
 

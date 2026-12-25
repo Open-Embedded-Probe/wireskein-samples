@@ -1,10 +1,10 @@
 # I2C: spikes from a neighbouring wire
 
-[日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md)
 
-[![I2C: spikes from a neighbouring wire](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-spikes/i2c-spikes.wireskein)
+[![I2C: spikes from a neighbouring wire](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-spikes/i2c-spikes.wireskein)
 
-[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-spikes/i2c-spikes.wireskein) ・ [i2c-spikes.wireskein](i2c-spikes.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
+[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-spikes/i2c-spikes.wireskein) ・ [i2c-spikes.wireskein](i2c-spikes.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
 The same exchange as [a normal read](../i2c-clean/), beside a wire whose fast edges leak into SCL and SDA. 14 spikes of about 0.1 µs are on the lines.
 

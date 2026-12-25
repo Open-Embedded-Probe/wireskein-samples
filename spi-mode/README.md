@@ -1,10 +1,10 @@
 # SPI: the wrong mode
 
-[日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md)
 
-[![SPI: the wrong mode](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/spi-mode/spi-mode.wireskein)
+[![SPI: the wrong mode](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-mode/spi-mode.wireskein)
 
-[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/spi-mode/spi-mode.wireskein) ・ [spi-mode.wireskein](spi-mode.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
+[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-mode/spi-mode.wireskein) ・ [spi-mode.wireskein](spi-mode.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
 The master of [the normal sample](../spi-clean/) set to mode 1, with the same chip, which knows modes 0 and 3. The chip never answers: MISO stays high.
 

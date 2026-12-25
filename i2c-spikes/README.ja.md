@@ -1,10 +1,10 @@
 # I2C: 隣の線から入ったスパイク
 
-[English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md)
 
-[![I2C: 隣の線から入ったスパイク](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-spikes/i2c-spikes.wireskein)
+[![I2C: 隣の線から入ったスパイク](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-spikes/i2c-spikes.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-spikes/i2c-spikes.wireskein) ・ [i2c-spikes.wireskein](i2c-spikes.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-spikes/i2c-spikes.wireskein) ・ [i2c-spikes.wireskein](i2c-spikes.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 [正常な読み出し](../i2c-clean/README.ja.md)と同じやり取りですが、隣の線の速い変化が SCL と SDA に漏れています。約 0.1 µs のスパイクが 14 個あります。
 

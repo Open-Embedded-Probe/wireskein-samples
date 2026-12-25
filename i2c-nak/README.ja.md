@@ -1,10 +1,10 @@
 # I2C: アドレスに誰も応えない
 
-[English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md)
 
-[![I2C: アドレスに誰も応えない](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-nak/i2c-nak.wireskein)
+[![I2C: アドレスに誰も応えない](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-nak/i2c-nak.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-nak/i2c-nak.wireskein) ・ [i2c-nak.wireskein](i2c-nak.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-nak/i2c-nak.wireskein) ・ [i2c-nak.wireskein](i2c-nak.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 マスターが 0x48 を 3 回呼んでいますが、誰も応えません。I2C でいちばん多いトラブルです。波形は電気的には正常です。
 

@@ -1,10 +1,10 @@
 # I2C: 正常な読み出し
 
-[English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md)
 
-[![I2C: 正常な読み出し](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-clean/i2c-clean.wireskein)
+[![I2C: 正常な読み出し](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-clean/i2c-clean.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-clean/i2c-clean.wireskein) ・ [i2c-clean.wireskein](i2c-clean.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-clean/i2c-clean.wireskein) ・ [i2c-clean.wireskein](i2c-clean.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 温度センサー LM75（アドレス 0x48）から、100 kHz で温度を読んでいます。ほかの I2C のサンプルは、これと同じやり取りのどこか 1 か所がおかしくなったものです。見比べてください。
 

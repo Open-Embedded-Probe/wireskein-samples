@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{% if page.path contains '.ja.' %}ja{% else %}en{% endif %}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+{{ content }}
+      <hr>
+      <p><a href="https://github.com/open-embedded-probe/wireskein-samples">GitHub</a></p>
+    </div>
+  </body>
+</html>

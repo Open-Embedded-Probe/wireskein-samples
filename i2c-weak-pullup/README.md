@@ -1,10 +1,10 @@
 # I2C: the pull-up is too weak
 
-[日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md)
 
-[![I2C: the pull-up is too weak](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-weak-pullup/i2c-weak-pullup.wireskein)
+[![I2C: the pull-up is too weak](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-weak-pullup/i2c-weak-pullup.wireskein)
 
-[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-weak-pullup/i2c-weak-pullup.wireskein) ・ [i2c-weak-pullup.wireskein](i2c-weak-pullup.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
+[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-weak-pullup/i2c-weak-pullup.wireskein) ・ [i2c-weak-pullup.wireskein](i2c-weak-pullup.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
 The same exchange as [a normal read](../i2c-clean/), with 47 kΩ pull-ups where 4.7 kΩ would be right. It still works here, with little to spare.
 

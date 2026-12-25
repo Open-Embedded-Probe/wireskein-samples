@@ -1,10 +1,10 @@
 # SPI: フラッシュメモリの読み書き
 
-[English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md)
 
-[![SPI: フラッシュメモリの読み書き](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/spi-clean/spi-clean.wireskein)
+[![SPI: フラッシュメモリの読み書き](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-clean/spi-clean.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/spi-clean/spi-clean.wireskein) ・ [spi-clean.wireskein](spi-clean.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-clean/spi-clean.wireskein) ・ [spi-clean.wireskein](spi-clean.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 SPI のフラッシュメモリを、1 MHz、モード 0 で使っています。マスターは、部品の ID を聞き（`9F`）、書き込みを許可し（`06`）、16 バイトを書いて（`02`）、読み戻します（`03`）。ほかの SPI のサンプルは、これと同じマスターと部品の、どこか 1 か所がおかしくなったものです。見比べてください。
 

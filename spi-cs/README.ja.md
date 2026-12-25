@@ -1,10 +1,10 @@
 # SPI: 1 バイトごとに CS を戻している
 
-[English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md)
 
-[![SPI: 1 バイトごとに CS を戻している](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/spi-cs/spi-cs.wireskein)
+[![SPI: 1 バイトごとに CS を戻している](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-cs/spi-cs.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/spi-cs/spi-cs.wireskein) ・ [spi-cs.wireskein](spi-cs.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-cs/spi-cs.wireskein) ・ [spi-cs.wireskein](spi-cs.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 [正常なサンプル](../spi-clean/README.ja.md)と同じバイト列ですが、マスターが 1 バイトごとに CS を High に戻しています。CS が上がると、コマンドはそこで終わりです。部品から見ると、`9F` だけで終わり、次に `00` という別のコマンドが来て、また `00` が来ています。答えるところまで進まないので、MISO は High のままです。
 

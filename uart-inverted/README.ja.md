@@ -1,10 +1,10 @@
 # UART: 上下が逆
 
-[English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md)
 
-[![UART: 上下が逆](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/uart-inverted/uart-inverted.wireskein)
+[![UART: 上下が逆](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-inverted/uart-inverted.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/uart-inverted/uart-inverted.wireskein) ・ [uart-inverted.wireskein](uart-inverted.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-inverted/uart-inverted.wireskein) ・ [uart-inverted.wireskein](uart-inverted.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 [正常なテキスト](../uart-clean/README.ja.md)と同じ内容ですが、High と Low がすべて逆です。何もないときが Low で、1 が Low です。WireSkein は、バイトの間の休みから線の向きを判断して読みます。一般的な UART の入力では、意味のない文字になるか、何も受け取れません。
 

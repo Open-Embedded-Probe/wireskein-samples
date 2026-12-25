@@ -1,10 +1,10 @@
 # UART: upside down
 
-[日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md)
 
-[![UART: upside down](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/uart-inverted/uart-inverted.wireskein)
+[![UART: upside down](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-inverted/uart-inverted.wireskein)
 
-[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/uart-inverted/uart-inverted.wireskein) ・ [uart-inverted.wireskein](uart-inverted.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
+[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-inverted/uart-inverted.wireskein) ・ [uart-inverted.wireskein](uart-inverted.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
 The text of [the normal line](../uart-clean/) with every level turned over: the line rests low, and ones are low. WireSkein tells from the rest between the bytes which way up a line is, and reads it. A usual UART input sees rubbish, or nothing at all:
 

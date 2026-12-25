@@ -1,10 +1,10 @@
 # UART: 速度が少しずれている
 
-[English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md)
 
-[![UART: 速度が少しずれている](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/uart-baud/uart-baud.wireskein)
+[![UART: 速度が少しずれている](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-baud/uart-baud.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/uart-baud/uart-baud.wireskein) ・ [uart-baud.wireskein](uart-baud.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-baud/uart-baud.wireskein) ・ [uart-baud.wireskein](uart-baud.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 [正常なテキスト](../uart-clean/README.ja.md)と同じ内容ですが、送り側のクロックが 6 % 遅くなっています。両方とも 115200 に設定したつもりで、実際は約 108300 ボーです。WireSkein は線から速度を測るので読めますが、115200 で受ける側は次のようになります。
 

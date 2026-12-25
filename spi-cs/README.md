@@ -1,10 +1,10 @@
 # SPI: CS let go after every byte
 
-[日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md)
 
-[![SPI: CS let go after every byte](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/spi-cs/spi-cs.wireskein)
+[![SPI: CS let go after every byte](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-cs/spi-cs.wireskein)
 
-[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/spi-cs/spi-cs.wireskein) ・ [spi-cs.wireskein](spi-cs.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
+[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-cs/spi-cs.wireskein) ・ [spi-cs.wireskein](spi-cs.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
 The same bytes as in [the normal sample](../spi-clean/), but the master lets CS go after each one. A rising CS ends the command. So the chip sees `9F` and nothing more, then `00`, a command of its own, and again `00`. It never gets to the point where it would answer, and MISO stays high.
 

@@ -1,10 +1,10 @@
 # SPI: モードが違う
 
-[English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md)
 
-[![SPI: モードが違う](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/spi-mode/spi-mode.wireskein)
+[![SPI: モードが違う](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-mode/spi-mode.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/spi-mode/spi-mode.wireskein) ・ [spi-mode.wireskein](spi-mode.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-mode/spi-mode.wireskein) ・ [spi-mode.wireskein](spi-mode.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 [正常なサンプル](../spi-clean/README.ja.md)のマスターを、モード 1 に設定したものです。部品は同じで、モード 0 と 3 だけに対応しています。部品は何も答えず、MISO は High のままです。
 
