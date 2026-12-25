@@ -14,6 +14,7 @@
 - The temperature is `0x5E6D`. By the data sheet's formula, −45 + 175 × 0x5E6D ÷ 65535 = **19.55 °C**.
 - The humidity is `0xA376`: 100 × 0xA376 ÷ 65535 = **63.85 %**. The microcontroller's program printed the same values.
 - The third byte, `0xFC`, and the sixth, `0x0D`, are a CRC-8 (polynomial 0x31, starting at 0xFF) of the two bytes before each. If it matches, nothing was damaged on the way.
+- SDA has three thin highs of about 1 µs (at 232, 412 and 592 µs), each just after an ACK: **the moment the line passes from the controller to the sensor**, neither pulling it down. SCL is low then, so nothing is misread.
 - The NAK after the last byte is normal: the controller says it needs no more.
 
 ## When the value looks wrong
