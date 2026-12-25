@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="132" viewBox="0 0 1000 132" role="img">
+<title>i2c-bouncing-edges.wireskein: 96.6000 µs .. 97.1000 µs</title>
+<style>text{font-family:system-ui,-apple-system,'Segoe UI','Noto Sans JP','Yu Gothic UI',Meiryo,sans-serif;white-space:pre}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans Mono CJK JP',monospace}.f0{fill:#fbfbfc}.s0{stroke:#fbfbfc}.f1{fill:#f1f3f6}.s1{stroke:#f1f3f6}.f2{fill:#dce0e6}.s2{stroke:#dce0e6}.f3{fill:#1d222b}.s3{stroke:#1d222b}.f4{fill:#6a7280}.s4{stroke:#6a7280}.f5{fill:#1d6fd6}.s5{stroke:#1d6fd6}.f6{fill:#c27a00}.s6{stroke:#c27a00}.f7{fill:#d02fa8}.s7{stroke:#d02fa8}.f8{fill:#008eb0}.s8{stroke:#008eb0}.f9{fill:#c86a00}.s9{stroke:#c86a00}.f10{fill:#c9dcf2}.s10{stroke:#c9dcf2}.f11{fill:#f3e1a6}.s11{stroke:#f3e1a6}.f12{fill:#f6c699}.s12{stroke:#f6c699}.f13{fill:#f2aeb3}.s13{stroke:#f2aeb3}.f14{fill:#c8c8d0}.s14{stroke:#c8c8d0}.f15{fill:#101010}.s15{stroke:#101010}.f16{fill:#1e8e3e}.s16{stroke:#1e8e3e}.f17{fill:#d02424}.s17{stroke:#d02424}.f18{fill:#e3b341}.s18{stroke:#e3b341}.f19{fill:#f07a3a}.s19{stroke:#f07a3a}.f20{fill:#e39a2a}.s20{stroke:#e39a2a}.f21{fill:#6a4fd0}.s21{stroke:#6a4fd0}@media (prefers-color-scheme:dark){.f0{fill:#15171c}.s0{stroke:#15171c}.f1{fill:#1a1d23}.s1{stroke:#1a1d23}.f2{fill:#2a2e36}.s2{stroke:#2a2e36}.f3{fill:#dde1e8}.s3{stroke:#dde1e8}.f4{fill:#8a93a3}.s4{stroke:#8a93a3}.f5{fill:#6cb4ff}.s5{stroke:#6cb4ff}.f6{fill:#ffd14a}.s6{stroke:#ffd14a}.f7{fill:#ff6bd6}.s7{stroke:#ff6bd6}.f8{fill:#5fe3ff}.s8{stroke:#5fe3ff}.f9{fill:#f2a63b}.s9{stroke:#f2a63b}.f10{fill:#2f5d8c}.s10{stroke:#2f5d8c}.f11{fill:#8a6d1f}.s11{stroke:#8a6d1f}.f12{fill:#a0561a}.s12{stroke:#a0561a}.f13{fill:#b0303a}.s13{stroke:#b0303a}.f14{fill:#5a5a66}.s14{stroke:#5a5a66}.f15{fill:#ffffff}.s15{stroke:#ffffff}.f16{fill:#3fb950}.s16{stroke:#3fb950}.f17{fill:#f04a4a}.s17{stroke:#f04a4a}.f18{fill:#e3b341}.s18{stroke:#e3b341}.f19{fill:#f07a3a}.s19{stroke:#f07a3a}.f20{fill:#e39a2a}.s20{stroke:#e39a2a}.f21{fill:#a48cf5}.s21{stroke:#a48cf5}}</style>
+<rect class="f0" width="100%" height="100%"/>
+<path class="f4" d="M85.98 15H86.98V22H85.98Z"/>
+<path class="f2" fill-opacity="0.6" d="M85.98 24H86.98V132H85.98Z"/>
+<path class="f4" d="M104.25 19H105.25V22H104.25ZM122.52 19H123.52V22H122.52ZM140.79 19H141.79V22H140.79ZM159.06 19H160.06V22H159.06ZM177.33 15H178.33V22H177.33Z"/>
+<path class="f2" fill-opacity="0.6" d="M177.33 24H178.33V132H177.33Z"/>
+<path class="f4" d="M195.6 19H196.6V22H195.6ZM213.87 19H214.87V22H213.87ZM232.14 19H233.14V22H232.14ZM250.41 19H251.41V22H250.41ZM268.68 15H269.68V22H268.68Z"/>
+<path class="f2" fill-opacity="0.6" d="M268.68 24H269.68V132H268.68Z"/>
+<path class="f4" d="M286.95 19H287.95V22H286.95ZM305.22 19H306.22V22H305.22ZM323.5 19H324.5V22H323.5ZM341.77 19H342.77V22H341.77ZM360.04 15H361.04V22H360.04Z"/>
+<path class="f2" fill-opacity="0.6" d="M360.04 24H361.04V132H360.04Z"/>
+<path class="f4" d="M378.31 19H379.31V22H378.31ZM396.58 19H397.58V22H396.58ZM414.85 19H415.85V22H414.85ZM433.12 19H434.12V22H433.12ZM451.39 15H452.39V22H451.39Z"/>
+<path class="f2" fill-opacity="0.6" d="M451.39 24H452.39V132H451.39Z"/>
+<path class="f4" d="M469.66 19H470.66V22H469.66ZM487.93 19H488.93V22H487.93ZM506.2 19H507.2V22H506.2ZM524.47 19H525.47V22H524.47ZM542.74 15H543.74V22H542.74Z"/>
+<path class="f2" fill-opacity="0.6" d="M542.74 24H543.74V132H542.74Z"/>
+<path class="f4" d="M561.01 19H562.01V22H561.01ZM579.28 19H580.28V22H579.28ZM597.55 19H598.55V22H597.55ZM615.82 19H616.82V22H615.82ZM634.09 15H635.09V22H634.09Z"/>
+<path class="f2" fill-opacity="0.6" d="M634.09 24H635.09V132H634.09Z"/>
+<path class="f4" d="M652.36 19H653.36V22H652.36ZM670.63 19H671.63V22H670.63ZM688.9 19H689.9V22H688.9ZM707.17 19H708.17V22H707.17ZM725.44 15H726.44V22H725.44Z"/>
+<path class="f2" fill-opacity="0.6" d="M725.44 24H726.44V132H725.44Z"/>
+<path class="f4" d="M743.71 19H744.71V22H743.71ZM761.98 19H762.98V22H761.98ZM780.26 19H781.26V22H780.26ZM798.53 19H799.53V22H798.53ZM816.8 15H817.8V22H816.8Z"/>
+<path class="f2" fill-opacity="0.6" d="M816.8 24H817.8V132H816.8Z"/>
+<path class="f4" d="M835.07 19H836.07V22H835.07ZM853.34 19H854.34V22H853.34ZM871.61 19H872.61V22H871.61ZM889.88 19H890.88V22H889.88ZM908.15 15H909.15V22H908.15Z"/>
+<path class="f2" fill-opacity="0.6" d="M908.15 24H909.15V132H908.15Z"/>
+<path class="f4" d="M926.42 19H927.42V22H926.42ZM944.69 19H945.69V22H944.69ZM962.96 19H963.96V22H962.96ZM981.23 19H982.23V22H981.23ZM999.5 15H1000V22H999.5Z"/>
+<path class="f2" fill-opacity="0.6" d="M999.5 24H1000V132H999.5Z"/>
+<path fill="#4ea8de" d="M3 28H6V48H3ZM86.48 47.25H506.7V48.75H86.48ZM506.2 27.25H507.3V48.75H506.2ZM506.7 27.25H524.97V28.75H506.7ZM524.47 27.25H525.57V48.75H524.47ZM524.97 47.25H543.24V48.75H524.97ZM542.74 27.25H543.84V48.75H542.74ZM543.24 27.25H579.78V28.75H543.24ZM579.28 27.25H580.38V48.75H579.28ZM579.78 47.25H598.05V48.75H579.78ZM597.55 27.25H598.65V48.75H597.55ZM598.05 27.25H744.21V28.75H598.05ZM744.21 27.25H1000V28.75H744.21Z"/>
+<path class="f3" d="M598 34H599V35H598ZM597 35H600V36H597ZM596 36H601V37H596ZM598 37H599V42H598Z"/>
+<path class="f1" d="M0 52H1000V80H0Z"/>
+<path fill="#6cc04a" d="M3 56H6V76H3ZM86.48 75.25H598.05V76.75H86.48ZM598.05 75.25H744.21V76.75H598.05ZM744.21 75.25H1000V76.75H744.21Z"/>
+<path class="f18" d="M3.5 88.5H10.5V95.5H3.5Z"/>
+<path class="f10" d="M86.48 81.5H1000V102.5H86.48Z"/>
+<path class="f3" fill-opacity="0.35" d="M86.48 81.5H87.48V102.5H86.48Z"/>
+<path class="f10" d="M582.55 105.5H613.55V126.5H582.55Z"/>
+<path class="f3" fill-opacity="0.35" d="M582.55 105.5H583.55V126.5H582.55Z"/>
+<path class="f2" d="M85.98 24H86.98V132H85.98Z"/>
+<svg x="86.48" y="0" width="913.52" height="132" viewBox="86.48 0 913.52 132">
+<text x="89.48" y="12.5" font-size="10.5" class="m f4">96600 ns</text>
+<text x="180.83" y="12.5" font-size="10.5" class="m f4">96650 ns</text>
+<text x="272.18" y="12.5" font-size="10.5" class="m f4">96700 ns</text>
+<text x="363.54" y="12.5" font-size="10.5" class="m f4">96750 ns</text>
+<text x="454.89" y="12.5" font-size="10.5" class="m f4">96800 ns</text>
+<text x="546.24" y="12.5" font-size="10.5" class="m f4">96850 ns</text>
+<text x="637.59" y="12.5" font-size="10.5" class="m f4">96900 ns</text>
+<text x="728.94" y="12.5" font-size="10.5" class="m f4">96950 ns</text>
+<text x="820.3" y="12.5" font-size="10.5" class="m f4">97000 ns</text>
+<text x="911.65" y="12.5" font-size="10.5" class="m f4">97050 ns</text>
+</svg>
+<svg x="0" y="24" width="84.48" height="108" viewBox="0 24 84.48 108">
+<text x="10" y="42.38" font-size="12.5" class="f3">SCL<tspan dx="4" font-size="11" class="f4">(I2C?)</tspan></text>
+<text x="10" y="70.38" font-size="12.5" class="f3">SDA<tspan dx="4" font-size="11" class="f4">(I2C?)</tspan></text>
+<text x="14" y="95.85" font-size="11" class="f4">I2C</text>
+</svg>
+<svg x="86.48" y="24" width="913.52" height="108" viewBox="86.48 24 913.52 108">
+<text x="543.24" y="95.85" font-size="11" text-anchor="middle" class="m f3">W 0x42 NAK</text>
+</svg>
+<svg x="0" y="24" width="84.48" height="108" viewBox="0 24 84.48 108">
+<text x="14" y="119.85" font-size="11" class="f4">  bits</text>
+</svg>
+<svg x="86.48" y="24" width="913.52" height="108" viewBox="86.48 24 913.52 108">
+<text x="598.05" y="119.85" font-size="11" text-anchor="middle" class="m f3">0</text>
+</svg>
+</svg>

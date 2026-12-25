@@ -9,8 +9,10 @@ What a bus looks like when it works, and when it does not. Each sample has a pic
 | What you see | Sample | |
 |---|---|---|
 | (how it should look) | [I2C: a normal read](i2c-clean/) | [<img src="i2c-clean/picture.svg" width="360" alt="">](i2c-clean/) |
+| (how it should look, real hardware) | [I2C: a real temperature and humidity sensor](i2c-sensor/) | [<img src="i2c-sensor/picture.svg" width="360" alt="">](i2c-sensor/) |
 | Works at 100 kHz, fails at 400 kHz; the rises are slow curves | [I2C: the pull-up is too weak](i2c-weak-pullup/) | [<img src="i2c-weak-pullup/picture.svg" width="360" alt="">](i2c-weak-pullup/) |
 | Fails now and then; thin lines where nothing should change | [I2C: spikes from a neighbouring wire](i2c-spikes/) | [<img src="i2c-spikes/picture.svg" width="360" alt="">](i2c-spikes/) |
+| The bus works, but clocks show that should not be there, or the software misreads it (real hardware) | [I2C: bouncing edges show clocks that are not there](i2c-bouncing-edges/) | [<img src="i2c-bouncing-edges/picture.svg" width="360" alt="">](i2c-bouncing-edges/) |
 | The device is not found; every call ends in NAK | [I2C: nobody answers the address](i2c-nak/) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/) |
 
 ## UART
@@ -32,7 +34,9 @@ What a bus looks like when it works, and when it does not. Each sample has a pic
 
 ## About the samples
 
-They are **synthetic**: worked out from the circuit (the pull-up resistor, the wire's capacitance, an input's threshold), so each has exactly one thing wrong and the cause is known. `python make.py` makes them all again and checks that WireSkein reads each as its page says. (It needs numpy and a wireskein with the `image` command.)
+Most are **synthetic**: worked out from the circuit (the pull-up resistor, the wire's capacitance, an input's threshold), so each has exactly one thing wrong and the cause is known. Those marked "real hardware" are **cut out of recordings of real devices**, with what was used and how on their pages.
+
+`python make.py` makes the synthetic recordings and every picture again, and checks that WireSkein reads each as its page says. (It needs numpy and a wireskein with the `image` command.)
 
 ## License
 

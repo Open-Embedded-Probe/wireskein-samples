@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="132" viewBox="0 0 1000 132" role="img">
+<title>i2c-bouncing-edges.wireskein: 0 s .. 160.0000 µs</title>
+<style>text{font-family:system-ui,-apple-system,'Segoe UI','Noto Sans JP','Yu Gothic UI',Meiryo,sans-serif;white-space:pre}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans Mono CJK JP',monospace}.f0{fill:#fbfbfc}.s0{stroke:#fbfbfc}.f1{fill:#f1f3f6}.s1{stroke:#f1f3f6}.f2{fill:#dce0e6}.s2{stroke:#dce0e6}.f3{fill:#1d222b}.s3{stroke:#1d222b}.f4{fill:#6a7280}.s4{stroke:#6a7280}.f5{fill:#1d6fd6}.s5{stroke:#1d6fd6}.f6{fill:#c27a00}.s6{stroke:#c27a00}.f7{fill:#d02fa8}.s7{stroke:#d02fa8}.f8{fill:#008eb0}.s8{stroke:#008eb0}.f9{fill:#c86a00}.s9{stroke:#c86a00}.f10{fill:#c9dcf2}.s10{stroke:#c9dcf2}.f11{fill:#f3e1a6}.s11{stroke:#f3e1a6}.f12{fill:#f6c699}.s12{stroke:#f6c699}.f13{fill:#f2aeb3}.s13{stroke:#f2aeb3}.f14{fill:#c8c8d0}.s14{stroke:#c8c8d0}.f15{fill:#101010}.s15{stroke:#101010}.f16{fill:#1e8e3e}.s16{stroke:#1e8e3e}.f17{fill:#d02424}.s17{stroke:#d02424}.f18{fill:#e3b341}.s18{stroke:#e3b341}.f19{fill:#f07a3a}.s19{stroke:#f07a3a}.f20{fill:#e39a2a}.s20{stroke:#e39a2a}.f21{fill:#6a4fd0}.s21{stroke:#6a4fd0}@media (prefers-color-scheme:dark){.f0{fill:#15171c}.s0{stroke:#15171c}.f1{fill:#1a1d23}.s1{stroke:#1a1d23}.f2{fill:#2a2e36}.s2{stroke:#2a2e36}.f3{fill:#dde1e8}.s3{stroke:#dde1e8}.f4{fill:#8a93a3}.s4{stroke:#8a93a3}.f5{fill:#6cb4ff}.s5{stroke:#6cb4ff}.f6{fill:#ffd14a}.s6{stroke:#ffd14a}.f7{fill:#ff6bd6}.s7{stroke:#ff6bd6}.f8{fill:#5fe3ff}.s8{stroke:#5fe3ff}.f9{fill:#f2a63b}.s9{stroke:#f2a63b}.f10{fill:#2f5d8c}.s10{stroke:#2f5d8c}.f11{fill:#8a6d1f}.s11{stroke:#8a6d1f}.f12{fill:#a0561a}.s12{stroke:#a0561a}.f13{fill:#b0303a}.s13{stroke:#b0303a}.f14{fill:#5a5a66}.s14{stroke:#5a5a66}.f15{fill:#ffffff}.s15{stroke:#ffffff}.f16{fill:#3fb950}.s16{stroke:#3fb950}.f17{fill:#f04a4a}.s17{stroke:#f04a4a}.f18{fill:#e3b341}.s18{stroke:#e3b341}.f19{fill:#f07a3a}.s19{stroke:#f07a3a}.f20{fill:#e39a2a}.s20{stroke:#e39a2a}.f21{fill:#a48cf5}.s21{stroke:#a48cf5}}</style>
+<rect class="f0" width="100%" height="100%"/>
+<path class="f4" d="M85.98 15H86.98V22H85.98Z"/>
+<path class="f2" fill-opacity="0.6" d="M85.98 24H86.98V132H85.98Z"/>
+<path class="f4" d="M108.82 19H109.82V22H108.82ZM131.66 19H132.66V22H131.66ZM154.49 19H155.49V22H154.49ZM177.33 19H178.33V22H177.33ZM200.17 15H201.17V22H200.17Z"/>
+<path class="f2" fill-opacity="0.6" d="M200.17 24H201.17V132H200.17Z"/>
+<path class="f4" d="M223.01 19H224.01V22H223.01ZM245.85 19H246.85V22H245.85ZM268.68 19H269.68V22H268.68ZM291.52 19H292.52V22H291.52ZM314.36 15H315.36V22H314.36Z"/>
+<path class="f2" fill-opacity="0.6" d="M314.36 24H315.36V132H314.36Z"/>
+<path class="f4" d="M337.2 19H338.2V22H337.2ZM360.04 19H361.04V22H360.04ZM382.87 19H383.87V22H382.87ZM405.71 19H406.71V22H405.71ZM428.55 15H429.55V22H428.55Z"/>
+<path class="f2" fill-opacity="0.6" d="M428.55 24H429.55V132H428.55Z"/>
+<path class="f4" d="M451.39 19H452.39V22H451.39ZM474.23 19H475.23V22H474.23ZM497.06 19H498.06V22H497.06ZM519.9 19H520.9V22H519.9ZM542.74 15H543.74V22H542.74Z"/>
+<path class="f2" fill-opacity="0.6" d="M542.74 24H543.74V132H542.74Z"/>
+<path class="f4" d="M565.58 19H566.58V22H565.58ZM588.42 19H589.42V22H588.42ZM611.25 19H612.25V22H611.25ZM634.09 19H635.09V22H634.09ZM656.93 15H657.93V22H656.93Z"/>
+<path class="f2" fill-opacity="0.6" d="M656.93 24H657.93V132H656.93Z"/>
+<path class="f4" d="M679.77 19H680.77V22H679.77ZM702.61 19H703.61V22H702.61ZM725.44 19H726.44V22H725.44ZM748.28 19H749.28V22H748.28ZM771.12 15H772.12V22H771.12Z"/>
+<path class="f2" fill-opacity="0.6" d="M771.12 24H772.12V132H771.12Z"/>
+<path class="f4" d="M793.96 19H794.96V22H793.96ZM816.8 19H817.8V22H816.8ZM839.63 19H840.63V22H839.63ZM862.47 19H863.47V22H862.47ZM885.31 15H886.31V22H885.31Z"/>
+<path class="f2" fill-opacity="0.6" d="M885.31 24H886.31V132H885.31Z"/>
+<path class="f4" d="M908.15 19H909.15V22H908.15ZM930.99 19H931.99V22H930.99ZM953.82 19H954.82V22H953.82ZM976.66 19H977.66V22H976.66ZM999.5 15H1000V22H999.5Z"/>
+<path class="f2" fill-opacity="0.6" d="M999.5 24H1000V132H999.5Z"/>
+<path fill="#4ea8de" d="M3 28H6V48H3ZM86.48 27.25H225.16V28.75H86.48ZM224.66 27.25H225.76V48.75H224.66ZM225.16 47.25H281.57V48.75H225.16ZM281.07 27.25H282.17V48.75H281.07ZM281.57 27.25H309.26V28.75H281.57ZM308.76 27.25H309.86V48.75H308.76ZM309.26 47.25H341.24V48.75H309.26ZM340.74 27.25H341.84V48.75H340.74ZM341.24 27.25H368.99V28.75H341.24ZM368.49 27.25H369.59V48.75H368.49ZM368.99 47.25H400.9V48.75H368.99ZM400.4 27.25H401.5V48.75H400.4ZM400.9 27.25H428.65V28.75H400.9ZM428.15 27.25H429.25V48.75H428.15ZM428.65 47.25H460.62V48.75H428.65ZM460.12 27.25H461.22V48.75H460.12ZM460.62 27.25H488.31V28.75H460.62ZM487.81 27.25H488.91V48.75H487.81ZM488.31 47.25H520.29V48.75H488.31ZM519.79 27.25H520.89V48.75H519.79ZM520.29 27.25H547.98V28.75H520.29ZM547.48 27.25H548.58V48.75H547.48ZM547.98 47.25H579.9V48.75H547.98ZM579.4 27.25H580.5V48.75H579.4ZM579.9 27.25H607.59V28.75H579.9ZM607.09 27.25H608.19V48.75H607.09ZM607.59 47.25H639.33V48.75H607.59ZM638.83 27.25H640.22V48.75H638.83ZM639.62 27.25H667.25V28.75H639.62ZM666.75 27.25H667.85V48.75H666.75ZM667.25 47.25H699.28V48.75H667.25ZM698.78 27.25H699.88V48.75H698.78ZM699.28 27.25H727.03V28.75H699.28ZM726.53 27.25H727.63V48.75H726.53ZM727.03 47.25H758.89V48.75H727.03ZM758.39 27.25H759.49V48.75H758.39ZM758.89 27.25H786.69V28.75H758.89ZM786.19 27.25H787.29V48.75H786.19ZM786.69 47.25H837.96V48.75H786.69ZM837.46 27.25H838.68V48.75H837.46ZM838.08 27.25H1000V28.75H838.08Z"/>
+<path class="f3" d="M282 34H283V35H282ZM281 35H284V36H281ZM280 36H285V37H280ZM282 37H283V42H282ZM341 34H342V35H341ZM340 35H343V36H340ZM339 36H344V37H339ZM341 37H342V42H341ZM401 34H402V35H401ZM400 35H403V36H400ZM399 36H404V37H399ZM401 37H402V42H401ZM461 34H462V35H461ZM460 35H463V36H460ZM459 36H464V37H459ZM461 37H462V42H461ZM520 34H521V35H520ZM519 35H522V36H519ZM518 36H523V37H518ZM520 37H521V42H520ZM580 34H581V35H580ZM579 35H582V36H579ZM578 36H583V37H578ZM580 37H581V42H580ZM640 34H641V35H640ZM639 35H642V36H639ZM638 36H643V37H638ZM640 37H641V42H640ZM699 34H700V35H699ZM698 35H701V36H698ZM697 36H702V37H697ZM699 37H700V42H699ZM759 34H760V35H759ZM758 35H761V36H758ZM757 36H762V37H757ZM759 37H760V42H759ZM838 34H839V35H838ZM837 35H840V36H837ZM836 36H841V37H836ZM838 37H839V42H838Z"/>
+<path class="f1" d="M0 52H1000V80H0Z"/>
+<path fill="#6cc04a" d="M3 56H6V76H3ZM86.48 55.25H196.33V56.75H86.48ZM195.83 55.25H196.93V76.75H195.83ZM196.33 75.25H253.08V76.75H196.33ZM252.58 55.25H253.68V76.75H252.58ZM253.08 55.25H311.32V56.75H253.08ZM310.82 55.25H311.92V76.75H310.82ZM311.32 75.25H553.17V76.75H311.32ZM552.67 55.25H553.77V76.75H552.67ZM553.17 55.25H609.58V56.75H553.17ZM609.08 55.25H610.18V76.75H609.08ZM609.58 75.25H732.28V76.75H609.58ZM731.78 55.25H732.88V76.75H731.78ZM732.28 55.25H805.76V56.75H732.28ZM805.26 55.25H806.36V76.75H805.26ZM805.76 75.25H868.74V76.75H805.76ZM868.24 55.25H869.34V76.75H868.24ZM868.74 55.25H1000V56.75H868.74Z"/>
+<path class="f18" d="M3.5 88.5H10.5V95.5H3.5Z"/>
+<path class="f10" d="M195.33 81.5H197.33V102.5H195.33ZM192.33 81.5H200.33V83.5H192.33ZM193.33 83.5H199.33V85.5H193.33ZM194.33 85.5H198.33V87.5H194.33ZM281.57 81.5H758.94V102.5H281.57Z"/>
+<path class="f3" fill-opacity="0.35" d="M281.57 81.5H282.57V102.5H281.57Z"/>
+<path class="f10" d="M867.74 81.5H869.74V102.5H867.74ZM864.74 81.5H872.74V83.5H864.74ZM865.74 83.5H871.74V85.5H865.74ZM866.74 85.5H870.74V87.5H866.74ZM266.07 105.5H297.07V126.5H266.07Z"/>
+<path class="f3" fill-opacity="0.35" d="M266.07 105.5H267.07V126.5H266.07Z"/>
+<path class="f10" d="M325.74 105.5H356.74V126.5H325.74Z"/>
+<path class="f3" fill-opacity="0.35" d="M325.74 105.5H326.74V126.5H325.74Z"/>
+<path class="f10" d="M385.4 105.5H416.4V126.5H385.4Z"/>
+<path class="f3" fill-opacity="0.35" d="M385.4 105.5H386.4V126.5H385.4Z"/>
+<path class="f10" d="M445.12 105.5H476.12V126.5H445.12Z"/>
+<path class="f3" fill-opacity="0.35" d="M445.12 105.5H446.12V126.5H445.12Z"/>
+<path class="f10" d="M504.79 105.5H535.79V126.5H504.79Z"/>
+<path class="f3" fill-opacity="0.35" d="M504.79 105.5H505.79V126.5H504.79Z"/>
+<path class="f10" d="M564.4 105.5H595.4V126.5H564.4Z"/>
+<path class="f3" fill-opacity="0.35" d="M564.4 105.5H565.4V126.5H564.4Z"/>
+<path class="f10" d="M624.12 105.5H655.12V126.5H624.12Z"/>
+<path class="f3" fill-opacity="0.35" d="M624.12 105.5H625.12V126.5H624.12Z"/>
+<path class="f10" d="M683.78 105.5H714.78V126.5H683.78Z"/>
+<path class="f3" fill-opacity="0.35" d="M683.78 105.5H684.78V126.5H683.78Z"/>
+<path class="f10" d="M743.39 105.5H774.39V126.5H743.39Z"/>
+<path class="f3" fill-opacity="0.35" d="M743.39 105.5H744.39V126.5H743.39Z"/>
+<path class="f2" d="M85.98 24H86.98V132H85.98Z"/>
+<svg x="86.48" y="0" width="913.52" height="132" viewBox="86.48 0 913.52 132">
+<text x="89.48" y="12.5" font-size="10.5" class="m f4">0 µs</text>
+<text x="203.67" y="12.5" font-size="10.5" class="m f4">20 µs</text>
+<text x="317.86" y="12.5" font-size="10.5" class="m f4">40 µs</text>
+<text x="432.05" y="12.5" font-size="10.5" class="m f4">60 µs</text>
+<text x="546.24" y="12.5" font-size="10.5" class="m f4">80 µs</text>
+<text x="660.43" y="12.5" font-size="10.5" class="m f4">100 µs</text>
+<text x="774.62" y="12.5" font-size="10.5" class="m f4">120 µs</text>
+<text x="888.81" y="12.5" font-size="10.5" class="m f4">140 µs</text>
+</svg>
+<svg x="0" y="24" width="84.48" height="108" viewBox="0 24 84.48 108">
+<text x="10" y="42.38" font-size="12.5" class="f3">SCL<tspan dx="4" font-size="11" class="f4">(I2C?)</tspan></text>
+<text x="10" y="70.38" font-size="12.5" class="f3">SDA<tspan dx="4" font-size="11" class="f4">(I2C?)</tspan></text>
+<text x="14" y="95.85" font-size="11" class="f4">I2C</text>
+</svg>
+<svg x="86.48" y="24" width="913.52" height="108" viewBox="86.48 24 913.52 108">
+<text x="183.64" y="95.85" font-size="11" text-anchor="middle" class="m f3">S</text>
+<text x="520.26" y="95.85" font-size="11" text-anchor="middle" class="m f3">W 0x42 NAK</text>
+<text x="881.43" y="95.85" font-size="11" text-anchor="middle" class="m f3">P</text>
+</svg>
+<svg x="0" y="24" width="84.48" height="108" viewBox="0 24 84.48 108">
+<text x="14" y="119.85" font-size="11" class="f4">  bits</text>
+</svg>
+<svg x="86.48" y="24" width="913.52" height="108" viewBox="86.48 24 913.52 108">
+<text x="281.57" y="119.85" font-size="11" text-anchor="middle" class="m f3">1</text>
+<text x="341.24" y="119.85" font-size="11" text-anchor="middle" class="m f3">0</text>
+<text x="400.9" y="119.85" font-size="11" text-anchor="middle" class="m f3">0</text>
+<text x="460.62" y="119.85" font-size="11" text-anchor="middle" class="m f3">0</text>
+<text x="520.29" y="119.85" font-size="11" text-anchor="middle" class="m f3">0</text>
+<text x="579.9" y="119.85" font-size="11" text-anchor="middle" class="m f3">1</text>
+<text x="639.62" y="119.85" font-size="11" text-anchor="middle" class="m f3">0</text>
+<text x="699.28" y="119.85" font-size="11" text-anchor="middle" class="m f3">0</text>
+<text x="758.89" y="119.85" font-size="11" text-anchor="middle" class="m f3">1</text>
+</svg>
+</svg>

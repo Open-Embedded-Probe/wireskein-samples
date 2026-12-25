@@ -9,8 +9,10 @@
 | 症状 | サンプル | |
 |---|---|---|
 | （正常な見本） | [I2C: 正常な読み出し](i2c-clean/README.ja.md) | [<img src="i2c-clean/picture.svg" width="360" alt="">](i2c-clean/README.ja.md) |
+| （正常な見本・実機） | [I2C: 本物の温湿度センサーの読み出し](i2c-sensor/README.ja.md) | [<img src="i2c-sensor/picture.svg" width="360" alt="">](i2c-sensor/README.ja.md) |
 | 100 kHz では動くが 400 kHz で失敗する。立ち上がりがゆっくり | [I2C: プルアップが弱い](i2c-weak-pullup/README.ja.md) | [<img src="i2c-weak-pullup/picture.svg" width="360" alt="">](i2c-weak-pullup/README.ja.md) |
 | ときどき失敗する。変わらないはずの所に細い線が出る | [I2C: 隣の線から入ったスパイク](i2c-spikes/README.ja.md) | [<img src="i2c-spikes/picture.svg" width="360" alt="">](i2c-spikes/README.ja.md) |
+| 通信はできているのに、余分なクロックが見える。ソフトが読み違える（実機） | [I2C: 縁がばたついて、余分なクロックが見える](i2c-bouncing-edges/README.ja.md) | [<img src="i2c-bouncing-edges/picture.svg" width="360" alt="">](i2c-bouncing-edges/README.ja.md) |
 | 部品が見つからない。呼ぶたびに NAK になる | [I2C: アドレスに誰も応えない](i2c-nak/README.ja.md) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/README.ja.md) |
 
 ## UART
@@ -32,7 +34,9 @@
 
 ## サンプルについて
 
-**合成した波形**です。回路（プルアップ抵抗、配線の容量、入力のしきい値）から計算しているので、おかしい所は 1 つだけで、原因がはっきりしています。`python make.py` で全部を作り直し、WireSkein が各ページの説明どおりに読めることを確かめます（`image` コマンドのある版の wireskein と numpy が要ります）。
+ほとんどは**合成した波形**です。回路（プルアップ抵抗、配線の容量、入力のしきい値）から計算しているので、おかしい所は 1 つだけで、原因がはっきりしています。「実機」とあるものは、**本物の機材で取った記録**から、見せたい所を切り出したものです。機材と取り方は各ページにあります。
+
+`python make.py` で、合成したものの記録と全部の画像を作り直し、WireSkein が各ページの説明どおりに読めることを確かめます（`image` コマンドのある版の wireskein と numpy が要ります）。
 
 ## ライセンス
 

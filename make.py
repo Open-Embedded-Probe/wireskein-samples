@@ -1,4 +1,4 @@
-"""Make every sample from scratch: the recording, its pictures, its page, and check that WireSkein reads it as said.
+"""Make every sample's recording and pictures, and check that WireSkein reads it as its page says.
 
     python make.py [NAME ...]        (needs wireskein and numpy)
 
@@ -6,6 +6,8 @@ Synthetic: a bus is worked out as voltages (I2C: an open drain pulled low by a t
 against the wire's capacitance; UART and SPI: outputs that drive both ways), then each line is read as a logic input
 would (a threshold with hysteresis). So the logic lines and the analog ones of a sample are the same signal, and what
 goes wrong goes wrong for its real reason.
+
+Real (REAL): a part cut out of a recording of real hardware, kept as it is: only its pictures are made again.
 """
 import json
 import os
@@ -291,6 +293,11 @@ SAMPLES = {
     "spi-mode": (spi_mode, ("5us", "55us"), "spi", [(o.hex(), None) for o in SENT]),
     "spi-cs": (spi_cs, ("5us", "75us"), "spi", [(f"{b:02x}", None) for o in SENT for b in o]),
 }
+REAL = {
+    # name: ({picture: its range}, protocol, what WireSkein must read)
+    "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
+    "i2c-bouncing-edges": ({"picture": None, "zoom": ("96.6us", "97.1us")}, "i2c", [("write", 0x42, "")]),
+}
 HIGH = {"uart-low-voltage": (0.8, 2.0)}      # an input's thresholds, where not the usual ones of this file
 
 
@@ -299,6 +306,32 @@ def run(*a):
     if r.returncode:
         raise SystemExit(f"{a}: {r.stderr or r.stdout}")
     return r.stdout
+
+
+def check(name, f, protocol, want, verdicts):
+    claims = json.loads(run("analyze", f))["parts"][0]["claims"]
+    read = [(c["protocol"], c["verdict"]) for c in claims]
+    got = said(protocol, claims[0]["result"]) if claims else None
+    if len(read) != 1 or read[0] not in [(protocol, v) for v in verdicts] or got != want:
+        raise SystemExit(f"{name}: read as {read} {got}, not {want}")
+
+
+def pictures(d, f, windows):
+    for name, window in windows.items():
+        picture = [f, *(("--from", window[0], "--to", window[1]) if window else ())]
+        run("image", *picture, "--theme", "auto", "-o", d / f"{name}.svg")
+        if name == "picture":
+            run("image", *picture, "--theme", "mono", "-o", d / "print.svg")
+
+
+def keep(name):
+    """A real recording: read again as its page says (a single transfer: likely is as sure as it gets), drawn again."""
+    windows, protocol, want = REAL[name]
+    d = HERE / name
+    f = d / f"{name}.wireskein"
+    check(name, f, protocol, want, ["confirmed", "likely"])
+    pictures(d, f, windows)
+    return f.stat().st_size
 
 
 def make(name):
@@ -317,17 +350,11 @@ def make(name):
     ff.write(f, HZ, ch, capture_id=(name.encode().hex() + "0" * 32)[:32])
     if marks:
         ff.set_markers(f, [{"t": a, "end": e, "label": label, "by": "samples"} for a, e, label in marks])
-    claims = json.loads(run("analyze", f))["parts"][0]["claims"]
-    read = [(c["protocol"], c["verdict"]) for c in claims]
-    got = said(protocol, claims[0]["result"]) if claims else None
-    if read != [(protocol, "confirmed")] or got != want:
-        raise SystemExit(f"{name}: read as {read} {got}, not {want}")
-    picture = [f, *(("--from", window[0], "--to", window[1]) if window else ())]
-    run("image", *picture, "--theme", "auto", "-o", d / "picture.svg")
-    run("image", *picture, "--theme", "mono", "-o", d / "print.svg")
+    check(name, f, protocol, want, ["confirmed"])
+    pictures(d, f, {"picture": window})
     return f.stat().st_size
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or SAMPLES:
-        print(f"{name}: {make(name)} bytes, read as expected")
+    for name in sys.argv[1:] or [*SAMPLES, *REAL]:
+        print(f"{name}: {(keep if name in REAL else make)(name)} bytes, read as expected")
