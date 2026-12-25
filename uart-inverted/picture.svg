@@ -54,7 +54,7 @@
 </svg>
 <svg x="0" y="24" width="112.06" height="160" viewBox="0 24 112.06 160">
 <text x="10" y="42.38" font-size="12.5" class="f3">TX<tspan dx="4" font-size="11" class="f4">(UART DATA)</tspan></text>
-<text x="14" y="67.85" font-size="11" class="f4">UART</text>
+<text x="14" y="67.85" font-size="11" class="f4">UART<tspan dx="4" font-size="11" class="f3">115200</tspan></text>
 </svg>
 <svg x="114.06" y="24" width="885.94" height="160" viewBox="114.06 24 885.94 160">
 <text x="261.83" y="67.85" font-size="11" text-anchor="middle" class="m f3">'t'</text>

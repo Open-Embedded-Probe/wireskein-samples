@@ -13,6 +13,7 @@ import json
 import os
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -441,22 +442,31 @@ def keep(name):
     return f.stat().st_size
 
 
+def held(f):
+    """A recording's entries and what is in them (not the dates its zip was made on)."""
+    with zipfile.ZipFile(f) as z:
+        return {n: z.read(n) for n in z.namelist()}
+
+
 def make(name):
     maker, window, protocol, want = SAMPLES[name]
     d = HERE / name
     d.mkdir(exist_ok=True)
-    f = d / f"{name}.wireskein"
-    f.unlink(missing_ok=True)
+    f, new = d / f"{name}.wireskein", d / f".{name}.new.wireskein"
     lines, marks = maker()
     ch = [ff.Channel(k, ff.pack(logic(v, *HIGH.get(name, ())).tobytes()), len(v)) for k, v in lines.items()]
     # (the voltages where there is something to see in them: an SPI's trouble here is all in its logic lines)
     ch += [] if protocol == "spi" else [ff.analog_raw(f"{k} V", np.clip(np.round((v + 0.5) / 4.5 * 255), 0, 255).astype(np.uint8).tolist(),
                          HZ, 8, zero=0.5 / 4.5 * 255, scale_nv=4.5 / 255 * 1e9)
            for k, v in lines.items()]
-    # (the same id each time: a sample made again is the same file but for its zip's dates)
-    ff.write(f, HZ, ch, capture_id=(name.encode().hex() + "0" * 32)[:32])
+    # (the same id each time: a sample made again holds the same, and its file is kept as it is)
+    ff.write(new, HZ, ch, capture_id=(name.encode().hex() + "0" * 32)[:32])
     if marks:
-        ff.set_markers(f, [{"t": a, "end": e, "label": label, "by": "samples"} for a, e, label in marks])
+        ff.set_markers(new, [{"t": a, "end": e, "label": label, "by": "samples"} for a, e, label in marks])
+    if f.exists() and held(f) == held(new):
+        new.unlink()
+    else:
+        new.replace(f)
     check(name, f, protocol, want, ["confirmed"])
     pictures(d, f, {"picture": window})
     return f.stat().st_size
