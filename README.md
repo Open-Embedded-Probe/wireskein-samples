@@ -31,6 +31,7 @@ What a bus looks like when it works, and when it does not. Each sample has a pic
 | (how it should look) | [SPI: a flash chip read and written](spi-clean/) | [<img src="spi-clean/picture.svg" width="360" alt="">](spi-clean/) |
 | The chip does not answer, or its bytes are shifted by one bit | [SPI: the wrong mode](spi-mode/) | [<img src="spi-mode/picture.svg" width="360" alt="">](spi-mode/) |
 | The chip does not answer though every byte sent is right | [SPI: CS let go after every byte](spi-cs/) | [<img src="spi-cs/picture.svg" width="360" alt="">](spi-cs/) |
+| (normal: four data lines) | [SPI: a flash read over four lines](spi-quad/) | [<img src="spi-quad/picture.svg" width="360" alt="">](spi-quad/) |
 
 ## CAN
 

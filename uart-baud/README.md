@@ -17,7 +17,7 @@ The digits come through and the letters do not. **Text that is wrong only in pla
 
 ## What to look at
 
-- One bit is 9.2 µs long, not 8.7 µs. You cannot see this by eye; read the speed WireSkein shows for the bus.
+- One bit is 9.2 µs long, not 8.7 µs. You cannot see this by eye; read the speed beside the bus's name, measured from the line: `UART 108300 (115200 −6 %)`.
 - A receiver starts counting anew at each start bit and looks at the middle of each bit. The error adds up along the byte: 6 % is half a bit at the ninth bit. So the last bits go wrong first: the top bit is read from the one before it. In a digit the two are 0 and 0, and nothing is noticed; in a small letter they are 1 and 0.
 - The stop bit is missed too, so a receiver that counts framing errors counts one for every byte.
 

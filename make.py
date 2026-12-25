@@ -305,6 +305,67 @@ def spi_cs():
     return flash(SPI(), answers=False, cs_each_byte=True), []
 
 
+class Quad:
+    """A master (mode 0) and a flash chip on four data lines, each part of a command on its own number of them: IO2
+    and IO3 are the chip's write protect and hold on one line, kept high by pull-ups."""
+
+    def __init__(self, khz=1000):
+        self.q, self.t = 1 / (khz * 1000) / 2, 10e-6
+        self.lines = {"CS": [(0, 1)], "CLK": [(0, 0)], "IO0": [(0, 0)], "IO1": [(0, 1)], "IO2": [(0, 1)], "IO3": [(0, 1)]}
+
+    def _set(self, line, level):
+        if self.lines[line][-1][1] != level:
+            self.lines[line].append((self.t, level))
+
+    def _clock(self, levels):
+        for line, v in levels.items():
+            self._set(line, v)
+        self.t += self.q
+        self._set("CLK", 1)
+        self.t += self.q
+        self._set("CLK", 0)
+
+    def one(self, data, line="IO0"):
+        for b in data:
+            for k in range(7, -1, -1):
+                self._clock({line: b >> k & 1})
+
+    def four(self, data):
+        for b in data:
+            for n in (b >> 4, b & 15):
+                self._clock({f"IO{k}": n >> k & 1 for k in range(4)})
+
+    def wait(self, clocks):
+        for _ in range(clocks):
+            self._clock({})
+
+    def select(self, *parts):
+        self._set("CS", 0)
+        self.t += 2 * self.q
+        for part, *a in parts:
+            part(*a)
+        self.t += 2 * self.q
+        self._set("CS", 1)
+        self.t += 50e-9
+        for k in range(1, 4):
+            self._set(f"IO{k}", 1)                   # (let go, kept high by the pull-ups)
+        self.t += 8 * self.q
+
+
+IN_FLASH = b"Hello from a flash on 4 lines.\r\n"
+
+
+def spi_quad():
+    """What an MCU does as it starts: the chip's identity on one line, then its program over four."""
+    b = Quad()
+    b.select((b.one, b"\x9f"), (b.one, b"\xef\x40\x18", "IO1"))
+    for k in (0, 16):
+        b.select((b.one, b"\xeb"), (b.four, (0x1000 + k).to_bytes(3, "big")), (b.four, b"\xff"), (b.wait, 4),
+                 (b.four, IN_FLASH[k:k + 16]))
+    end = b.t + 10e-6
+    return {k: driven(v, end) for k, v in b.lines.items()}, []
+
+
 def said(protocol, r):
     """What a claim read, for the check against what its page says."""
     if protocol == "i2c":
@@ -313,6 +374,8 @@ def said(protocol, r):
         return r["lines"]
     if protocol == "can":
         return [(x["id"], x["data"], x["ack"]) for x in r["frames"]]
+    if "commands" in r:
+        return [(x["command"], x["lines"], x.get("address"), x["data"]) for x in r["commands"]]
     return [(x.get("MOSI"), x.get("MISO")) for x in r["transfers"]]
 
 
@@ -333,6 +396,9 @@ SAMPLES = {
     "spi-mode": (spi_mode, ("5us", "55us"), "spi", [(o.hex(), None) for o in SENT]),
     "spi-cs": (spi_cs, ("5us", "75us"), "spi", [(f"{b:02x}", None) for o in SENT for b in o]),
 }
+SAMPLES["spi-quad"] = (spi_quad, ("50us", "115us"), "spi",
+                       [("9f", "1-0-1", None, "ef4018"), ("eb", "1-4-4", "001000", IN_FLASH[:16].hex()),
+                        ("eb", "1-4-4", "001010", IN_FLASH[16:].hex())])
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
