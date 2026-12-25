@@ -13,6 +13,23 @@
 | ときどき失敗する。変わらないはずの所に細い線が出る | [I2C: 隣の線から入ったスパイク](i2c-spikes/README.ja.md) | [<img src="i2c-spikes/picture.svg" width="360" alt="">](i2c-spikes/README.ja.md) |
 | 部品が見つからない。呼ぶたびに NAK になる | [I2C: アドレスに誰も応えない](i2c-nak/README.ja.md) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/README.ja.md) |
 
+## UART
+
+| 症状 | サンプル | |
+|---|---|---|
+| （正常な見本） | [UART: 正常なテキスト](uart-clean/README.ja.md) | [<img src="uart-clean/picture.svg" width="360" alt="">](uart-clean/README.ja.md) |
+| 文字の一部だけ化ける。数字は正しい | [UART: 速度が少しずれている](uart-baud/README.ja.md) | [<img src="uart-baud/picture.svg" width="360" alt="">](uart-baud/README.ja.md) |
+| どの速度でも意味のない文字になる。休みのとき Low | [UART: 上下が逆](uart-inverted/README.ja.md) | [<img src="uart-inverted/picture.svg" width="360" alt="">](uart-inverted/README.ja.md) |
+| 何も届かない。ロジックの線が動かない | [UART: 電圧が入力に足りない](uart-low-voltage/README.ja.md) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/README.ja.md) |
+
+## SPI
+
+| 症状 | サンプル | |
+|---|---|---|
+| （正常な見本） | [SPI: フラッシュメモリの読み書き](spi-clean/README.ja.md) | [<img src="spi-clean/picture.svg" width="360" alt="">](spi-clean/README.ja.md) |
+| 部品が答えない。または答えが 1 ビットずれている | [SPI: モードが違う](spi-mode/README.ja.md) | [<img src="spi-mode/picture.svg" width="360" alt="">](spi-mode/README.ja.md) |
+| 送ったバイトは全部正しいのに、部品が答えない | [SPI: 1 バイトごとに CS を戻している](spi-cs/README.ja.md) | [<img src="spi-cs/picture.svg" width="360" alt="">](spi-cs/README.ja.md) |
+
 ## サンプルについて
 
 **合成した波形**です。回路（プルアップ抵抗、配線の容量、入力のしきい値）から計算しているので、おかしい所は 1 つだけで、原因がはっきりしています。`python make.py` で全部を作り直し、WireSkein が各ページの説明どおりに読めることを確かめます（`image` コマンドのある版の wireskein と numpy が要ります）。

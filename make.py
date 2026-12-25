@@ -2,11 +2,13 @@
 
     python make.py [NAME ...]        (needs wireskein and numpy)
 
-Synthetic: a bus is worked out as voltages (an open drain pulled low by a transistor, pulled up by a resistor against
-the wire's capacitance), then each line is read as a logic input would (a threshold with hysteresis). So the logic
-lines and the analog ones of a sample are the same signal, and what goes wrong goes wrong for its real reason.
+Synthetic: a bus is worked out as voltages (I2C: an open drain pulled low by a transistor, pulled up by a resistor
+against the wire's capacitance; UART and SPI: outputs that drive both ways), then each line is read as a logic input
+would (a threshold with hysteresis). So the logic lines and the analog ones of a sample are the same signal, and what
+goes wrong goes wrong for its real reason.
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -16,6 +18,8 @@ import numpy as np
 from wireskein import _fileformat as ff
 
 HERE = Path(__file__).parent
+# the command line that reads and draws: this Python's, or another given (WIRESKEIN=/path/to/wireskein-rs)
+WIRESKEIN = [os.environ["WIRESKEIN"]] if "WIRESKEIN" in os.environ else [sys.executable, "-m", "wireskein.cli"]
 HZ = 20_000_000                      # of the logic lines and of the analog ones
 VDD = 3.3
 
@@ -69,17 +73,78 @@ class I2C:
         self.t += 60e-6
 
 
-def volts(steps, end, rise, fall=20e-9):
-    """The line's voltage: towards 0.1 V while pulled low, else up to VDD through the pull-up (time constants)."""
+class SPI:
+    """A master in mode 0 or 1 and a flash chip that reads in mode 0 (at the rising edge, its answer changed at the
+    falling one)."""
+
+    def __init__(self, mode=0, khz=1000):
+        self.mode, self.q, self.t = mode, 1 / (khz * 1000) / 2, 10e-6
+        self.lines = {"CS": [(0, 1)], "CLK": [(0, 0)], "MOSI": [(0, 0)], "MISO": [(0, 1)]}
+        self.marks = {}
+
+    def _set(self, line, level):
+        if self.lines[line][-1][1] != level:
+            self.lines[line].append((self.t, level))
+
+    def cs(self, level):
+        if level == 0:
+            self.marks.setdefault("cs", []).append(self.t)
+        self.t += self.q
+        self._set("CS", level)
+        if level:
+            self.t += 50e-9
+            self._set("MISO", 1)                     # (let go by the chip, kept high by a pull-up)
+            self.t += 6 * self.q
+        else:
+            self.t += self.q
+
+    def byte(self, out, answer=0xFF):
+        for k in range(7, -1, -1):
+            if self.mode:                            # the data changes as the clock rises
+                self._set("CLK", 1)
+                self._set("MOSI", out >> k & 1)
+            else:
+                self._set("MOSI", out >> k & 1)
+                self._set("MISO", answer >> k & 1)
+                self.t += self.q
+                self._set("CLK", 1)
+            self.t += self.q
+            self._set("CLK", 0)
+            if self.mode:
+                self.t += self.q
+        self.t += self.q
+
+
+def uart(text, baud=115200, idle=1, gap=0):
+    """A sender's line: 8 data bits, no parity, one stop bit; `gap` bits between the lines of text."""
+    t, steps = 100e-6, [(0, idle)]
+    for c in text:
+        for b in [0, *(c >> k & 1 for k in range(8)), 1]:
+            b = b if idle else 1 - b
+            if steps[-1][1] != b:
+                steps.append((t, b))
+            t += 1 / baud
+        if c == 10:
+            t += gap / baud
+    return steps, t + 100e-6
+
+
+def driven(steps, end, top=VDD, slew=25e-9):
+    """The voltage of an output that drives both ways: 0 or `top`."""
+    return volts(steps, end, slew, slew, top, 0.0)
+
+
+def volts(steps, end, rise, fall=20e-9, VDD=VDD, low=0.1):
+    """The line's voltage: towards `low` while pulled low, else up to VDD through the pull-up (time constants)."""
     n = round(end * HZ)
     want = np.empty(n)
     at = [round(t * HZ) for t, _ in steps] + [n]
     for (_, level), a, b in zip(steps, at, at[1:]):
         want[a:b] = level
-    v, out = VDD, np.empty(n)
+    v, out = VDD if want[0] else low, np.empty(n)
     up, down = 1 - np.exp(-1 / HZ / rise), 1 - np.exp(-1 / HZ / fall)
     for i in range(n):
-        v += (VDD - v) * up if want[i] else (0.1 - v) * down
+        v += (VDD - v) * up if want[i] else (low - v) * down
         out[i] = v
     return out
 
@@ -109,76 +174,154 @@ def temperature(nak_address=False):
     return b
 
 
+def i2c(b, rise=0.33e-6):
+    return {"SCL": volts(b.scl, b.t, rise), "SDA": volts(b.sda, b.t, rise)}
+
+
 def clean():
-    b = temperature()
-    return b, volts(b.scl, b.t, 0.33e-6), volts(b.sda, b.t, 0.33e-6), []
+    return i2c(temperature()), []
 
 
 def spikes():
     """Another wire's edges reach SDA and SCL through the capacitance between them: spikes of about 100 ns."""
-    b, scl, sda, _ = clean()
+    b = temperature()
+    lines = i2c(b)
     rng = np.random.default_rng(4)
     marks = []
     for k, t in enumerate(np.linspace(80e-6, b.t - 40e-6, 14) + rng.uniform(-9e-6, 9e-6, 14)):
-        v = sda if k % 2 else scl
+        v = lines["SDA" if k % 2 else "SCL"]
         i = round(t * HZ)
         d = np.exp(-np.arange(12) / 1.6) * 3.0
         v[i:i + 12] += -d if v[i] > VDD / 2 else d
         marks.append((i - 50, i + 50, "spike"))
-    return b, np.clip(scl, -0.3, 3.6), np.clip(sda, -0.3, 3.6), marks[1:2]
+    return {k: np.clip(v, -0.3, 3.6) for k, v in lines.items()}, marks[1:2]
 
 
 def weak_pullup():
     """47 kohm where 4.7 is right, against 70 pF of wire: 3.3 us to rise to 63 %."""
-    b = temperature()
-    return b, volts(b.scl, b.t, 3.3e-6), volts(b.sda, b.t, 3.3e-6), []
+    return i2c(temperature(), 3.3e-6), []
 
 
 def nak():
     b = temperature(nak_address=True)
     at = [round(t * HZ) for t in b.marks["ack"]]
     q = round(b.q * HZ)
-    return b, volts(b.scl, b.t, 0.33e-6), volts(b.sda, b.t, 0.33e-6), [(t, t + 4 * q, "no ACK") for t in at]
+    return i2c(b), [(t, t + 4 * q, "no ACK") for t in at]
+
+
+TEXT = b"temp=25.5\r\nhumi=48.2\r\n"
+SAID = ["temp=25.5", "humi=48.2"]
+
+
+def uart_clean():
+    return {"TX": driven(*uart(TEXT, gap=12))}, []
+
+
+def uart_baud():
+    """The sender's clock 6 % slow (an RC oscillator not trimmed): 108.3 kBd where 115.2 is meant."""
+    return {"TX": driven(*uart(TEXT, 115200 * 0.94, gap=12))}, []
+
+
+def uart_inverted():
+    """The idle level low, every bit upside down: RS-232's sense at logic levels."""
+    return {"TX": driven(*uart(TEXT, idle=0, gap=12))}, []
+
+
+def uart_low_voltage():
+    """A 1.8 V part's output at an input of 3.3 V logic (high from 2.0 V on)."""
+    return {"TX": driven(*uart(TEXT, gap=12), top=1.8)}, []
+
+
+PAGE = b"WireSkein sample"
+SENT = [b"\x9f\0\0\0", b"\x06", b"\x02\0\x01\0" + PAGE, b"\x03\0\x01\0" + bytes(16)]
+BACK = [b"\xff\xef\x40\x18", b"\xff", b"\xff" * 20, b"\xff" * 4 + PAGE]
+
+
+def flash(spi, answers=True, cs_each_byte=False):
+    """The chip's identity (9F: EF 40 18), writing allowed (06), 16 bytes written to 0x000100 (02), then read (03)."""
+    for out, back in zip(SENT, BACK):
+        spi.cs(0)
+        for k, (o, a) in enumerate(zip(out, back)):
+            if cs_each_byte and k:
+                spi.cs(1)
+                spi.cs(0)
+            spi.byte(o, a if answers else 0xFF)
+        spi.cs(1)
+    spi.t += 10e-6
+    return {k: driven(v, spi.t, slew=15e-9) for k, v in spi.lines.items()}
+
+
+def spi_clean():
+    return flash(SPI()), []
+
+
+def spi_mode():
+    """The master in mode 1 (its data changes at the rising edge), the chip in mode 0 (it reads there): each bit is
+    read just before it is there, 9F comes in as 4F, a command the chip does not have."""
+    return flash(SPI(mode=1), answers=False), []
+
+
+def spi_cs():
+    """CS let go after every byte: each one starts a command anew."""
+    return flash(SPI(), answers=False, cs_each_byte=True), []
+
+
+def said(protocol, r):
+    """What a claim read, for the check against what its page says."""
+    if protocol == "i2c":
+        return [(x["rw"], x["addr"], x["bytes"].replace(" ", "")) for x in r["transactions"]]
+    if protocol == "uart":
+        return r["lines"]
+    return [(x.get("MOSI"), x.get("MISO")) for x in r["transfers"]]
 
 
 GOOD = [("write", 0x48, "00"), ("read", 0x48, "1980")]
 SAMPLES = {
-    # name: (maker, the picture's range, the transactions WireSkein must read)
-    "i2c-clean": (clean, None, GOOD),
-    "i2c-spikes": (spikes, ("95us", "215us"), GOOD),
-    "i2c-weak-pullup": (weak_pullup, ("50us", "170us"), GOOD),
-    "i2c-nak": (nak, None, [("write", 0x48, "")] * 3),
+    # name: (maker, the picture's range, protocol, what WireSkein must read)
+    "i2c-clean": (clean, None, "i2c", GOOD),
+    "i2c-spikes": (spikes, ("95us", "215us"), "i2c", GOOD),
+    "i2c-weak-pullup": (weak_pullup, ("50us", "170us"), "i2c", GOOD),
+    "i2c-nak": (nak, None, "i2c", [("write", 0x48, "")] * 3),
+    "uart-clean": (uart_clean, ("60us", "560us"), "uart", SAID),
+    "uart-baud": (uart_baud, ("60us", "560us"), "uart", SAID),
+    "uart-inverted": (uart_inverted, ("60us", "560us"), "uart", SAID),
+    "uart-low-voltage": (uart_low_voltage, ("60us", "560us"), "uart", SAID),
+    "spi-clean": (spi_clean, ("5us", "55us"), "spi",
+                  [(o.hex(), i.hex()) for o, i in zip(SENT, BACK)]),
+    "spi-mode": (spi_mode, ("5us", "55us"), "spi", [(o.hex(), None) for o in SENT]),
+    "spi-cs": (spi_cs, ("5us", "75us"), "spi", [(f"{b:02x}", None) for o in SENT for b in o]),
 }
+HIGH = {"uart-low-voltage": (0.8, 2.0)}      # an input's thresholds, where not the usual ones of this file
 
 
 def run(*a):
-    r = subprocess.run([sys.executable, "-m", "wireskein.cli", *map(str, a)], capture_output=True, text=True)
+    r = subprocess.run([*WIRESKEIN, *map(str, a)], capture_output=True, text=True)
     if r.returncode:
         raise SystemExit(f"{a}: {r.stderr or r.stdout}")
     return r.stdout
 
 
 def make(name):
-    maker, window, want = SAMPLES[name]
+    maker, window, protocol, want = SAMPLES[name]
     d = HERE / name
     d.mkdir(exist_ok=True)
     f = d / f"{name}.wireskein"
     f.unlink(missing_ok=True)
-    _, scl, sda, marks = maker()
-    n = len(scl)
-    ch = [ff.Channel(k, ff.pack(logic(v).tobytes()), n) for k, v in (("SCL", scl), ("SDA", sda))]
-    ch += [ff.analog_raw(f"{k} V", np.clip(np.round((v + 0.5) / 4.5 * 255), 0, 255).astype(np.uint8).tolist(),
+    lines, marks = maker()
+    ch = [ff.Channel(k, ff.pack(logic(v, *HIGH.get(name, ())).tobytes()), len(v)) for k, v in lines.items()]
+    # (the voltages where there is something to see in them: an SPI's trouble here is all in its logic lines)
+    ch += [] if protocol == "spi" else [ff.analog_raw(f"{k} V", np.clip(np.round((v + 0.5) / 4.5 * 255), 0, 255).astype(np.uint8).tolist(),
                          HZ, 8, zero=0.5 / 4.5 * 255, scale_nv=4.5 / 255 * 1e9)
-           for k, v in (("SCL", scl), ("SDA", sda))]
+           for k, v in lines.items()]
     # (the same id each time: a sample made again is the same file but for its zip's dates)
     ff.write(f, HZ, ch, capture_id=(name.encode().hex() + "0" * 32)[:32])
     if marks:
         ff.set_markers(f, [{"t": a, "end": e, "label": label, "by": "samples"} for a, e, label in marks])
     claims = json.loads(run("analyze", f))["parts"][0]["claims"]
-    said = [(c["protocol"], c["verdict"]) for c in claims]
-    got = [(x["rw"], x["addr"], x["bytes"].replace(" ", "")) for x in claims[0]["result"]["transactions"]]
-    if said != [("i2c", "confirmed")] or got != want:
-        raise SystemExit(f"{name}: read as {said} {got}, not {want}")
+    read = [(c["protocol"], c["verdict"]) for c in claims]
+    got = said(protocol, claims[0]["result"]) if claims else None
+    if read != [(protocol, "confirmed")] or got != want:
+        raise SystemExit(f"{name}: read as {read} {got}, not {want}")
     picture = [f, *(("--from", window[0], "--to", window[1]) if window else ())]
     run("image", *picture, "--theme", "auto", "-o", d / "picture.svg")
     run("image", *picture, "--theme", "mono", "-o", d / "print.svg")
