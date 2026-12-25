@@ -103,6 +103,6 @@
 </svg>
 <svg x="0" y="0" width="1000" height="292" viewBox="0 0 1000 292">
 <rect class="f9" x="237.11" y="0" width="32.82" height="14.3"/>
-<text x="239.11" y="11" font-size="11" fill="#000000">spike</text>
+<text x="239.11" y="11" font-size="11" class="f0">spike</text>
 </svg>
 </svg>

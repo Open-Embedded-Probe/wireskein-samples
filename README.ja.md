@@ -32,6 +32,13 @@
 | 部品が答えない。または答えが 1 ビットずれている | [SPI: モードが違う](spi-mode/README.ja.md) | [<img src="spi-mode/picture.svg" width="360" alt="">](spi-mode/README.ja.md) |
 | 送ったバイトは全部正しいのに、部品が答えない | [SPI: 1 バイトごとに CS を戻している](spi-cs/README.ja.md) | [<img src="spi-cs/picture.svg" width="360" alt="">](spi-cs/README.ja.md) |
 
+## CAN
+
+| 症状 | サンプル | |
+|---|---|---|
+| （正常な見本） | [CAN: 正常なバスの 2 つのメッセージ](can-clean/README.ja.md) | [<img src="can-clean/picture.svg" width="360" alt="">](can-clean/README.ja.md) |
+| 同じメッセージが繰り返され、相手に届かない（実機） | [CAN: 誰も応答しない](can-no-ack/README.ja.md) | [<img src="can-no-ack/picture.svg" width="360" alt="">](can-no-ack/README.ja.md) |
+
 ## サンプルについて
 
 ほとんどは**合成した波形**です。回路（プルアップ抵抗、配線の容量、入力のしきい値）から計算しているので、おかしい所は 1 つだけで、原因がはっきりしています。「実機」とあるものは、**本物の機材で取った記録**から、見せたい所を切り出したものです。機材と取り方は各ページにあります。

@@ -234,6 +234,43 @@ def uart_low_voltage():
     return {"TX": driven(*uart(TEXT, gap=12), top=1.8)}, []
 
 
+CAN = [(0x120, b"\x19\x80"), (0x2A4, b"\x01\xf4\x02\x58")]        # a temperature and two speeds, say
+
+
+def can_bits(ident, data, ack=True):
+    """A frame's bits as they are on the bus: (bit, the field it is of), a bit stuffed after five alike."""
+    bits = [(0, "start")] + [(ident >> k & 1, "ID") for k in range(10, -1, -1)] + [(0, "control")] * 3
+    bits += [(len(data) >> k & 1, "length") for k in range(3, -1, -1)]
+    bits += [(b >> k & 1, "data") for b in data for k in range(7, -1, -1)]
+    crc = 0
+    for b, _ in bits:
+        crc = (crc << 1 & 0x7FFF) ^ (0x4599 if b ^ crc >> 14 else 0)
+    bits += [(crc >> k & 1, "CRC") for k in range(14, -1, -1)]
+    out, last, alike = [], None, 0
+    for b, field in bits:
+        out.append((b, field))
+        last, alike = b, alike + 1 if b == last else 1
+        if alike == 5:
+            out.append((1 - b, "stuffed"))
+            last, alike = 1 - b, 1
+    return out + [(1, "CRC end"), (0 if ack else 1, "ACK")] + [(1, "end")] * 8
+
+
+def can_clean():
+    """Two messages of a bus at 500 kbit/s, twice each, as a transceiver's RX pin and the bus's two wires have them."""
+    t, steps, marks = 60e-6, [(0, 1)], []
+    for ident, data in CAN * 2:
+        for b, field in can_bits(ident, data):
+            if steps[-1][1] != b:
+                steps.append((t, b))
+            if field in ("stuffed", "ACK") and len(marks) < 6:
+                marks.append((round(t * HZ), round((t + 2e-6) * HZ), field))
+            t += 2e-6
+        t += 60e-6
+    rx = driven(steps, t)
+    return {"RX": rx}, marks
+
+
 PAGE = b"WireSkein sample"
 SENT = [b"\x9f\0\0\0", b"\x06", b"\x02\0\x01\0" + PAGE, b"\x03\0\x01\0" + bytes(16)]
 BACK = [b"\xff\xef\x40\x18", b"\xff", b"\xff" * 20, b"\xff" * 4 + PAGE]
@@ -274,6 +311,8 @@ def said(protocol, r):
         return [(x["rw"], x["addr"], x["bytes"].replace(" ", "")) for x in r["transactions"]]
     if protocol == "uart":
         return r["lines"]
+    if protocol == "can":
+        return [(x["id"], x["data"], x["ack"]) for x in r["frames"]]
     return [(x.get("MOSI"), x.get("MISO")) for x in r["transfers"]]
 
 
@@ -288,6 +327,7 @@ SAMPLES = {
     "uart-baud": (uart_baud, ("60us", "560us"), "uart", SAID),
     "uart-inverted": (uart_inverted, ("60us", "560us"), "uart", SAID),
     "uart-low-voltage": (uart_low_voltage, ("60us", "560us"), "uart", SAID),
+    "can-clean": (can_clean, ("50us", "200us"), "can", [(i, d.hex(), True) for i, d in CAN * 2]),
     "spi-clean": (spi_clean, ("5us", "55us"), "spi",
                   [(o.hex(), i.hex()) for o, i in zip(SENT, BACK)]),
     "spi-mode": (spi_mode, ("5us", "55us"), "spi", [(o.hex(), None) for o in SENT]),
@@ -297,6 +337,7 @@ REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
     "i2c-bouncing-edges": ({"picture": None, "zoom": ("96.6us", "97.1us")}, "i2c", [("write", 0x42, "")]),
+    "can-no-ack": ({"picture": ("20us", "330us"), "passive": ("2210us", "2700us")}, "can", [(0x123, "0102", False)] * 21),
 }
 HIGH = {"uart-low-voltage": (0.8, 2.0)}      # an input's thresholds, where not the usual ones of this file
 

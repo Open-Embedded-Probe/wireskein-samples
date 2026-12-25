@@ -32,6 +32,13 @@ What a bus looks like when it works, and when it does not. Each sample has a pic
 | The chip does not answer, or its bytes are shifted by one bit | [SPI: the wrong mode](spi-mode/) | [<img src="spi-mode/picture.svg" width="360" alt="">](spi-mode/) |
 | The chip does not answer though every byte sent is right | [SPI: CS let go after every byte](spi-cs/) | [<img src="spi-cs/picture.svg" width="360" alt="">](spi-cs/) |
 
+## CAN
+
+| What you see | Sample | |
+|---|---|---|
+| (how it should look) | [CAN: two messages of a working bus](can-clean/) | [<img src="can-clean/picture.svg" width="360" alt="">](can-clean/) |
+| The same message again and again, and nothing is received (real hardware) | [CAN: nobody acknowledges](can-no-ack/) | [<img src="can-no-ack/picture.svg" width="360" alt="">](can-no-ack/) |
+
 ## About the samples
 
 Most are **synthetic**: worked out from the circuit (the pull-up resistor, the wire's capacitance, an input's threshold), so each has exactly one thing wrong and the cause is known. Those marked "real hardware" are **cut out of recordings of real devices**, with what was used and how on their pages.
