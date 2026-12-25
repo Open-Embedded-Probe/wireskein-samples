@@ -1,0 +1,23 @@
+# I2C: the pull-up is too weak
+
+[日本語](README.ja.md)
+
+[![I2C: the pull-up is too weak](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-weak-pullup/i2c-weak-pullup.wireskein)
+
+[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://raw.githubusercontent.com/open-embedded-probe/wireskein-samples/main/i2c-weak-pullup/i2c-weak-pullup.wireskein) ・ [i2c-weak-pullup.wireskein](i2c-weak-pullup.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
+
+The same exchange as [a normal read](../i2c-clean/), with 47 kΩ pull-ups where 4.7 kΩ would be right. It still works here, with little to spare.
+
+## What to look at
+
+- The voltage lines rise as a slow curve, like a shark's fin. SCL is pulled down again before it reaches 3.3 V.
+- On the logic line, SCL is high for about 2.5 µs, half of the 5 µs it should be. **The logic line alone looks clean**: only the short high time gives it away.
+- The rise (30 % to 70 %) takes about 2.8 µs. I2C allows 1 µs at 100 kHz and 0.3 µs at 400 kHz.
+- At 400 kHz the same circuit would fail: the line would be pulled down before it is ever read as high.
+
+## Usual causes and what to do
+
+- Only the microcontroller's internal pull-ups are on (often 20 to 50 kΩ). Add resistors: 4.7 kΩ to 3.3 V is a usual start, 2.2 kΩ for 400 kHz or long wires.
+- Too much wire or too many devices: each adds capacitance, and the rise takes longer in proportion.
+- No time to change the circuit? Lower the clock.
+- Do not go too small either: the devices must be able to pull the line low (3 mA at least; about 1 kΩ is the limit at 3.3 V).
