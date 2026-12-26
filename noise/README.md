@@ -50,7 +50,7 @@ Noise is cured at its cause, and the cause shows in the shape. Look first at **w
 
 - **The shape**: a good signal, but its high is too low for the input. A logic analyzer shows a flat line, as if nothing were sent.
 - **The cure**: a level shifter between parts of different supplies; for the analyzer, a lower threshold.
-- The sample: [UART: the voltage is too low for the input](../uart-low-voltage/).
+- The sample: [UART: the voltage is too low for the input](../uart-low-voltage/). And [RGB LED: a 3.3 V signal into a 5 V strip](../led-level/), where the input is an LED.
 - When it is **the low that stops halfway**, two outputs drive the same line: [UART: TX wired to TX](../uart-tx-tx/).
 
 ## Is it the bus, or the analyzer?
