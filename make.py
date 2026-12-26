@@ -402,6 +402,40 @@ def spi_mode():
     return flash(SPI(mode=1), answers=False), []
 
 
+GLITCH = 60                          # after so many clocks of the read: in the fourth byte of the data
+
+
+def spi_glitch():
+    """A motor's wire beside CLK switches in the middle of a read: a pulse of 120 ns on CLK while it is low. The chip
+    counts it and gives its next bit a clock too soon: from there on every bit read is the one after the bit meant."""
+    spi = SPI()
+    for out, back in zip(SENT, BACK):
+        reading = out[0] == 3
+        bits = "".join(f"{b:08b}" for b in back) + "1"
+        spi.cs(0)
+        for k in range(len(out)):
+            at = 8 * k
+            if reading and at > GLITCH:
+                back = int(bits[at + 1:at + 9], 2)
+            elif reading and at <= GLITCH < at + 8:
+                n = GLITCH - at                      # (this byte: its first n bits as they are, the rest a bit on)
+                back = int(bits[at:at + n] + bits[at + n + 1:at + 9], 2)
+                hit = spi.t + (2 * n + 0.35) * spi.q
+            else:
+                back = int(bits[at:at + 8], 2)
+            spi.byte(out[k], back)
+        spi.cs(1)
+    spi.t += 10e-6
+    # (the bit it gives too soon comes after the pulse, not after the clock before it)
+    m = spi.lines["MISO"]
+    k = max(k for k, (at, _) in enumerate(m) if at < hit)
+    m[k] = (hit + 130e-9, m[k][1])
+    v = {k: driven(x, spi.t, slew=15e-9) for k, x in spi.lines.items()}
+    n = np.arange(len(v["CLK"])) / HZ
+    v["CLK"] = v["CLK"] + np.where((n >= hit) & (n < hit + 120e-9), 2.6, 0.0)
+    return v, []
+
+
 def spi_cs():
     """CS let go after every byte: each one starts a command anew."""
     return flash(SPI(), answers=False, cs_each_byte=True), []
@@ -601,6 +635,10 @@ SAMPLES = {
     "spi-mode": (spi_mode, ("5us", "55us"), "spi", [(o.hex(), None) for o in SENT]),
     "spi-cs": (spi_cs, ("5us", "75us"), "spi", [(f"{b:02x}", None) for o in SENT for b in o]),
 }
+# (the read after the pulse: "Wir", then every bit the one after it)
+SAMPLES["spi-glitch"] = (spi_glitch, {"picture": ("266us", "352us"), "zoom": ("297us", "306us")}, "spi",
+                         [*[(o.hex(), i.hex()) for o, i in zip(SENT[:3], BACK)],
+                          (SENT[3].hex(), "ffffffff" + "576972" + "6aa6d6cad2dc40e6c2dae0d8cb")])
 SAMPLES["spi-ringing"] = (spi_ringing, {"picture": ("10us", "20.5us"), "zoom": ("11.9us", "12.9us")}, "spi",
                           [("9f000000", None), ("06", None), ("0300010000000000", None)])
 # (the first frame is not read: nothing before it says where it began)
