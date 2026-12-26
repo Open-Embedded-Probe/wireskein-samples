@@ -43,7 +43,7 @@
 <path class="f3" fill-opacity="0.35" d="M639.62 105.5H640.62V126.5H639.62Z"/>
 <path class="f10" d="M699.28 105.5H758.89V126.5H699.28Z"/>
 <path class="f3" fill-opacity="0.35" d="M699.28 105.5H700.28V126.5H699.28Z"/>
-<path class="f10" d="M758.89 105.5H820.72V126.5H758.89Z"/>
+<path class="f10" d="M758.89 105.5H838.08V126.5H758.89Z"/>
 <path class="f3" fill-opacity="0.35" d="M758.89 105.5H759.89V126.5H758.89Z"/>
 <path class="f2" d="M85.98 24H86.98V132H85.98Z"/>
 <svg x="86.48" y="0" width="913.52" height="132" viewBox="86.48 0 913.52 132">
@@ -78,6 +78,6 @@
 <text x="609.76" y="119.85" font-size="11" text-anchor="middle" class="m f3">1</text>
 <text x="669.45" y="119.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="729.08" y="119.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="789.8" y="119.85" font-size="11" text-anchor="middle" class="m f3">1</text>
+<text x="798.48" y="119.85" font-size="11" text-anchor="middle" class="m f3">1</text>
 </svg>
 </svg>

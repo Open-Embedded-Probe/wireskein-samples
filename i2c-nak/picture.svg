@@ -53,7 +53,7 @@
 <path class="f3" fill-opacity="0.35" d="M332.02 265.5H333.02V286.5H332.02Z"/>
 <path class="f10" d="M347.48 265.5H362.93V286.5H347.48Z"/>
 <path class="f3" fill-opacity="0.35" d="M347.48 265.5H348.48V286.5H347.48Z"/>
-<path class="f10" d="M362.93 265.5H378.82V286.5H362.93Z"/>
+<path class="f10" d="M362.93 265.5H382.25V286.5H362.93Z"/>
 <path class="f3" fill-opacity="0.35" d="M362.93 265.5H363.93V286.5H362.93Z"/>
 <path class="f10" d="M498.17 265.5H513.62V286.5H498.17Z"/>
 <path class="f3" fill-opacity="0.35" d="M498.17 265.5H499.17V286.5H498.17Z"/>
@@ -71,7 +71,7 @@
 <path class="f3" fill-opacity="0.35" d="M590.9 265.5H591.9V286.5H590.9Z"/>
 <path class="f10" d="M606.35 265.5H621.81V286.5H606.35Z"/>
 <path class="f3" fill-opacity="0.35" d="M606.35 265.5H607.35V286.5H606.35Z"/>
-<path class="f10" d="M621.81 265.5H637.69V286.5H621.81Z"/>
+<path class="f10" d="M621.81 265.5H641.13V286.5H621.81Z"/>
 <path class="f3" fill-opacity="0.35" d="M621.81 265.5H622.81V286.5H621.81Z"/>
 <path class="f10" d="M757.04 265.5H772.5V286.5H757.04Z"/>
 <path class="f3" fill-opacity="0.35" d="M757.04 265.5H758.04V286.5H757.04Z"/>
@@ -89,7 +89,7 @@
 <path class="f3" fill-opacity="0.35" d="M849.77 265.5H850.77V286.5H849.77Z"/>
 <path class="f10" d="M865.23 265.5H880.69V286.5H865.23Z"/>
 <path class="f3" fill-opacity="0.35" d="M865.23 265.5H866.23V286.5H865.23Z"/>
-<path class="f10" d="M880.69 265.5H896.57V286.5H880.69Z"/>
+<path class="f10" d="M880.69 265.5H900V286.5H880.69Z"/>
 <path class="f3" fill-opacity="0.35" d="M880.69 265.5H881.69V286.5H880.69Z"/>
 <path class="f2" d="M130.14 24H131.14V292H130.14Z"/>
 <path class="f9" fill-opacity="0.08" d="M358.61 24H374.06V292H358.61Z"/>
@@ -141,7 +141,7 @@
 <text x="324.29" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="339.75" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="355.21" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="370.88" y="279.85" font-size="11" text-anchor="middle" class="m f3">1</text>
+<text x="372.59" y="279.85" font-size="11" text-anchor="middle" class="m f3">1</text>
 <text x="505.89" y="279.85" font-size="11" text-anchor="middle" class="m f3">1</text>
 <text x="521.35" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="536.81" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
@@ -150,7 +150,7 @@
 <text x="583.17" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="598.63" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="614.08" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="629.75" y="279.85" font-size="11" text-anchor="middle" class="m f3">1</text>
+<text x="631.47" y="279.85" font-size="11" text-anchor="middle" class="m f3">1</text>
 <text x="764.77" y="279.85" font-size="11" text-anchor="middle" class="m f3">1</text>
 <text x="780.23" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="795.68" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
@@ -159,7 +159,7 @@
 <text x="842.05" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="857.5" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="872.96" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="888.63" y="279.85" font-size="11" text-anchor="middle" class="m f3">1</text>
+<text x="890.34" y="279.85" font-size="11" text-anchor="middle" class="m f3">1</text>
 </svg>
 <svg x="0" y="0" width="1000" height="292" viewBox="0 0 1000 292">
 <rect class="f9" x="357.61" y="0" width="42.72" height="14.3"/>
