@@ -118,11 +118,13 @@ class SPI:
         self.t += self.q
 
 
-def uart(text, baud=115200, idle=1, gap=0):
-    """A sender's line: 8 data bits, no parity, one stop bit; `gap` bits between the lines of text."""
+def uart(text, baud=115200, idle=1, gap=0, even=False):
+    """A sender's line: 8 data bits, no parity (`even`: 7 and an even parity), one stop bit; `gap` bits between the
+    lines of text."""
     t, steps = 100e-6, [(0, idle)]
     for c in text:
-        for b in [0, *(c >> k & 1 for k in range(8)), 1]:
+        c8 = c | (c.bit_count() & 1) << 7 if even else c
+        for b in [0, *(c8 >> k & 1 for k in range(8)), 1]:
             b = b if idle else 1 - b
             if steps[-1][1] != b:
                 steps.append((t, b))
@@ -224,6 +226,64 @@ def nak():
     return i2c(b), [(t, t + 4 * q, "no ACK") for t in at]
 
 
+def stuck():
+    """The microcontroller starts again (a watchdog, a debugger, the reset button) in the middle of a read, while the
+    chip sends a 0: its pins let go of both wires, the chip keeps SDA low and waits for a clock that does not come.
+    Then what a driver does about it: nine clocks and a stop, and the read done over."""
+    b = I2C()
+    b.start()
+    b.byte(0x48 << 1)
+    b.byte(0x00)
+    b.again()
+    b.byte(0x48 << 1 | 1)
+    left = [0x19 >> k & 1 for k in range(7, -1, -1)]
+    for k in left[:2]:
+        b.bit(k)
+    b._set(b.sda, left[2])
+    b.t += b.q
+    b._set(b.scl, 1)                                 # (the third bit, a 0: here the microcontroller starts again)
+    b.t += 2 * b.q
+    held = b.t
+    b.t += 250e-6                                    # (thousands of times longer in truth: until somebody acts)
+    clocks = b.t
+    for k in [*left[3:], 1, 1, 1, 1]:                # (the chip's bits, then nobody's ACK: it lets go)
+        b._set(b.scl, 0)
+        b.t += b.q
+        b._set(b.sda, k)
+        b.t += b.q
+        b._set(b.scl, 1)
+        b.t += 2 * b.q
+    b._set(b.scl, 0)
+    b.t += b.q
+    end = b.t
+    b.stop()
+    after = temperature()
+    for mine, more in ((b.scl, after.scl), (b.sda, after.sda)):
+        mine += [(b.t + t, level) for t, level in more[1:]]
+    b.t += after.t
+    marks = [(held, clocks, "held low"), (clocks, end, "9 clocks")]
+    return i2c(b), [(round(t0 * HZ), round(t1 * HZ), label) for t0, t1, label in marks]
+
+
+def stretch():
+    """A humidity sensor (0x40) asked to measure and to hold the clock till it has (an SHT21's 0xE5): it pulls SCL low
+    after its address's ACK and lets go when the value is ready."""
+    b = I2C()
+    b.start()
+    b.byte(0x40 << 1)
+    b.byte(0xE5)
+    b.again()
+    b.byte(0x40 << 1 | 1)
+    held = b.t - 2 * b.q                             # (the clock as low as it always is, and then goes on being)
+    b.t += 600e-6                                    # (up to 29 ms in truth)
+    marks = [(held, b.t + b.q, "held by the sensor")]
+    b.byte(0x68)
+    b.byte(0x3A)
+    b.byte(0x7C, nak=True)
+    b.stop()
+    return i2c(b), [(round(t0 * HZ), round(t1 * HZ), label) for t0, t1, label in marks]
+
+
 TEXT = b"temp=25.5\r\nhumi=48.2\r\n"
 SAID = ["temp=25.5", "humi=48.2"]
 
@@ -240,6 +300,11 @@ def uart_baud():
 def uart_inverted():
     """The idle level low, every bit upside down: RS-232's sense at logic levels."""
     return {"TX": driven(*uart(TEXT, idle=0, gap=12))}, []
+
+
+def uart_parity():
+    """A scale's or a meter's usual setting: 9600 baud, 7 data bits, even parity."""
+    return {"TX": driven(*uart(TEXT, 9600, gap=12, even=True))}, []
 
 
 def uart_low_voltage():
@@ -282,6 +347,37 @@ def can_clean():
         t += 60e-6
     rx = driven(steps, t)
     return {"RX": rx}, marks
+
+
+def can_error():
+    """A frame that a spike breaks at one bit: every node sees six bits alike where a stuffed one belongs (or a CRC that
+    does not hold) and says so with six low bits; the sender sends it again at once."""
+    ident, data = CAN[1]
+    good = [b for b, _ in can_bits(ident, data)]
+    t, steps, marks = 60e-6, [(0, 1)], []
+
+    def send(bits):
+        nonlocal t
+        for b in bits:
+            if steps[-1][1] != b:
+                steps.append((t, b))
+            t += 2e-6
+    send([b for b, _ in can_bits(*CAN[0])])
+    t += 30e-6
+    # the bit broken: the first of three highs in the data, between lows
+    hit = next(k for k in range(24, len(good) - 24) if good[k - 5:k] == [0] * 5 and good[k])
+    begun = t
+    send(good[:hit] + [0])                           # (the stuffed 1 read as a 0: the sixth 0 in a row)
+    marks.append((begun + hit * 2e-6, t, "broken bit"))
+    flag = t
+    send([0] * 6)
+    marks.append((flag, t, "error flag"))
+    send([1] * (8 + 3))                              # (the flag's end, and the gap between two frames)
+    begun = t
+    send(good)
+    marks.append((begun, t, "sent again"))
+    t += 60e-6
+    return {"RX": driven(steps, t)}, [(round(t0 * HZ), round(t1 * HZ), label) for t0, t1, label in marks]
 
 
 PAGE = b"WireSkein sample"
@@ -430,16 +526,42 @@ def spi_quad():
     return {k: driven(v, end) for k, v in b.lines.items()}, []
 
 
+def leds(data, times=1, gap=300e-6):
+    """An LED strip's line (WS2812B): each bit a pulse, a short one (0.4 us) a 0 and a long one (0.8 us) a 1, 1.25 us a
+    bit; `gap` of low between the sendings, that the LEDs take what they hold."""
+    t, steps = 60e-6, [(0, 0)]
+    for _ in range(times):
+        for bit in (b >> k & 1 for b in data for k in range(7, -1, -1)):
+            steps += [(t, 1), (t + (0.8e-6 if bit else 0.4e-6), 0)]
+            t += 1.25e-6
+        t += gap
+    return steps, t
+
+
+COLOURS = [("red", (0xFF, 0, 0)), ("green", (0, 0xFF, 0)), ("blue", (0, 0, 0xFF)), ("white", (0x40, 0x40, 0x40))]
+
+
+def led_order():
+    """Red, green, blue and a dim white sent to four LEDs as red, green, blue: the LEDs take the first byte for green."""
+    data = bytes(b for _, colour in COLOURS for b in colour)
+    steps, end = leds(data, 2)
+    marks = [(round((60e-6 + i * 30e-6) * HZ), round((60e-6 + (i + 1) * 30e-6) * HZ), label)
+             for i, label in enumerate(f"meant {name}" for name, _ in COLOURS)]
+    return {"DATA": driven(steps, end)}, marks
+
+
 def said(protocol, r):
     """What a claim read, for the check against what its page says."""
     if protocol == "i2c":
         return [(x["rw"], x["addr"], x["bytes"].replace(" ", "")) for x in r["transactions"]]
     if protocol == "uart":
         return r["lines"]
+    if protocol == "rgb_led":
+        return [x["data"] for x in r["frames"]]
     if protocol == "i2s":
         return [(x["left"], x["right"]) for x in r["frames"] if "right" in x]
     if protocol == "can":
-        return [(x["id"], x["data"], x["ack"]) for x in r["frames"]]
+        return [(x["id"], x["data"], x["ack"]) for x in r["frames"]] + [(x["id"], x["error"]) for x in r.get("errors", [])]
     if "commands" in r:
         return [(x["command"], x["lines"], x.get("address"), x["data"]) for x in r["commands"]]
     return [(x.get("MOSI"), x.get("MISO")) for x in r["transfers"]]
@@ -452,11 +574,16 @@ SAMPLES = {
     "i2c-spikes": (spikes, ("95us", "215us"), "i2c", GOOD),
     "i2c-weak-pullup": (weak_pullup, ("50us", "170us"), "i2c", GOOD),
     "i2c-nak": (nak, None, "i2c", [("write", 0x48, "")] * 3),
+    # (what is on the wires: the read cut short is read to its end by the nine clocks)
+    "i2c-stuck": (stuck, ("270us", "840us"), "i2c", [("write", 0x48, "00"), ("read", 0x48, "19"), *GOOD]),
+    "i2c-stretch": (stretch, None, "i2c", [("write", 0x40, "e5"), ("read", 0x40, "683a7c")]),
     "uart-clean": (uart_clean, ("60us", "560us"), "uart", SAID),
     "uart-baud": (uart_baud, ("60us", "560us"), "uart", SAID),
+    "uart-parity": (uart_parity, ("0us", "5500us"), "uart", SAID),
     "uart-inverted": (uart_inverted, ("60us", "560us"), "uart", SAID),
     "uart-low-voltage": (uart_low_voltage, ("60us", "560us"), "uart", SAID),
     "can-clean": (can_clean, ("50us", "200us"), "can", [(i, d.hex(), True) for i, d in CAN * 2]),
+    "can-error": (can_error, {"picture": None, "zoom": ("287us", "313us")}, "can", [(i, d.hex(), True) for i, d in CAN] + [(CAN[1][0], "data")]),
     "spi-clean": (spi_clean, ("5us", "55us"), "spi",
                   [(o.hex(), i.hex()) for o, i in zip(SENT, BACK)]),
     "spi-mode": (spi_mode, ("5us", "55us"), "spi", [(o.hex(), None) for o in SENT]),
@@ -471,6 +598,8 @@ SAMPLES["i2s-format"] = (i2s_format, FRAME, "i2s", TONE[1:])
 SAMPLES["spi-quad"] = (spi_quad, ("50us", "115us"), "spi",
                        [("9f", "1-0-1", None, "ef4018"), ("eb", "1-4-4", "001000", IN_FLASH[:16].hex()),
                         ("eb", "1-4-4", "001010", IN_FLASH[16:].hex())])
+SAMPLES["led-order"] = (led_order, {"picture": ("50us", "190us"), "zoom": ("66us", "76us")}, "rgb_led",
+                        ["ff000000ff000000ff404040"] * 2)
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -481,7 +610,8 @@ REAL = {
 HIGH = {"uart-low-voltage": (0.8, 2.0), "spi-ringing": (1.5, 2.0)}
 RATE = {"spi-ringing": 200_000_000}          # the ticks a second, where not HZ
 VOLTS = {"spi-ringing": ["CLK", "MOSI"]}     # the lines whose voltages an SPI's sample has
-UNSURE = {"spi-ringing"}                     # read as sent, as likely: twice the edges a clock has
+# read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte
+UNSURE = {"spi-ringing", "i2c-stuck"}
 
 
 def run(*a):

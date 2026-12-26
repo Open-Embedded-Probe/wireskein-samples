@@ -17,7 +17,7 @@ The clock's edges are steep, and at the end of the wire they overshoot and swing
 
 [![One clock, larger](zoom.svg)](zoom.svg)
 
-WireSkein leaves out edges this close together and shows the bytes as the master sent them. It calls the bus *likely*, not *confirmed*, because the clock has twice the edges it should have.
+WireSkein leaves out edges this close together. It shows the bytes as the master sent them, and the clock's own speed, 1 MHz. It calls the bus *likely*, not *confirmed*, only because this recording is short: 13 bytes, most of them zeros.
 
 ## What to look at
 

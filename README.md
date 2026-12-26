@@ -14,6 +14,8 @@ What a bus looks like when it works, and when it does not. Each sample has a pic
 | Fails now and then; thin lines where nothing should change | [I2C: spikes from a neighbouring wire](i2c-spikes/) | [<img src="i2c-spikes/picture.svg" width="360" alt="">](i2c-spikes/) |
 | The bus works, but clocks show that should not be there, or the software misreads it (real hardware) | [I2C: bouncing edges show clocks that are not there](i2c-bouncing-edges/) | [<img src="i2c-bouncing-edges/picture.svg" width="360" alt="">](i2c-bouncing-edges/) |
 | The device is not found; every call ends in NAK | [I2C: nobody answers the address](i2c-nak/) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/) |
+| Every call fails after the microcontroller was reset; SDA stays low | [I2C: SDA stays low and the bus is stuck](i2c-stuck/) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/) |
+| A read times out; SCL is low for a long time (a working bus) | [I2C: the chip holds the clock](i2c-stretch/) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/) |
 
 ## UART
 
@@ -21,6 +23,7 @@ What a bus looks like when it works, and when it does not. Each sample has a pic
 |---|---|---|
 | (how it should look) | [UART: a normal line of text](uart-clean/) | [<img src="uart-clean/picture.svg" width="360" alt="">](uart-clean/) |
 | Some of the letters are wrong, the digits are right | [UART: the speed is a little off](uart-baud/) | [<img src="uart-baud/picture.svg" width="360" alt="">](uart-baud/) |
+| About half of the characters are wrong, always the same ones | [UART: the parity is not what the receiver expects](uart-parity/) | [<img src="uart-parity/picture.svg" width="360" alt="">](uart-parity/) |
 | Nothing but rubbish at any speed; the line rests low | [UART: upside down](uart-inverted/) | [<img src="uart-inverted/picture.svg" width="360" alt="">](uart-inverted/) |
 | Nothing arrives; the logic line is flat | [UART: the voltage is too low for the input](uart-low-voltage/) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/) |
 
@@ -46,7 +49,14 @@ What a bus looks like when it works, and when it does not. Each sample has a pic
 | What you see | Sample | |
 |---|---|---|
 | (how it should look) | [CAN: two messages of a working bus](can-clean/) | [<img src="can-clean/picture.svg" width="360" alt="">](can-clean/) |
+| Messages late now and then; the error counters go up | [CAN: an error frame, and the frame sent again](can-error/) | [<img src="can-error/picture.svg" width="360" alt="">](can-error/) |
 | The same message again and again, and nothing is received (real hardware) | [CAN: nobody acknowledges](can-no-ack/) | [<img src="can-no-ack/picture.svg" width="360" alt="">](can-no-ack/) |
+
+## RGB LED
+
+| What you see | Sample | |
+|---|---|---|
+| Red comes out green and green comes out red; blue is right | [RGB LED: red and green are swapped](led-order/) | [<img src="led-order/picture.svg" width="360" alt="">](led-order/) |
 
 ## About the samples
 

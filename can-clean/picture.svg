@@ -41,8 +41,8 @@
 <path class="f9" d="M808.65 0H810.15V160H808.65Z"/>
 <svg x="106.58" y="0" width="893.42" height="160" viewBox="106.58 0 893.42 160">
 <text x="169.14" y="12.5" font-size="10.5" class="m f4">60 µs</text>
-<text x="288.26" y="12.5" font-size="10.5" class="m f4">80 µs</text>
-<text x="407.39" y="12.5" font-size="10.5" class="m f4">100 µs</text>
+<text x="288.26" y="12.5" font-size="10.5" class="m f4"></text>
+<text x="407.39" y="12.5" font-size="10.5" class="m f4"></text>
 <text x="526.51" y="12.5" font-size="10.5" class="m f4">120 µs</text>
 <text x="645.63" y="12.5" font-size="10.5" class="m f4">140 µs</text>
 <text x="764.75" y="12.5" font-size="10.5" class="m f4">160 µs</text>

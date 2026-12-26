@@ -13,7 +13,7 @@ The text of [the normal line](../uart-clean/), sent by a board whose clock runs 
 | `temp=25.5` | `ôåíð=25.5` |
 | `humi=48.2` | `èõíé=48.2` |
 
-The digits come through and the letters do not. **Text that is wrong only in places means a speed that is nearly right.** A speed that is far off gives nothing but rubbish.
+The digits come through and the letters do not. **Text that is wrong only in places means a speed that is nearly right.** A speed that is far off gives nothing but rubbish. (Some of the *digits* wrong, always the same ones: [the parity](../uart-parity/).)
 
 ## What to look at
 

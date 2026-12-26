@@ -14,6 +14,8 @@
 | ときどき失敗する。変わらないはずの所に細い線が出る | [I2C: 隣の線から入ったスパイク](i2c-spikes/README.ja.md) | [<img src="i2c-spikes/picture.svg" width="360" alt="">](i2c-spikes/README.ja.md) |
 | 通信はできているのに、余分なクロックが見える。ソフトが読み違える（実機） | [I2C: 縁がばたついて、余分なクロックが見える](i2c-bouncing-edges/README.ja.md) | [<img src="i2c-bouncing-edges/picture.svg" width="360" alt="">](i2c-bouncing-edges/README.ja.md) |
 | 部品が見つからない。呼ぶたびに NAK になる | [I2C: アドレスに誰も応えない](i2c-nak/README.ja.md) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/README.ja.md) |
+| マイコンをリセットしてから全部失敗する。SDA が Low のまま | [I2C: SDA が Low のままで、バスが固まる](i2c-stuck/README.ja.md) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/README.ja.md) |
+| 読み出しだけタイムアウトする。SCL が長い間 Low になる（正常な動き） | [I2C: 部品がクロックを止めて待たせる](i2c-stretch/README.ja.md) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/README.ja.md) |
 
 ## UART
 
@@ -21,6 +23,7 @@
 |---|---|---|
 | （正常な見本） | [UART: 正常なテキスト](uart-clean/README.ja.md) | [<img src="uart-clean/picture.svg" width="360" alt="">](uart-clean/README.ja.md) |
 | 文字の一部だけ化ける。数字は正しい | [UART: 速度が少しずれている](uart-baud/README.ja.md) | [<img src="uart-baud/picture.svg" width="360" alt="">](uart-baud/README.ja.md) |
+| 文字の約半分が化ける。化ける文字はいつも同じ | [UART: パリティの設定が合っていない](uart-parity/README.ja.md) | [<img src="uart-parity/picture.svg" width="360" alt="">](uart-parity/README.ja.md) |
 | どの速度でも意味のない文字になる。休みのとき Low | [UART: 上下が逆](uart-inverted/README.ja.md) | [<img src="uart-inverted/picture.svg" width="360" alt="">](uart-inverted/README.ja.md) |
 | 何も届かない。ロジックの線が動かない | [UART: 電圧が入力に足りない](uart-low-voltage/README.ja.md) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/README.ja.md) |
 
@@ -46,7 +49,14 @@
 | 症状 | サンプル | |
 |---|---|---|
 | （正常な見本） | [CAN: 正常なバスの 2 つのメッセージ](can-clean/README.ja.md) | [<img src="can-clean/picture.svg" width="360" alt="">](can-clean/README.ja.md) |
+| ときどき遅れる。エラーカウンターが増える | [CAN: エラーフレームと送り直し](can-error/README.ja.md) | [<img src="can-error/picture.svg" width="360" alt="">](can-error/README.ja.md) |
 | 同じメッセージが繰り返され、相手に届かない（実機） | [CAN: 誰も応答しない](can-no-ack/README.ja.md) | [<img src="can-no-ack/picture.svg" width="360" alt="">](can-no-ack/README.ja.md) |
+
+## RGB LED
+
+| 症状 | サンプル | |
+|---|---|---|
+| 赤のつもりが緑に、緑のつもりが赤に光る。青は合っている | [RGB LED: 赤と緑が入れ替わる](led-order/README.ja.md) | [<img src="led-order/picture.svg" width="360" alt="">](led-order/README.ja.md) |
 
 ## サンプルについて
 

@@ -30,7 +30,7 @@
 <path class="f9" fill-opacity="0.7" d="M222.18 0H223.18V136H222.18Z"/>
 <path class="f9" d="M209.65 0H211.15V136H209.65Z"/>
 <svg x="140.22" y="0" width="859.79" height="136" viewBox="140.22 0 859.79 136">
-<text x="213.4" y="12.5" font-size="10.5" class="m f4">635 µs</text>
+<text x="213.4" y="12.5" font-size="10.5" class="m f4"></text>
 <text x="388.87" y="12.5" font-size="10.5" class="m f4">640 µs</text>
 <text x="564.33" y="12.5" font-size="10.5" class="m f4">645 µs</text>
 <text x="739.8" y="12.5" font-size="10.5" class="m f4">650 µs</text>

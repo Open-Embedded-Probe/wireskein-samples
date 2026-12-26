@@ -30,7 +30,7 @@
 <svg x="112.85" y="0" width="887.15" height="80" viewBox="112.85 0 887.15 80">
 <text x="201.7" y="12.5" font-size="10.5" class="m f4">50 µs</text>
 <text x="344.79" y="12.5" font-size="10.5" class="m f4">100 µs</text>
-<text x="487.88" y="12.5" font-size="10.5" class="m f4">150 µs</text>
+<text x="487.88" y="12.5" font-size="10.5" class="m f4"></text>
 <text x="630.97" y="12.5" font-size="10.5" class="m f4">200 µs</text>
 <text x="774.06" y="12.5" font-size="10.5" class="m f4">250 µs</text>
 <text x="917.15" y="12.5" font-size="10.5" class="m f4">300 µs</text>
