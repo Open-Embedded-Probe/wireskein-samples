@@ -52,10 +52,10 @@
 <svg x="0" y="24" width="138.22" height="352" viewBox="0 24 138.22 352">
 <text x="10" y="68.38" font-size="12.5" class="f3">BCLK</text>
 <text x="136.22" y="99.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
-<text x="10" y="122.38" font-size="12.5" class="f3">BCLK_d<tspan dx="4" font-size="11" class="f4">(I2S SCK)</tspan></text>
+<text x="10" y="122.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(I2S SCK)</tspan></text>
 <text x="10" y="176.38" font-size="12.5" class="f3">WS</text>
 <text x="136.22" y="207.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
-<text x="10" y="230.38" font-size="12.5" class="f3">WS_d<tspan dx="4" font-size="11" class="f4">(I2S WS)</tspan></text>
+<text x="10" y="230.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(I2S WS)</tspan></text>
 <text x="14" y="255.85" font-size="11" class="f4">I2S<tspan dx="4" font-size="11" class="f3">48k left-justified</tspan></text>
 </svg>
 <svg x="140.22" y="24" width="859.79" height="352" viewBox="140.22 24 859.79 352">
@@ -65,7 +65,7 @@
 <svg x="0" y="24" width="138.22" height="352" viewBox="0 24 138.22 352">
 <text x="10" y="308.38" font-size="12.5" class="f3">SD</text>
 <text x="136.22" y="339.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
-<text x="10" y="362.38" font-size="12.5" class="f3">SD_d<tspan dx="4" font-size="11" class="f4">(I2S SD)</tspan></text>
+<text x="10" y="362.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(I2S SD)</tspan></text>
 </svg>
 <svg x="0" y="0" width="1000" height="376" viewBox="0 0 1000 376">
 <rect class="f9" x="209.4" y="0" width="42.72" height="14.3"/>

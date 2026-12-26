@@ -63,7 +63,7 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 
 ## About the samples
 
-Most are **synthetic**: worked out from the circuit (the pull-up resistor, the wire's capacitance, an output's strength), so each has exactly one thing wrong and the cause is known. They hold **voltages alone**, as an oscilloscope records them. WireSkein finds the threshold of each line (the dashes), draws the digital line it makes with it right below (`SCL_d` from `SCL`), and reads the bus from that.
+Most are **synthetic**: worked out from the circuit (the pull-up resistor, the wire's capacitance, an output's strength), so each has exactly one thing wrong and the cause is known. They hold **voltages alone**, as an oscilloscope records them. WireSkein finds the threshold of each line (the dashes), draws the digital line it makes with it right below (*└ digital*), and reads the bus from that.
 
 Those marked "real hardware" are **cut out of recordings of real devices**, taken with a logic analyzer: they have high and low only, no voltages. What was used and how is on their pages.
 

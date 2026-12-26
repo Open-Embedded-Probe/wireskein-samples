@@ -115,22 +115,22 @@
 <svg x="0" y="24" width="168.5" height="724" viewBox="0 24 168.5 724">
 <text x="10" y="68.38" font-size="12.5" class="f3">CS</text>
 <text x="166.5" y="99.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
-<text x="10" y="122.38" font-size="12.5" class="f3">CS_d<tspan dx="4" font-size="11" class="f4">(SPI CS)</tspan></text>
+<text x="10" y="122.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI CS)</tspan></text>
 <text x="10" y="176.38" font-size="12.5" class="f3">CLK</text>
 <text x="166.5" y="207.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
-<text x="10" y="230.38" font-size="12.5" class="f3">CLK_d<tspan dx="4" font-size="11" class="f4">(SPI CLK)</tspan></text>
+<text x="10" y="230.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI CLK)</tspan></text>
 <text x="10" y="284.38" font-size="12.5" class="f3">IO0</text>
 <text x="166.5" y="315.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
-<text x="10" y="338.38" font-size="12.5" class="f3">IO0_d<tspan dx="4" font-size="11" class="f4">(SPI DATA0)</tspan></text>
+<text x="10" y="338.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI DATA0)</tspan></text>
 <text x="10" y="392.38" font-size="12.5" class="f3">IO1</text>
 <text x="166.5" y="423.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
-<text x="10" y="446.38" font-size="12.5" class="f3">IO1_d<tspan dx="4" font-size="11" class="f4">(SPI DATA1)</tspan></text>
+<text x="10" y="446.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI DATA1)</tspan></text>
 <text x="10" y="500.38" font-size="12.5" class="f3">IO2</text>
 <text x="166.5" y="531.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
-<text x="10" y="554.38" font-size="12.5" class="f3">IO2_d<tspan dx="4" font-size="11" class="f4">(SPI DATA2)</tspan></text>
+<text x="10" y="554.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI DATA2)</tspan></text>
 <text x="10" y="608.38" font-size="12.5" class="f3">IO3</text>
 <text x="166.5" y="639.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
-<text x="10" y="662.38" font-size="12.5" class="f3">IO3_d<tspan dx="4" font-size="11" class="f4">(SPI DATA3)</tspan></text>
+<text x="10" y="662.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI DATA3)</tspan></text>
 <text x="14" y="687.85" font-size="11" class="f4">SPI commands</text>
 </svg>
 <svg x="170.5" y="24" width="829.5" height="724" viewBox="170.5 24 829.5 724">

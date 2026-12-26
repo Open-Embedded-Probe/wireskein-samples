@@ -11,7 +11,7 @@ The same exchange as [a normal read](../i2c-clean/), with 47 kΩ pull-ups where 
 ## What to look at
 
 - The voltage lines rise as a slow curve, like a shark's fin. SCL is pulled down again before it reaches 3.3 V.
-- On the digital line made of it (`SCL_d`), SCL is high for about 2.5 µs, half of the 5 µs it should be. **A logic analyzer shows this line alone, and it looks clean**: only the short high time gives it away.
+- On the digital line made of it (*└ digital* under SCL), SCL is high for about 2.5 µs, half of the 5 µs it should be. **A logic analyzer shows this line alone, and it looks clean**: only the short high time gives it away.
 - The rise (30 % to 70 %) takes about 2.8 µs. I2C allows 1 µs at 100 kHz and 0.3 µs at 400 kHz.
 - At 400 kHz the same circuit would fail: the line would be pulled down before it is ever read as high.
 
