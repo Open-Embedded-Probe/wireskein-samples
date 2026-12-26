@@ -15,7 +15,7 @@ In mode 1 the master changes its data at the rising edge and means it to be read
 | The master sends | 1001 1111 | `9F`, "who are you?" |
 | The chip reads | 0100 1111 | `4F`, no command it knows |
 
-WireSkein shows `9F`: it reads each bit where the data is still, at the falling edge.
+WireSkein shows `9F`: it reads each bit where the data is still, at the falling edge. It also points out that nothing came back (*No answer to 9F*).
 
 ## What to look at
 

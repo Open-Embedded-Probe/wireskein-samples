@@ -12,7 +12,7 @@ The same bytes as in [the normal sample](../spi-clean/), but the master lets CS 
 
 - CS rises between the bytes. In the normal sample it stays low from the command to the last byte of the answer.
 - The master's bytes, the clock and the mode are all right. Read only the bytes and you will not find the fault: **look at CS**.
-- WireSkein shows one transfer for each byte, and that is what the chip sees too.
+- WireSkein shows one transfer for each byte, and that is what the chip sees too. It frames the place on CS by itself (*CS let go after every byte*).
 
 ## Usual causes, and what to do
 

@@ -39,6 +39,7 @@
 <path fill="#d05cc8" d="M3 376H6V448H3Z"/>
 <path class="f2" fill-opacity="0.5" d="M147.8 448H1000V449H147.8ZM147.8 404.36H1000V405.36H147.8Z"/>
 <path stroke="#d05cc8" fill="none" stroke-linejoin="round" stroke-width="1.5" d="M147.8 376L1000 376"/>
+<path class="f5" d="M147.8 349H1000V350.5H147.8ZM147.8 369.5H1000V371H147.8Z"/>
 <path class="f6" fill-opacity="0.1" d="M238.54 133H342.55V239H238.54Z"/>
 <path class="f6" d="M238.54 133H342.55V134.5H238.54ZM238.54 237.5H342.55V239H238.54ZM238.54 134.5H240.04V237.5H238.54ZM341.05 134.5H342.55V237.5H341.05Z"/>
 <path class="f2" d="M147.3 24H148.3V456H147.3Z"/>
