@@ -60,6 +60,7 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | What you see | Sample | |
 |---|---|---|
 | Red comes out green and green comes out red; blue is right | [RGB LED: red and green are swapped](led-order/) | [<img src="led-order/picture.svg" width="360" alt="">](led-order/) |
+| Colours flicker or change now and then; the bytes sent are right | [RGB LED: a 3.3 V signal into a 5 V strip](led-level/) | [<img src="led-level/picture.svg" width="360" alt="">](led-level/) |
 
 ## About the samples
 

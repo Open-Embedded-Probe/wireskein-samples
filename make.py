@@ -537,6 +537,7 @@ def leds(data, times=1, gap=300e-6):
     return steps, t
 
 
+SAME = bytes([0x50, 0xF0, 0x10])     # green, red, blue: an orange
 COLOURS = [("red", (0xFF, 0, 0)), ("green", (0, 0xFF, 0)), ("blue", (0, 0, 0xFF)), ("white", (0x40, 0x40, 0x40))]
 
 
@@ -547,6 +548,27 @@ def led_order():
     marks = [(round((60e-6 + i * 30e-6) * HZ), round((60e-6 + (i + 1) * 30e-6) * HZ), label)
              for i, label in enumerate(f"meant {name}" for name, _ in COLOURS)]
     return {"DATA": driven(steps, end)}, marks
+
+
+def led_level():
+    """Five LEDs sent the same colour by a 3.3 V output: the first LED, on 5 V, takes a line above 3.2 V as high (its
+    data sheet asks for 3.5 V), and the strip's own switching moves the line about it. What it makes of each bit it
+    passes on as a 5 V pulse of its own."""
+    steps, end = leds(SAME * 5, 1)
+    v = driven(steps, end)
+    t = np.arange(len(v)) / HZ
+    noise = 0.08 * np.sin(2 * np.pi * 37e3 * t + 0.6) + 0.06 * np.sin(2 * np.pi * 173e3 * t)
+    v = v + noise * (v / VDD)                        # (its ground is the output's too while the line is low)
+    out, wrong = [(0, 0)], set()
+    for i, (at, _) in enumerate(steps[1::2]):
+        bit = v[round((at + 0.6e-6) * HZ)] > 3.2     # the level a little after the edge says which bit it is
+        if bit != (SAME * 5)[i // 8] >> 7 - i % 8 & 1:
+            wrong.add(i // 24)
+        if i >= 24:                                  # (its own three bytes it keeps)
+            out += [(at + 0.3e-6, 1), (at + (1.1e-6 if bit else 0.65e-6), 0)]
+    marks = [(round((60e-6 + i * 30e-6) * HZ), round((60e-6 + (i + 1) * 30e-6) * HZ), f"LED {i + 1} wrong")
+             for i in sorted(wrong - {0})]           # (what LED 1 made of its own bytes is on neither line)
+    return {"DIN": v, "DOUT": driven(out, end, top=5.0)}, marks
 
 
 def said(protocol, r):
@@ -568,7 +590,7 @@ def said(protocol, r):
 
 GOOD = [("write", 0x48, "00"), ("read", 0x48, "1980")]
 SAMPLES = {
-    # name: (maker, the picture's range (or {picture: its range}), protocol, what WireSkein must read)
+    # name: (maker, the picture's range (or {picture: its range}), protocol, what WireSkein must read (or {data line: it}))
     "i2c-clean": (clean, None, "i2c", GOOD),
     "i2c-spikes": (spikes, {"picture": ("95us", "215us"), "zoom": ("160us", "172us")}, "i2c", GOOD),
     "i2c-weak-pullup": (weak_pullup, ("50us", "170us"), "i2c", GOOD),
@@ -606,8 +628,10 @@ REAL = {
     "i2c-bouncing-edges": ({"picture": None, "zoom": ("96.6us", "97.1us")}, "i2c", [("write", 0x42, "")]),
     "can-no-ack": ({"picture": ("20us", "330us"), "passive": ("2210us", "2700us")}, "can", [(0x123, "0102", False)] * 21),
 }
+SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
+                        {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
 RATE = {"spi-ringing": 200_000_000}          # the ticks a second, where not HZ
-RANGE = {"spi-ringing": (0.7, 4.7)}          # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
+RANGE = {"spi-ringing": (0.7, 4.7), "led-level": (0.5, 6.0)}          # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte
 UNSURE = {"spi-ringing", "i2c-stuck"}
 
@@ -622,8 +646,13 @@ def run(*a):
 def check(name, f, protocol, want, verdicts):
     claims = json.loads(run("analyze", f))["parts"][0]["claims"]
     read = [(c["protocol"], c["verdict"]) for c in claims]
-    got = said(protocol, claims[0]["result"]) if claims else None
-    if len(read) != 1 or read[0] not in [(protocol, v) for v in verdicts] or got != want:
+    # (more than one bus: what each data line must read)
+    if several := isinstance(want, dict):
+        got = {c["roles"].get("data"): said(protocol, c["result"]) for c in claims}
+    else:
+        got = said(protocol, claims[0]["result"]) if claims else None
+    n = len(want) if several else 1
+    if len(read) != n or any(x not in [(protocol, v) for v in verdicts] for x in read) or got != want:
         raise SystemExit(f"{name}: read as {read} {got}, not {want}")
 
 

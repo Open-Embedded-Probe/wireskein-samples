@@ -60,6 +60,7 @@
 | 症状 | サンプル | |
 |---|---|---|
 | 赤のつもりが緑に、緑のつもりが赤に光る。青は合っている | [RGB LED: 赤と緑が入れ替わる](led-order/README.ja.md) | [<img src="led-order/picture.svg" width="360" alt="">](led-order/README.ja.md) |
+| ときどき色がちらつく、変わる。送ったバイトは正しい | [RGB LED: 3.3 V の信号を 5 V のテープに入れている](led-level/README.ja.md) | [<img src="led-level/picture.svg" width="360" alt="">](led-level/README.ja.md) |
 
 ## サンプルについて
 
