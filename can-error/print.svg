@@ -29,16 +29,21 @@
 <path class="f3" fill-opacity="0.35" d="M473.69 133.5H474.69V154.5H473.69Z"/>
 <path class="f10" d="M656.35 133.5H906.43V154.5H656.35Z"/>
 <path class="f3" fill-opacity="0.35" d="M656.35 133.5H657.35V154.5H656.35Z"/>
+<path class="f17" fill-opacity="0.1" d="M473.69 133H622.37V155H473.69Z"/>
+<path class="f17" d="M473.69 133H622.37V134.5H473.69ZM473.69 153.5H622.37V155H473.69ZM473.69 134.5H475.19V153.5H473.69ZM620.87 134.5H622.37V153.5H620.87Z"/>
 <path class="f2" d="M138.83 24H139.83V160H138.83Z"/>
-<path class="f9" fill-opacity="0.08" d="M600.62 24H603.72V160H600.62Z"/>
-<path class="f9" fill-opacity="0.7" d="M603.22 0H604.22V160H603.22Z"/>
-<path class="f9" d="M599.87 0H601.37V160H599.87Z"/>
-<path class="f9" fill-opacity="0.08" d="M603.72 24H622.3V160H603.72Z"/>
-<path class="f9" fill-opacity="0.7" d="M621.8 0H622.8V160H621.8Z"/>
-<path class="f9" d="M602.97 0H604.47V160H602.97Z"/>
-<path class="f9" fill-opacity="0.08" d="M656.35 24H907.12V160H656.35Z"/>
-<path class="f9" fill-opacity="0.7" d="M906.62 0H907.62V160H906.62Z"/>
-<path class="f9" d="M655.6 0H657.1V160H655.6Z"/>
+<path class="f9" fill-opacity="0.7" d="M603.22 0H604.22V24H603.22Z"/>
+<path class="f9" d="M599.87 0H601.37V24H599.87Z"/>
+<path class="f9" fill-opacity="0.12" d="M600.62 25H603.72V131H600.62Z"/>
+<path class="f9" d="M600.62 25H603.72V26.5H600.62ZM600.62 129.5H603.72V131H600.62ZM600.62 26.5H602.12V129.5H600.62ZM602.22 26.5H603.72V129.5H602.22Z"/>
+<path class="f9" fill-opacity="0.7" d="M621.8 0H622.8V24H621.8Z"/>
+<path class="f9" d="M602.97 0H604.47V24H602.97Z"/>
+<path class="f9" fill-opacity="0.12" d="M603.72 25H622.3V131H603.72Z"/>
+<path class="f9" d="M603.72 25H622.3V26.5H603.72ZM603.72 129.5H622.3V131H603.72ZM603.72 26.5H605.22V129.5H603.72ZM620.8 26.5H622.3V129.5H620.8Z"/>
+<path class="f9" fill-opacity="0.7" d="M906.62 0H907.62V24H906.62Z"/>
+<path class="f9" d="M655.6 0H657.1V24H655.6Z"/>
+<path class="f9" fill-opacity="0.12" d="M656.35 25H907.12V131H656.35Z"/>
+<path class="f9" d="M656.35 25H907.12V26.5H656.35ZM656.35 129.5H907.12V131H656.35ZM656.35 26.5H657.85V129.5H656.35ZM905.62 26.5H907.12V129.5H905.62Z"/>
 <svg x="139.33" y="0" width="860.67" height="160" viewBox="139.33 0 860.67 160">
 <text x="142.33" y="12.5" font-size="10.5" class="m f4">0 µs</text>
 <text x="297.13" y="12.5" font-size="10.5" class="m f4">100 µs</text>

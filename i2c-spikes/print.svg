@@ -61,10 +61,13 @@
 <path class="f3" fill-opacity="0.35" d="M911.25 265.5H912.25V286.5H911.25Z"/>
 <path class="f10" d="M983.7 265.5H1000V286.5H983.7Z"/>
 <path class="f3" fill-opacity="0.35" d="M983.7 265.5H984.7V286.5H983.7Z"/>
+<path class="f6" fill-opacity="0.1" d="M292.54 133H304.54V239H292.54Z"/>
+<path class="f6" d="M292.54 133H304.54V134.5H292.54ZM292.54 237.5H304.54V239H292.54ZM292.54 134.5H294.04V237.5H292.54ZM303.04 134.5H304.54V237.5H303.04Z"/>
+<path class="f6" fill-opacity="0.1" d="M627.6 25H639.6V131H627.6Z"/>
+<path class="f6" d="M627.6 25H639.6V26.5H627.6ZM627.6 129.5H639.6V131H627.6ZM627.6 26.5H629.1V129.5H627.6ZM638.1 26.5H639.6V129.5H638.1Z"/>
+<path class="f6" fill-opacity="0.1" d="M785.17 133H797.17V239H785.17Z"/>
+<path class="f6" d="M785.17 133H797.17V134.5H785.17ZM785.17 237.5H797.17V239H785.17ZM785.17 134.5H786.67V237.5H785.17ZM795.67 134.5H797.17V237.5H795.67Z"/>
 <path class="f2" d="M130.14 24H131.14V292H130.14Z"/>
-<path class="f9" fill-opacity="0.08" d="M279.88 24H316.1V292H279.88Z"/>
-<path class="f9" fill-opacity="0.7" d="M315.6 0H316.6V292H315.6Z"/>
-<path class="f9" d="M279.13 0H280.63V292H279.13Z"/>
 <svg x="130.64" y="0" width="869.36" height="292" viewBox="130.64 0 869.36 292">
 <text x="169.86" y="12.5" font-size="10.5" class="m f4">100 µs</text>
 <text x="314.76" y="12.5" font-size="10.5" class="m f4">120 µs</text>
@@ -103,9 +106,11 @@
 <text x="875.03" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="947.48" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="991.85" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-</svg>
-<svg x="0" y="0" width="1000" height="292" viewBox="0 0 1000 292">
-<rect class="f9" x="278.88" y="0" width="32.82" height="14.3"/>
-<text x="280.88" y="11" font-size="11" class="f0">spike</text>
+<rect class="f0" x="308.54" y="164.85" width="99.15" height="14.3"/>
+<text x="310.54" y="175.85" font-size="11" class="f6">Thin pulse 100 ns</text>
+<rect class="f0" x="643.6" y="56.85" width="99.15" height="14.3"/>
+<text x="645.6" y="67.85" font-size="11" class="f6">Thin pulse 100 ns</text>
+<rect class="f0" x="801.17" y="164.85" width="99.15" height="14.3"/>
+<text x="803.17" y="175.85" font-size="11" class="f6">Thin pulse 100 ns</text>
 </svg>
 </svg>

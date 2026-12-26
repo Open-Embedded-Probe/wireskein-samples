@@ -91,16 +91,25 @@
 <path class="f3" fill-opacity="0.35" d="M865.23 265.5H866.23V286.5H865.23Z"/>
 <path class="f10" d="M880.69 265.5H900V286.5H880.69Z"/>
 <path class="f3" fill-opacity="0.35" d="M880.69 265.5H881.69V286.5H880.69Z"/>
+<path class="f17" fill-opacity="0.1" d="M239.29 241H382.33V287H239.29Z"/>
+<path class="f17" d="M239.29 241H382.33V242.5H239.29ZM239.29 285.5H382.33V287H239.29ZM239.29 242.5H240.79V285.5H239.29ZM380.83 242.5H382.33V285.5H380.83Z"/>
+<path class="f17" fill-opacity="0.1" d="M498.17 241H641.21V287H498.17Z"/>
+<path class="f17" d="M498.17 241H641.21V242.5H498.17ZM498.17 285.5H641.21V287H498.17ZM498.17 242.5H499.67V285.5H498.17ZM639.71 242.5H641.21V285.5H639.71Z"/>
+<path class="f17" fill-opacity="0.1" d="M757.04 241H900.08V287H757.04Z"/>
+<path class="f17" d="M757.04 241H900.08V242.5H757.04ZM757.04 285.5H900.08V287H757.04ZM757.04 242.5H758.54V285.5H757.04ZM898.58 242.5H900.08V285.5H898.58Z"/>
 <path class="f2" d="M130.14 24H131.14V292H130.14Z"/>
-<path class="f9" fill-opacity="0.08" d="M358.61 24H374.06V292H358.61Z"/>
-<path class="f9" fill-opacity="0.7" d="M373.56 0H374.56V292H373.56Z"/>
-<path class="f9" d="M357.86 0H359.36V292H357.86Z"/>
-<path class="f9" fill-opacity="0.08" d="M617.48 24H632.94V292H617.48Z"/>
-<path class="f9" fill-opacity="0.7" d="M632.44 0H633.44V292H632.44Z"/>
-<path class="f9" d="M616.73 0H618.23V292H616.73Z"/>
-<path class="f9" fill-opacity="0.08" d="M876.36 24H891.81V292H876.36Z"/>
-<path class="f9" fill-opacity="0.7" d="M891.31 0H892.31V292H891.31Z"/>
-<path class="f9" d="M875.61 0H877.11V292H875.61Z"/>
+<path class="f9" fill-opacity="0.7" d="M373.56 0H374.56V24H373.56Z"/>
+<path class="f9" d="M357.86 0H359.36V24H357.86Z"/>
+<path class="f9" fill-opacity="0.12" d="M358.61 133H374.06V239H358.61Z"/>
+<path class="f9" d="M358.61 133H374.06V134.5H358.61ZM358.61 237.5H374.06V239H358.61ZM358.61 134.5H360.11V237.5H358.61ZM372.56 134.5H374.06V237.5H372.56Z"/>
+<path class="f9" fill-opacity="0.7" d="M632.44 0H633.44V24H632.44Z"/>
+<path class="f9" d="M616.73 0H618.23V24H616.73Z"/>
+<path class="f9" fill-opacity="0.12" d="M617.48 133H632.94V239H617.48Z"/>
+<path class="f9" d="M617.48 133H632.94V134.5H617.48ZM617.48 237.5H632.94V239H617.48ZM617.48 134.5H618.98V237.5H617.48ZM631.44 134.5H632.94V237.5H631.44Z"/>
+<path class="f9" fill-opacity="0.7" d="M891.31 0H892.31V24H891.31Z"/>
+<path class="f9" d="M875.61 0H877.11V24H875.61Z"/>
+<path class="f9" fill-opacity="0.12" d="M876.36 133H891.81V239H876.36Z"/>
+<path class="f9" d="M876.36 133H891.81V134.5H876.36ZM876.36 237.5H891.81V239H876.36ZM876.36 134.5H877.86V237.5H876.36ZM890.31 134.5H891.81V237.5H890.31Z"/>
 <svg x="130.64" y="0" width="869.36" height="292" viewBox="130.64 0 869.36 292">
 <text x="133.64" y="12.5" font-size="10.5" class="m f4">0 µs</text>
 <text x="288.19" y="12.5" font-size="10.5" class="m f4">100 µs</text>
@@ -160,6 +169,12 @@
 <text x="857.5" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="872.96" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="890.34" y="279.85" font-size="11" text-anchor="middle" class="m f3">1</text>
+<rect class="f0" x="386.33" y="268.85" width="59.99" height="14.3"/>
+<text x="388.33" y="279.85" font-size="11" class="f17">No answer</text>
+<rect class="f0" x="645.21" y="268.85" width="59.99" height="14.3"/>
+<text x="647.21" y="279.85" font-size="11" class="f17">No answer</text>
+<rect class="f0" x="904.08" y="268.85" width="59.99" height="14.3"/>
+<text x="906.08" y="279.85" font-size="11" class="f17">No answer</text>
 </svg>
 <svg x="0" y="0" width="1000" height="292" viewBox="0 0 1000 292">
 <rect class="f9" x="357.61" y="0" width="42.72" height="14.3"/>

@@ -28,7 +28,7 @@ VDD = 3.3
 
 
 class I2C:
-    """Who pulls each line low when, as (time, level) steps in seconds; marks at the places worth a look."""
+    """Who pulls each line low when, as (time, level) steps in seconds; marks where a page points at a place."""
 
     def __init__(self, khz=100):
         self.q = 1 / (khz * 1000) / 4
@@ -197,14 +197,12 @@ def spikes():
     b = temperature()
     lines = i2c(b)
     rng = np.random.default_rng(4)
-    marks = []
     for k, t in enumerate(np.linspace(80e-6, b.t - 40e-6, 14) + rng.uniform(-9e-6, 9e-6, 14)):
         v = lines["SDA" if k % 2 else "SCL"]
         i = round(t * HZ)
         d = np.exp(-np.arange(12) / 1.6) * 3.0
         v[i:i + 12] += -d if v[i] > VDD / 2 else d
-        marks.append((i - 50, i + 50, "spike"))
-    return {k: np.clip(v, -0.3, 3.6) for k, v in lines.items()}, marks[1:2]
+    return {k: np.clip(v, -0.3, 3.6) for k, v in lines.items()}, []
 
 
 def weak_pullup():
@@ -216,7 +214,7 @@ def nak():
     b = temperature(nak_address=True)
     at = [round(t * HZ) for t in b.marks["ack"]]
     q = round(b.q * HZ)
-    return i2c(b), [(t, t + 4 * q, "no ACK") for t in at]
+    return i2c(b), [(t, t + 4 * q, "no ACK", "SDA") for t in at]
 
 
 def stuck():
@@ -236,7 +234,6 @@ def stuck():
     b.t += b.q
     b._set(b.scl, 1)                                 # (the third bit, a 0: here the microcontroller starts again)
     b.t += 2 * b.q
-    held = b.t
     b.t += 250e-6                                    # (thousands of times longer in truth: until somebody acts)
     clocks = b.t
     for k in [*left[3:], 1, 1, 1, 1]:                # (the chip's bits, then nobody's ACK: it lets go)
@@ -254,8 +251,7 @@ def stuck():
     for mine, more in ((b.scl, after.scl), (b.sda, after.sda)):
         mine += [(b.t + t, level) for t, level in more[1:]]
     b.t += after.t
-    marks = [(held, clocks, "held low"), (clocks, end, "9 clocks")]
-    return i2c(b), [(round(t0 * HZ), round(t1 * HZ), label) for t0, t1, label in marks]
+    return i2c(b), [(round(clocks * HZ), round(end * HZ), "9 clocks", "SCL")]
 
 
 def stretch():
@@ -267,14 +263,12 @@ def stretch():
     b.byte(0xE5)
     b.again()
     b.byte(0x40 << 1 | 1)
-    held = b.t - 2 * b.q                             # (the clock as low as it always is, and then goes on being)
     b.t += 600e-6                                    # (up to 29 ms in truth)
-    marks = [(held, b.t + b.q, "held by the sensor")]
     b.byte(0x68)
     b.byte(0x3A)
     b.byte(0x7C, nak=True)
     b.stop()
-    return i2c(b), [(round(t0 * HZ), round(t1 * HZ), label) for t0, t1, label in marks]
+    return i2c(b), []
 
 
 TEXT = b"temp=25.5\r\nhumi=48.2\r\n"
@@ -341,7 +335,7 @@ def can_clean():
             if steps[-1][1] != b:
                 steps.append((t, b))
             if field in ("stuffed", "ACK") and len(marks) < 6:
-                marks.append((round(t * HZ), round((t + 2e-6) * HZ), field))
+                marks.append((round(t * HZ), round((t + 2e-6) * HZ), field, "RX"))
             t += 2e-6
         t += 60e-6
     rx = driven(steps, t)
@@ -376,7 +370,7 @@ def can_error():
     send(good)
     marks.append((begun, t, "sent again"))
     t += 60e-6
-    return {"RX": driven(steps, t)}, [(round(t0 * HZ), round(t1 * HZ), label) for t0, t1, label in marks]
+    return {"RX": driven(steps, t)}, [(round(t0 * HZ), round(t1 * HZ), label, "RX") for t0, t1, label in marks]
 
 
 PAGE = b"WireSkein sample"
@@ -439,7 +433,7 @@ def i2s(late=1):
     put("BCLK", 0)
     first = round((10e-6 + (30 * 64 + late) * 2 * half) * HZ)       # (of the frame in the pictures: both samples below 0)
     return ({k: driven(v, t + 10e-6, slew=10e-9) for k, v in lines.items()},
-            [(first, first + round(2 * half * HZ), "first bit")])
+            [(first, first + round(2 * half * HZ), "first bit", "SD")])
 
 
 def i2s_clean():
@@ -545,7 +539,7 @@ def led_order():
     """Red, green, blue and a dim white sent to four LEDs as red, green, blue: the LEDs take the first byte for green."""
     data = bytes(b for _, colour in COLOURS for b in colour)
     steps, end = leds(data, 2)
-    marks = [(round((60e-6 + i * 30e-6) * HZ), round((60e-6 + (i + 1) * 30e-6) * HZ), label)
+    marks = [(round((60e-6 + i * 30e-6) * HZ), round((60e-6 + (i + 1) * 30e-6) * HZ), label, "DATA")
              for i, label in enumerate(f"meant {name}" for name, _ in COLOURS)]
     return {"DATA": driven(steps, end)}, marks
 
@@ -559,16 +553,12 @@ def led_level():
     t = np.arange(len(v)) / HZ
     noise = 0.08 * np.sin(2 * np.pi * 37e3 * t + 0.6) + 0.06 * np.sin(2 * np.pi * 173e3 * t)
     v = v + noise * (v / VDD)                        # (its ground is the output's too while the line is low)
-    out, wrong = [(0, 0)], set()
+    out = [(0, 0)]
     for i, (at, _) in enumerate(steps[1::2]):
         bit = v[round((at + 0.6e-6) * HZ)] > 3.2     # the level a little after the edge says which bit it is
-        if bit != (SAME * 5)[i // 8] >> 7 - i % 8 & 1:
-            wrong.add(i // 24)
         if i >= 24:                                  # (its own three bytes it keeps)
             out += [(at + 0.3e-6, 1), (at + (1.1e-6 if bit else 0.65e-6), 0)]
-    marks = [(round((60e-6 + i * 30e-6) * HZ), round((60e-6 + (i + 1) * 30e-6) * HZ), f"LED {i + 1} wrong")
-             for i in sorted(wrong - {0})]           # (what LED 1 made of its own bytes is on neither line)
-    return {"DIN": v, "DOUT": driven(out, end, top=5.0)}, marks
+    return {"DIN": v, "DOUT": driven(out, end, top=5.0)}, []
 
 
 def said(protocol, r):
@@ -611,7 +601,7 @@ SAMPLES = {
     "spi-mode": (spi_mode, ("5us", "55us"), "spi", [(o.hex(), None) for o in SENT]),
     "spi-cs": (spi_cs, ("5us", "75us"), "spi", [(f"{b:02x}", None) for o in SENT for b in o]),
 }
-SAMPLES["spi-ringing"] = (spi_ringing, {"picture": ("10us", "20.5us"), "zoom": ("14.4us", "15.4us")}, "spi",
+SAMPLES["spi-ringing"] = (spi_ringing, {"picture": ("10us", "20.5us"), "zoom": ("11.9us", "12.9us")}, "spi",
                           [("9f000000", None), ("06", None), ("0300010000000000", None)])
 # (the first frame is not read: nothing before it says where it began)
 FRAME = {"picture": ("633us", "657.5us"), "zoom": ("634us", "637.5us")}
@@ -694,7 +684,8 @@ def make(name):
     # (the same id each time: a sample made again holds the same, and its file is kept as it is)
     ff.write(new, hz, ch, capture_id=(name.encode().hex() + "0" * 32)[:32])
     if marks:
-        ff.set_markers(new, [{"t": a, "end": e, "label": label, "by": "samples"} for a, e, label in marks])
+        ff.set_markers(new, [{"t": a, "end": e, "label": label, "by": "samples", "line": line}
+                             for a, e, label, line in marks])
     if f.exists() and held(f) == held(new):
         new.unlink()
     else:

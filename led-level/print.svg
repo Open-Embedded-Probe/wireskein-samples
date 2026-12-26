@@ -53,20 +53,18 @@
 <path class="f3" fill-opacity="0.35" d="M672.78 265.5H673.78V286.5H672.78Z"/>
 <path class="f10" d="M824.5 265.5H976.23V286.5H824.5Z"/>
 <path class="f3" fill-opacity="0.35" d="M824.5 265.5H825.5V286.5H824.5Z"/>
+<path class="f17" fill-opacity="0.1" d="M369.33 265H521.31V287H369.33Z"/>
+<path class="f17" d="M369.33 265H521.31V266.5H369.33ZM369.33 285.5H521.31V287H369.33ZM369.33 266.5H370.83V285.5H369.33ZM519.81 266.5H521.31V285.5H519.81Z"/>
+<path class="f17" fill-opacity="0.1" d="M672.78 265H824.76V287H672.78Z"/>
+<path class="f17" d="M672.78 265H824.76V266.5H672.78ZM672.78 285.5H824.76V287H672.78ZM672.78 266.5H674.28V285.5H672.78ZM823.26 266.5H824.76V285.5H823.26Z"/>
 <path class="f2" d="M165.01 24H166.01V292H165.01Z"/>
-<path class="f9" fill-opacity="0.08" d="M367.81 24H519.54V292H367.81Z"/>
-<path class="f9" fill-opacity="0.7" d="M519.04 0H520.04V292H519.04Z"/>
-<path class="f9" d="M367.06 0H368.56V292H367.06Z"/>
-<path class="f9" fill-opacity="0.08" d="M671.26 24H822.99V292H671.26Z"/>
-<path class="f9" fill-opacity="0.7" d="M822.49 0H823.49V292H822.49Z"/>
-<path class="f9" d="M670.51 0H672.01V292H670.51Z"/>
 <svg x="165.51" y="0" width="834.49" height="292" viewBox="165.51 0 834.49 292">
 <text x="219.09" y="12.5" font-size="10.5" class="m f4">60 µs</text>
 <text x="320.24" y="12.5" font-size="10.5" class="m f4">80 µs</text>
-<text x="421.39" y="12.5" font-size="10.5" class="m f4"></text>
+<text x="421.39" y="12.5" font-size="10.5" class="m f4">100 µs</text>
 <text x="522.54" y="12.5" font-size="10.5" class="m f4">120 µs</text>
 <text x="623.69" y="12.5" font-size="10.5" class="m f4">140 µs</text>
-<text x="724.84" y="12.5" font-size="10.5" class="m f4"></text>
+<text x="724.84" y="12.5" font-size="10.5" class="m f4">160 µs</text>
 <text x="825.99" y="12.5" font-size="10.5" class="m f4">180 µs</text>
 <text x="927.14" y="12.5" font-size="10.5" class="m f4">200 µs</text>
 </svg>
@@ -94,11 +92,7 @@
 <text x="596.92" y="279.85" font-size="11" text-anchor="middle" class="m f3">50 f0 10</text>
 <text x="748.64" y="279.85" font-size="11" text-anchor="middle" class="m f3">40 f0 10</text>
 <text x="900.37" y="279.85" font-size="11" text-anchor="middle" class="m f3">50 f0 10</text>
-</svg>
-<svg x="0" y="0" width="1000" height="292" viewBox="0 0 1000 292">
-<rect class="f9" x="366.81" y="0" width="72.42" height="14.3"/>
-<text x="368.81" y="11" font-size="11" class="f0">LED 2 wrong</text>
-<rect class="f9" x="670.26" y="0" width="72.42" height="14.3"/>
-<text x="672.26" y="11" font-size="11" class="f0">LED 4 wrong</text>
+<rect class="f0" x="202.49" y="268.85" width="162.84" height="14.3"/>
+<text x="204.49" y="279.85" font-size="11" class="f17">LED 2: 50F010 in, 50B010 out</text>
 </svg>
 </svg>

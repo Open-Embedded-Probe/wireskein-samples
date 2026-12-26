@@ -4,6 +4,8 @@
 
 What a bus looks like when it works, and when it does not. Each sample has a picture, what to look at in it, the usual causes, and the recording itself. Press a picture on a sample's page to open the recording in the browser with [WireSkein](https://github.com/open-embedded-probe/wireskein); nothing to install.
 
+The frames on the waves, with a few words beside each (*Clock stretch 608 µs*, *Thin pulse*), are what WireSkein finds by itself: red did not work, orange is close to not working, blue is good to know. Names on the ruler above the waves are markers put there by hand.
+
 Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise is it?](noise/)
 
 ## I2C

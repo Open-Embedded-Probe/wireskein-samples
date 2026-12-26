@@ -34,6 +34,8 @@
 <path class="f3" fill-opacity="0.35" d="M130.64 265.5H131.64V286.5H130.64Z"/>
 <path class="f10" d="M329.87 265.5H1000V286.5H329.87Z"/>
 <path class="f3" fill-opacity="0.35" d="M329.87 265.5H330.87V286.5H329.87Z"/>
+<path class="f6" fill-opacity="0.1" d="M442.78 25H459.65V131H442.78Z"/>
+<path class="f6" d="M442.78 25H459.65V26.5H442.78ZM442.78 129.5H459.65V131H442.78ZM442.78 26.5H444.28V129.5H442.78ZM458.15 26.5H459.65V129.5H458.15Z"/>
 <path class="f2" d="M130.14 24H131.14V292H130.14Z"/>
 <svg x="130.64" y="0" width="869.36" height="292" viewBox="130.64 0 869.36 292">
 <text x="278.53" y="12.5" font-size="10.5" class="m f4">162 µs</text>
@@ -60,5 +62,7 @@
 <svg x="130.64" y="24" width="869.36" height="268" viewBox="130.64 24 869.36 268">
 <text x="230.25" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="664.93" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
+<rect class="f0" x="463.65" y="56.85" width="99.15" height="14.3"/>
+<text x="465.65" y="67.85" font-size="11" class="f6">Thin pulse 100 ns</text>
 </svg>
 </svg>

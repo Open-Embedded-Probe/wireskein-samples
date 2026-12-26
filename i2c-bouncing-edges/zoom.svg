@@ -35,6 +35,9 @@
 <path class="f3" fill-opacity="0.35" d="M86.48 105.5H87.48V126.5H86.48Z"/>
 <path class="f10" d="M598.05 105.5H1000V126.5H598.05Z"/>
 <path class="f3" fill-opacity="0.35" d="M598.05 105.5H599.05V126.5H598.05Z"/>
+<path class="f17" d="M86.48 81H1000V82.5H86.48ZM86.48 125.5H1000V127H86.48Z"/>
+<path class="f6" fill-opacity="0.1" d="M503.7 25H619.32V51H503.7Z"/>
+<path class="f6" d="M503.7 25H619.32V26.5H503.7ZM503.7 49.5H619.32V51H503.7ZM503.7 26.5H505.2V49.5H503.7ZM617.82 26.5H619.32V49.5H617.82Z"/>
 <path class="f2" d="M85.98 24H86.98V132H85.98Z"/>
 <svg x="86.48" y="0" width="913.52" height="132" viewBox="86.48 0 913.52 132">
 <text x="89.48" y="12.5" font-size="10.5" class="m f4">96.60 µs</text>
@@ -62,5 +65,7 @@
 <svg x="86.48" y="24" width="913.52" height="108" viewBox="86.48 24 913.52 108">
 <text x="342.27" y="119.85" font-size="11" text-anchor="middle" class="m f3">1</text>
 <text x="799.03" y="119.85" font-size="11" text-anchor="middle" class="m f3">0</text>
+<rect class="f0" x="623.32" y="30.85" width="114.22" height="14.3"/>
+<text x="625.32" y="41.85" font-size="11" class="f6">Bouncing edge 50 ns</text>
 </svg>
 </svg>

@@ -19,6 +19,7 @@ A strip of addressable LEDs (WS2812B, "NeoPixel") on 5 V flickers: now and then 
 | LED 4 | `50 F0 10` | `40 F0 10`: less green |
 | LED 5 | `50 F0 10` | `50 F0 10` |
 
+- WireSkein compares the two lines by itself and frames the LEDs whose colour changed on the way.
 - **Every byte on `DIN` is right.** A logic analyzer on the microcontroller's pin finds nothing wrong, and neither does WireSkein: it sets its threshold (dashed) half way up this signal. The LED does not.
 - The numbers at the left of the lines tell the reason: `DIN` reaches about 3.4 V, `DOUT` 5 V. A WS2812B asks for 0.7 times its supply as a high, 3.5 V here. This LED really switches at 3.2 V, which is why most bits still get through.
 - The top of `DIN` is not flat. The strip's own current moves it by a tenth of a volt or so, and a bit that dips under the LED's limit is lost. The second long pulse below (a 1) leaves the LED as a short one (a 0):

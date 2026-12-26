@@ -71,16 +71,16 @@
 <path class="f3" fill-opacity="0.35" d="M761.89 265.5H762.89V286.5H761.89Z"/>
 <path class="f10" d="M777.04 265.5H792.18V286.5H777.04Z"/>
 <path class="f3" fill-opacity="0.35" d="M777.04 265.5H778.04V286.5H777.04Z"/>
+<path class="f17" fill-opacity="0.1" d="M304.64 133H696.45V239H304.64Z"/>
+<path class="f17" d="M304.64 133H696.45V134.5H304.64ZM304.64 237.5H696.45V239H304.64ZM304.64 134.5H306.14V237.5H304.64ZM694.95 134.5H696.45V237.5H694.95Z"/>
 <path class="f2" d="M136.41 24H137.41V292H136.41Z"/>
-<path class="f9" fill-opacity="0.08" d="M314.83 24H693.38V292H314.83Z"/>
-<path class="f9" fill-opacity="0.7" d="M692.88 0H693.88V292H692.88Z"/>
-<path class="f9" d="M314.08 0H315.58V292H314.08Z"/>
-<path class="f9" fill-opacity="0.08" d="M693.38 24H833.44V292H693.38Z"/>
-<path class="f9" fill-opacity="0.7" d="M832.94 0H833.94V292H832.94Z"/>
-<path class="f9" d="M692.63 0H694.13V292H692.63Z"/>
+<path class="f9" fill-opacity="0.7" d="M832.94 0H833.94V24H832.94Z"/>
+<path class="f9" d="M692.63 0H694.13V24H692.63Z"/>
+<path class="f9" fill-opacity="0.12" d="M693.38 25H833.44V131H693.38Z"/>
+<path class="f9" d="M693.38 25H833.44V26.5H693.38ZM693.38 129.5H833.44V131H693.38ZM693.38 26.5H694.88V129.5H693.38ZM831.94 26.5H833.44V129.5H831.94Z"/>
 <svg x="136.91" y="0" width="863.09" height="292" viewBox="136.91 0 863.09 292">
 <text x="185.34" y="12.5" font-size="10.5" class="m f4">300 µs</text>
-<text x="336.76" y="12.5" font-size="10.5" class="m f4"></text>
+<text x="336.76" y="12.5" font-size="10.5" class="m f4">400 µs</text>
 <text x="488.17" y="12.5" font-size="10.5" class="m f4">500 µs</text>
 <text x="639.59" y="12.5" font-size="10.5" class="m f4">600 µs</text>
 <text x="791.01" y="12.5" font-size="10.5" class="m f4">700 µs</text>
@@ -122,10 +122,10 @@
 <text x="754.32" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <text x="769.46" y="279.85" font-size="11" text-anchor="middle" class="m f3">1</text>
 <text x="784.61" y="279.85" font-size="11" text-anchor="middle" class="m f3">1</text>
+<rect class="f0" x="443.05" y="164.85" width="114.99" height="14.3"/>
+<text x="445.05" y="175.85" font-size="11" class="f17">SDA held low 255 µs</text>
 </svg>
 <svg x="0" y="0" width="1000" height="292" viewBox="0 0 1000 292">
-<rect class="f9" x="313.83" y="0" width="49.98" height="14.3"/>
-<text x="315.83" y="11" font-size="11" class="f0">held low</text>
 <rect class="f9" x="692.38" y="0" width="49.1" height="14.3"/>
 <text x="694.38" y="11" font-size="11" class="f0">9 clocks</text>
 </svg>

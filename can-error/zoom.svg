@@ -22,13 +22,16 @@
 <path class="f16" d="M3.5 140.5H10.5V147.5H3.5Z"/>
 <path class="f13" d="M139.33 133.5H968.55V154.5H139.33Z"/>
 <path class="f3" fill-opacity="0.35" d="M139.33 133.5H140.33V154.5H139.33Z"/>
+<path class="f17" d="M139.33 133H968.55V134.5H139.33ZM139.33 153.5H968.55V155H139.33ZM967.05 134.5H968.55V153.5H967.05Z"/>
 <path class="f2" d="M138.83 24H139.83V160H138.83Z"/>
-<path class="f9" fill-opacity="0.08" d="M503.46 24H569.66V160H503.46Z"/>
-<path class="f9" fill-opacity="0.7" d="M569.16 0H570.16V160H569.16Z"/>
-<path class="f9" d="M502.71 0H504.21V160H502.71Z"/>
-<path class="f9" fill-opacity="0.08" d="M569.66 24H966.9V160H569.66Z"/>
-<path class="f9" fill-opacity="0.7" d="M966.4 0H967.4V160H966.4Z"/>
-<path class="f9" d="M568.91 0H570.41V160H568.91Z"/>
+<path class="f9" fill-opacity="0.7" d="M569.16 0H570.16V24H569.16Z"/>
+<path class="f9" d="M502.71 0H504.21V24H502.71Z"/>
+<path class="f9" fill-opacity="0.12" d="M503.46 25H569.66V131H503.46Z"/>
+<path class="f9" d="M503.46 25H569.66V26.5H503.46ZM503.46 129.5H569.66V131H503.46ZM503.46 26.5H504.96V129.5H503.46ZM568.16 26.5H569.66V129.5H568.16Z"/>
+<path class="f9" fill-opacity="0.7" d="M966.4 0H967.4V24H966.4Z"/>
+<path class="f9" d="M568.91 0H570.41V24H568.91Z"/>
+<path class="f9" fill-opacity="0.12" d="M569.66 25H966.9V131H569.66Z"/>
+<path class="f9" d="M569.66 25H966.9V26.5H569.66ZM569.66 129.5H966.9V131H569.66ZM569.66 26.5H571.16V129.5H569.66ZM965.4 26.5H966.9V129.5H965.4Z"/>
 <svg x="139.33" y="0" width="860.67" height="160" viewBox="139.33 0 860.67 160">
 <text x="241.64" y="12.5" font-size="10.5" class="m f4">290 µs</text>
 <text x="407.15" y="12.5" font-size="10.5" class="m f4">295 µs</text>

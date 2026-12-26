@@ -11,9 +11,9 @@ The microcontroller starts again in the middle of a read, and from then on every
 ## What to look at
 
 - The read (`0x48`, R) stops in its third bit. SCL goes high and stays there: the microcontroller has let go of the bus.
-- **SDA stays low** (marked *held low*). The chip was sending a 0 when the clock stopped, and it waits for the next clock before it goes on. It is not broken; it does not know that the other side started again.
+- **SDA stays low** (the frame WireSkein puts there by itself). The chip was sending a 0 when the clock stopped, and it waits for the next clock before it goes on. It is not broken; it does not know that the other side started again.
 - While SDA is low nobody can make a start, which is SDA *falling* while SCL is high. So the microcontroller's I2C hardware says that the bus is busy.
-- Then the cure (marked *9 clocks*): the master clocks SCL without touching SDA. The chip sends the rest of its byte (`19`), finds no ACK in the ninth bit, and lets go. A stop (P), and the same read works again.
+- Then the cure (marked *9 clocks* on SCL): the master clocks SCL without touching SDA. The chip sends the rest of its byte (`19`), finds no ACK in the ninth bit, and lets go. A stop (P), and the same read works again.
 - How far the chip had got is not known, but nine clocks are always enough: a byte and its ACK.
 
 (The bus is held for 0.25 ms here to fit in the picture. In truth it lasts until somebody does something.)

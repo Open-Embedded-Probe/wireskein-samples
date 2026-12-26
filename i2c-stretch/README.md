@@ -10,7 +10,7 @@
 
 ## What to look at
 
-- The write (`E5`) and the address of the read go at 100 kHz. Then SCL stays low (marked *held by the sensor*).
+- The write (`E5`) and the address of the read go at 100 kHz. Then SCL stays low (WireSkein says so by itself: the *Clock stretch* frame, with how long).
 - **The hold comes after an ACK**, between two bytes. The sensor has answered to its address, so it is there and it has understood.
 - When the sensor lets go, the clock goes on as if nothing had been, and the three bytes come: `68 3A`, the humidity (44.9 %), and `7C`, their checksum.
 - Nothing on the wire says *who* holds the clock. Only the place tells: a master has no reason to wait there.

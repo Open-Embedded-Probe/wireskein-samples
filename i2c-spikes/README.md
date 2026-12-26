@@ -10,7 +10,7 @@ The same exchange as [a normal read](../i2c-clean/), beside a wire whose fast ed
 
 ## What to look at
 
-- Thin vertical lines on SCL and SDA where nothing should change. One is marked; zoom in there to see its shape: a sudden jump, then a quick return.
+- Thin vertical lines on SCL and SDA where nothing should change. WireSkein finds them by itself (the *Thin pulse* and *Bouncing edge* frames); zoom in on one to see its shape: a sudden jump, then a quick return.
 - The voltage lines tell a spike from a real edge: a real rise is rounded by the pull-up and stays up.
 - A spike on SCL can count as an extra clock, and every bit after it is off by one. A spike on SDA while SCL is high can look like a start or a stop.
 - WireSkein still reads the bytes: it ignores pulses this short beside the bus's clock. Your microcontroller may not. An I2C input made for 400 kHz must ignore spikes up to 50 ns; these are longer.

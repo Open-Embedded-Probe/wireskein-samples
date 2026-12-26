@@ -45,14 +45,13 @@
 <path class="f10" d="M895.24 241.5H948.57V262.5H895.24Z"/>
 <path class="f3" fill-opacity="0.35" d="M895.24 241.5H896.24V262.5H895.24Z"/>
 <path class="f10" d="M959.2 241.5H961.2V262.5H959.2ZM956.2 241.5H964.2V243.5H956.2ZM957.2 243.5H963.2V245.5H957.2ZM958.2 245.5H962.2V247.5H958.2Z"/>
+<path class="f5" fill-opacity="0.1" d="M364.13 25H775.03V131H364.13Z"/>
+<path class="f5" d="M364.13 25H775.03V26.5H364.13ZM364.13 129.5H775.03V131H364.13ZM364.13 26.5H365.63V129.5H364.13ZM773.53 26.5H775.03V129.5H773.53Z"/>
 <path class="f2" d="M130.14 24H131.14V268H130.14Z"/>
-<path class="f9" fill-opacity="0.08" d="M367.13 24H771.83V268H367.13Z"/>
-<path class="f9" fill-opacity="0.7" d="M771.33 0H772.33V268H771.33Z"/>
-<path class="f9" d="M366.38 0H367.88V268H366.38Z"/>
 <svg x="130.64" y="0" width="869.36" height="268" viewBox="130.64 0 869.36 268">
 <text x="133.64" y="12.5" font-size="10.5" class="m f4">0 µs</text>
 <text x="266.88" y="12.5" font-size="10.5" class="m f4">200 µs</text>
-<text x="400.11" y="12.5" font-size="10.5" class="m f4"></text>
+<text x="400.11" y="12.5" font-size="10.5" class="m f4">400 µs</text>
 <text x="533.35" y="12.5" font-size="10.5" class="m f4">600 µs</text>
 <text x="666.58" y="12.5" font-size="10.5" class="m f4">800 µs</text>
 <text x="799.82" y="12.5" font-size="10.5" class="m f4">1000 µs</text>
@@ -76,9 +75,7 @@
 <text x="860.29" y="255.85" font-size="11" text-anchor="middle" class="m f3">0x3a</text>
 <text x="921.91" y="255.85" font-size="11" text-anchor="middle" class="m f3">7c!</text>
 <text x="972.89" y="255.85" font-size="11" text-anchor="middle" class="m f3">P</text>
-</svg>
-<svg x="0" y="0" width="1000" height="268" viewBox="0 0 1000 268">
-<rect class="f9" x="366.13" y="0" width="101.68" height="14.3"/>
-<text x="368.13" y="11" font-size="11" class="f0">held by the sensor</text>
+<rect class="f0" x="513.13" y="56.85" width="112.9" height="14.3"/>
+<text x="515.13" y="67.85" font-size="11" class="f5">Clock stretch 608 µs</text>
 </svg>
 </svg>

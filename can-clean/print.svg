@@ -29,18 +29,22 @@
 <path class="f10" d="M196.71 133.5H917.09V154.5H196.71Z"/>
 <path class="f3" fill-opacity="0.35" d="M196.71 133.5H197.71V154.5H196.71Z"/>
 <path class="f2" d="M138.83 24H139.83V160H138.83Z"/>
-<path class="f9" fill-opacity="0.08" d="M334.42 24H345.89V160H334.42Z"/>
-<path class="f9" fill-opacity="0.7" d="M345.39 0H346.39V160H345.39Z"/>
-<path class="f9" d="M333.67 0H335.17V160H333.67Z"/>
-<path class="f9" fill-opacity="0.08" d="M403.27 24H414.74V160H403.27Z"/>
-<path class="f9" fill-opacity="0.7" d="M414.24 0H415.24V160H414.24Z"/>
-<path class="f9" d="M402.52 0H404.02V160H402.52Z"/>
-<path class="f9" fill-opacity="0.08" d="M598.35 24H609.83V160H598.35Z"/>
-<path class="f9" fill-opacity="0.7" d="M609.33 0H610.33V160H609.33Z"/>
-<path class="f9" d="M597.6 0H599.1V160H597.6Z"/>
-<path class="f9" fill-opacity="0.08" d="M816.39 24H827.87V160H816.39Z"/>
-<path class="f9" fill-opacity="0.7" d="M827.37 0H828.37V160H827.37Z"/>
-<path class="f9" d="M815.64 0H817.14V160H815.64Z"/>
+<path class="f9" fill-opacity="0.7" d="M345.39 0H346.39V24H345.39Z"/>
+<path class="f9" d="M333.67 0H335.17V24H333.67Z"/>
+<path class="f9" fill-opacity="0.12" d="M334.42 25H345.89V131H334.42Z"/>
+<path class="f9" d="M334.42 25H345.89V26.5H334.42ZM334.42 129.5H345.89V131H334.42ZM334.42 26.5H335.92V129.5H334.42ZM344.39 26.5H345.89V129.5H344.39Z"/>
+<path class="f9" fill-opacity="0.7" d="M414.24 0H415.24V24H414.24Z"/>
+<path class="f9" d="M402.52 0H404.02V24H402.52Z"/>
+<path class="f9" fill-opacity="0.12" d="M403.27 25H414.74V131H403.27Z"/>
+<path class="f9" d="M403.27 25H414.74V26.5H403.27ZM403.27 129.5H414.74V131H403.27ZM403.27 26.5H404.77V129.5H403.27ZM413.24 26.5H414.74V129.5H413.24Z"/>
+<path class="f9" fill-opacity="0.7" d="M609.33 0H610.33V24H609.33Z"/>
+<path class="f9" d="M597.6 0H599.1V24H597.6Z"/>
+<path class="f9" fill-opacity="0.12" d="M598.35 25H609.83V131H598.35Z"/>
+<path class="f9" d="M598.35 25H609.83V26.5H598.35ZM598.35 129.5H609.83V131H598.35ZM598.35 26.5H599.85V129.5H598.35ZM608.33 26.5H609.83V129.5H608.33Z"/>
+<path class="f9" fill-opacity="0.7" d="M827.37 0H828.37V24H827.37Z"/>
+<path class="f9" d="M815.64 0H817.14V24H815.64Z"/>
+<path class="f9" fill-opacity="0.12" d="M816.39 25H827.87V131H816.39Z"/>
+<path class="f9" d="M816.39 25H827.87V26.5H816.39ZM816.39 129.5H827.87V131H816.39ZM816.39 26.5H817.89V129.5H816.39ZM826.37 26.5H827.87V129.5H826.37Z"/>
 <svg x="139.33" y="0" width="860.67" height="160" viewBox="139.33 0 860.67 160">
 <text x="199.71" y="12.5" font-size="10.5" class="m f4">60 µs</text>
 <text x="314.46" y="12.5" font-size="10.5" class="m f4"></text>
