@@ -31,7 +31,15 @@ What a bus looks like when it works, and when it does not. Each sample has a pic
 | (how it should look) | [SPI: a flash chip read and written](spi-clean/) | [<img src="spi-clean/picture.svg" width="360" alt="">](spi-clean/) |
 | The chip does not answer, or its bytes are shifted by one bit | [SPI: the wrong mode](spi-mode/) | [<img src="spi-mode/picture.svg" width="360" alt="">](spi-mode/) |
 | The chip does not answer though every byte sent is right | [SPI: CS let go after every byte](spi-cs/) | [<img src="spi-cs/picture.svg" width="360" alt="">](spi-cs/) |
+| The chip does not answer, at any clock speed; the wires are long | [SPI: the clock rings on a long wire](spi-ringing/) | [<img src="spi-ringing/picture.svg" width="360" alt="">](spi-ringing/) |
 | (normal: four data lines) | [SPI: a flash read over four lines](spi-quad/) | [<img src="spi-quad/picture.svg" width="360" alt="">](spi-quad/) |
+
+## I2S
+
+| What you see | Sample | |
+|---|---|---|
+| (normal) | [I2S: a tone, as it should be](i2s-clean/) | [<img src="i2s-clean/picture.svg" width="360" alt="">](i2s-clean/) |
+| Quiet sounds are fine, loud ones break up; left and right swapped | [I2S: the wrong format](i2s-format/) | [<img src="i2s-format/picture.svg" width="360" alt="">](i2s-format/) |
 
 ## CAN
 

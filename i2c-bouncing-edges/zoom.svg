@@ -35,16 +35,16 @@
 <path class="f3" fill-opacity="0.35" d="M582.55 105.5H583.55V126.5H582.55Z"/>
 <path class="f2" d="M85.98 24H86.98V132H85.98Z"/>
 <svg x="86.48" y="0" width="913.52" height="132" viewBox="86.48 0 913.52 132">
-<text x="89.48" y="12.5" font-size="10.5" class="m f4">96600 ns</text>
-<text x="180.83" y="12.5" font-size="10.5" class="m f4">96650 ns</text>
-<text x="272.18" y="12.5" font-size="10.5" class="m f4">96700 ns</text>
-<text x="363.54" y="12.5" font-size="10.5" class="m f4">96750 ns</text>
-<text x="454.89" y="12.5" font-size="10.5" class="m f4">96800 ns</text>
-<text x="546.24" y="12.5" font-size="10.5" class="m f4">96850 ns</text>
-<text x="637.59" y="12.5" font-size="10.5" class="m f4">96900 ns</text>
-<text x="728.94" y="12.5" font-size="10.5" class="m f4">96950 ns</text>
-<text x="820.3" y="12.5" font-size="10.5" class="m f4">97000 ns</text>
-<text x="911.65" y="12.5" font-size="10.5" class="m f4">97050 ns</text>
+<text x="89.48" y="12.5" font-size="10.5" class="m f4">96.60 µs</text>
+<text x="180.83" y="12.5" font-size="10.5" class="m f4">96.65 µs</text>
+<text x="272.18" y="12.5" font-size="10.5" class="m f4">96.70 µs</text>
+<text x="363.54" y="12.5" font-size="10.5" class="m f4">96.75 µs</text>
+<text x="454.89" y="12.5" font-size="10.5" class="m f4">96.80 µs</text>
+<text x="546.24" y="12.5" font-size="10.5" class="m f4">96.85 µs</text>
+<text x="637.59" y="12.5" font-size="10.5" class="m f4">96.90 µs</text>
+<text x="728.94" y="12.5" font-size="10.5" class="m f4">96.95 µs</text>
+<text x="820.3" y="12.5" font-size="10.5" class="m f4">97.00 µs</text>
+<text x="911.65" y="12.5" font-size="10.5" class="m f4">97.05 µs</text>
 </svg>
 <svg x="0" y="24" width="84.48" height="108" viewBox="0 24 84.48 108">
 <text x="10" y="42.38" font-size="12.5" class="f3">SCL<tspan dx="4" font-size="11" class="f4">(I2C?)</tspan></text>

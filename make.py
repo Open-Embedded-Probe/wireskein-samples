@@ -152,6 +152,18 @@ def volts(steps, end, rise, fall=20e-9, VDD=VDD, low=0.1):
     return out
 
 
+def rings(steps, end, hz, mhz=25, damping=0.09, top=VDD):
+    """The far end of a long wire driven hard: past the level and back, `mhz` times a microsecond, dying away."""
+    t, v = np.arange(round(end * hz)) / hz, np.full(round(end * hz), top * steps[0][1])
+    w = 2 * np.pi * mhz * 1e6
+    wd = w * np.sqrt(1 - damping ** 2)
+    for (_, was), (at, level) in zip(steps, steps[1:]):
+        k = round(at * hz)
+        x = t[k:] - at
+        v[k:] += top * (level - was) * (1 - np.exp(-damping * w * x) * (np.cos(wd * x) + damping * w / wd * np.sin(wd * x)))
+    return np.clip(v, -0.7, top + 0.7)               # (the inputs' protection diodes take the rest)
+
+
 def logic(v, low=1.2, high=1.8):
     """Read as an input with hysteresis: high above `high`, low below `low`, else as it was."""
     said = np.where(v > high, 1, np.where(v < low, 0, -1)).astype(np.int8)
@@ -306,6 +318,57 @@ def spi_cs():
     return flash(SPI(), answers=False, cs_each_byte=True), []
 
 
+# a 1 kHz tone at 48 kHz, two of its waves, 16-bit samples: loud on the left (0.8 of full scale), quiet on the right (0.2)
+TONE = [tuple(round(32767 * a * np.sin(2 * np.pi * n / 48)) for a in (0.8, 0.2)) for n in range(96)]
+
+
+def i2s(late=1):
+    """TONE as a player sends it to a DAC: 64 bit clocks a frame, 32 for each channel, a sample's 16 bits first in its
+    half and zeros after. `late`: the clocks from a change of WS to the sample's first bit (I2S: 1; left-justified: 0).
+    WS is low for the left channel in I2S, high in the left-justified format."""
+    bits = [b for pair in TONE for v in pair for b in [*((v & 0xFFFF) >> (15 - k) & 1 for k in range(16)), *[0] * 16]]
+    half, t = 1 / 48000 / 64 / 2, 10e-6
+    lines = {"BCLK": [(0, 0)], "WS": [(0, late)], "SD": [(0, 0)]}
+
+    def put(line, level):
+        if lines[line][-1][1] != level:
+            lines[line].append((t, level))
+
+    for n in range(len(bits) + 1):                   # (the data and WS change as the clock falls, are read as it rises)
+        put("BCLK", 0)
+        put("WS", (n // 32 + 1 - late) % 2)
+        put("SD", bits[n - late] if 0 <= n - late < len(bits) else 0)
+        t += half
+        put("BCLK", 1)
+        t += half
+    put("BCLK", 0)
+    first = round((10e-6 + (30 * 64 + late) * 2 * half) * HZ)       # (of the frame in the pictures: both samples below 0)
+    return ({k: driven(v, t + 10e-6, slew=10e-9) for k, v in lines.items()},
+            [(first, first + round(2 * half * HZ), "first bit")])
+
+
+def i2s_clean():
+    return i2s()
+
+
+def i2s_format():
+    """The player sends left-justified, the DAC listens for I2S: it takes each sample from its second bit on."""
+    return i2s(late=0)
+
+
+def spi_ringing():
+    """The clock over a long wire with no resistor: each edge crosses the input's threshold again on its way back."""
+    spi = SPI()
+    for out in (b"\x9f\0\0\0", b"\x06", b"\x03\0\x01\0" + bytes(4)):
+        spi.cs(0)
+        for b in out:
+            spi.byte(b)
+        spi.cs(1)
+    hz, end = RATE["spi-ringing"], spi.t + 3e-6
+    calm = {"CS": 0.7, "MOSI": 0.45, "MISO": 0.7}
+    return {k: rings(v, end, hz, damping=calm.get(k, 0.09)) for k, v in spi.lines.items()}, []
+
+
 class Quad:
     """A master (mode 0) and a flash chip on four data lines, each part of a command on its own number of them: IO2
     and IO3 are the chip's write protect and hold on one line, kept high by pull-ups."""
@@ -373,6 +436,8 @@ def said(protocol, r):
         return [(x["rw"], x["addr"], x["bytes"].replace(" ", "")) for x in r["transactions"]]
     if protocol == "uart":
         return r["lines"]
+    if protocol == "i2s":
+        return [(x["left"], x["right"]) for x in r["frames"] if "right" in x]
     if protocol == "can":
         return [(x["id"], x["data"], x["ack"]) for x in r["frames"]]
     if "commands" in r:
@@ -382,7 +447,7 @@ def said(protocol, r):
 
 GOOD = [("write", 0x48, "00"), ("read", 0x48, "1980")]
 SAMPLES = {
-    # name: (maker, the picture's range, protocol, what WireSkein must read)
+    # name: (maker, the picture's range (or {picture: its range}), protocol, what WireSkein must read)
     "i2c-clean": (clean, None, "i2c", GOOD),
     "i2c-spikes": (spikes, ("95us", "215us"), "i2c", GOOD),
     "i2c-weak-pullup": (weak_pullup, ("50us", "170us"), "i2c", GOOD),
@@ -397,6 +462,12 @@ SAMPLES = {
     "spi-mode": (spi_mode, ("5us", "55us"), "spi", [(o.hex(), None) for o in SENT]),
     "spi-cs": (spi_cs, ("5us", "75us"), "spi", [(f"{b:02x}", None) for o in SENT for b in o]),
 }
+SAMPLES["spi-ringing"] = (spi_ringing, {"picture": ("10us", "20.5us"), "zoom": ("14.4us", "15.4us")}, "spi",
+                          [("9f000000", None), ("06", None), ("0300010000000000", None)])
+# (the first frame is not read: nothing before it says where it began)
+FRAME = {"picture": ("633us", "657.5us"), "zoom": ("634us", "637.5us")}
+SAMPLES["i2s-clean"] = (i2s_clean, FRAME, "i2s", TONE[1:])
+SAMPLES["i2s-format"] = (i2s_format, FRAME, "i2s", TONE[1:])
 SAMPLES["spi-quad"] = (spi_quad, ("50us", "115us"), "spi",
                        [("9f", "1-0-1", None, "ef4018"), ("eb", "1-4-4", "001000", IN_FLASH[:16].hex()),
                         ("eb", "1-4-4", "001010", IN_FLASH[16:].hex())])
@@ -406,7 +477,11 @@ REAL = {
     "i2c-bouncing-edges": ({"picture": None, "zoom": ("96.6us", "97.1us")}, "i2c", [("write", 0x42, "")]),
     "can-no-ack": ({"picture": ("20us", "330us"), "passive": ("2210us", "2700us")}, "can", [(0x123, "0102", False)] * 21),
 }
-HIGH = {"uart-low-voltage": (0.8, 2.0)}      # an input's thresholds, where not the usual ones of this file
+# an input's thresholds, where not the usual ones of this file
+HIGH = {"uart-low-voltage": (0.8, 2.0), "spi-ringing": (1.5, 2.0)}
+RATE = {"spi-ringing": 200_000_000}          # the ticks a second, where not HZ
+VOLTS = {"spi-ringing": ["CLK", "MOSI"]}     # the lines whose voltages an SPI's sample has
+UNSURE = {"spi-ringing"}                     # read as sent, as likely: twice the edges a clock has
 
 
 def run(*a):
@@ -454,21 +529,24 @@ def make(name):
     d.mkdir(exist_ok=True)
     f, new = d / f"{name}.wireskein", d / f".{name}.new.wireskein"
     lines, marks = maker()
+    hz = RATE.get(name, HZ)
     ch = [ff.Channel(k, ff.pack(logic(v, *HIGH.get(name, ())).tobytes()), len(v)) for k, v in lines.items()]
-    # (the voltages where there is something to see in them: an SPI's trouble here is all in its logic lines)
-    ch += [] if protocol == "spi" else [ff.analog_raw(f"{k} V", np.clip(np.round((v + 0.5) / 4.5 * 255), 0, 255).astype(np.uint8).tolist(),
-                         HZ, 8, zero=0.5 / 4.5 * 255, scale_nv=4.5 / 255 * 1e9)
-           for k, v in lines.items()]
+    # (the voltages where there is something to see in them: an SPI's trouble is mostly in its logic lines alone)
+    for k in VOLTS.get(name, [] if protocol in ("spi", "i2s") else lines):
+        low, span = (0.7, 4.7) if name in VOLTS else (0.5, 4.5)              # (the converter's range)
+        v = np.clip(np.round((lines[k] + low) / span * 255), 0, 255)
+        ch.append(ff.analog_raw(f"{k} V", v.astype(np.uint8).tolist(), hz, 8, zero=low / span * 255,
+                                scale_nv=span / 255 * 1e9))
     # (the same id each time: a sample made again holds the same, and its file is kept as it is)
-    ff.write(new, HZ, ch, capture_id=(name.encode().hex() + "0" * 32)[:32])
+    ff.write(new, hz, ch, capture_id=(name.encode().hex() + "0" * 32)[:32])
     if marks:
         ff.set_markers(new, [{"t": a, "end": e, "label": label, "by": "samples"} for a, e, label in marks])
     if f.exists() and held(f) == held(new):
         new.unlink()
     else:
         new.replace(f)
-    check(name, f, protocol, want, ["confirmed"])
-    pictures(d, f, {"picture": window})
+    check(name, f, protocol, want, ["likely"] if name in UNSURE else ["confirmed"])
+    pictures(d, f, window if isinstance(window, dict) else {"picture": window})
     return f.stat().st_size
 
 

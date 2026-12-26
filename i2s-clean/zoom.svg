@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="136" viewBox="0 0 1000 136" role="img">
+<title>i2s-clean.wireskein: 634.0000 µs .. 637.5000 µs</title>
+<style>text{font-family:system-ui,-apple-system,'Segoe UI','Noto Sans JP','Yu Gothic UI',Meiryo,sans-serif;white-space:pre}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans Mono CJK JP',monospace}.f0{fill:#fbfbfc}.s0{stroke:#fbfbfc}.f1{fill:#f1f3f6}.s1{stroke:#f1f3f6}.f2{fill:#dce0e6}.s2{stroke:#dce0e6}.f3{fill:#1d222b}.s3{stroke:#1d222b}.f4{fill:#6a7280}.s4{stroke:#6a7280}.f5{fill:#1d6fd6}.s5{stroke:#1d6fd6}.f6{fill:#c27a00}.s6{stroke:#c27a00}.f7{fill:#d02fa8}.s7{stroke:#d02fa8}.f8{fill:#008eb0}.s8{stroke:#008eb0}.f9{fill:#c86a00}.s9{stroke:#c86a00}.f10{fill:#c9dcf2}.s10{stroke:#c9dcf2}.f11{fill:#f3e1a6}.s11{stroke:#f3e1a6}.f12{fill:#f6c699}.s12{stroke:#f6c699}.f13{fill:#f2aeb3}.s13{stroke:#f2aeb3}.f14{fill:#c8c8d0}.s14{stroke:#c8c8d0}.f15{fill:#101010}.s15{stroke:#101010}.f16{fill:#1e8e3e}.s16{stroke:#1e8e3e}.f17{fill:#d02424}.s17{stroke:#d02424}.f18{fill:#e3b341}.s18{stroke:#e3b341}.f19{fill:#f07a3a}.s19{stroke:#f07a3a}.f20{fill:#e39a2a}.s20{stroke:#e39a2a}.f21{fill:#6a4fd0}.s21{stroke:#6a4fd0}@media (prefers-color-scheme:dark){.f0{fill:#15171c}.s0{stroke:#15171c}.f1{fill:#1a1d23}.s1{stroke:#1a1d23}.f2{fill:#2a2e36}.s2{stroke:#2a2e36}.f3{fill:#dde1e8}.s3{stroke:#dde1e8}.f4{fill:#8a93a3}.s4{stroke:#8a93a3}.f5{fill:#6cb4ff}.s5{stroke:#6cb4ff}.f6{fill:#ffd14a}.s6{stroke:#ffd14a}.f7{fill:#ff6bd6}.s7{stroke:#ff6bd6}.f8{fill:#5fe3ff}.s8{stroke:#5fe3ff}.f9{fill:#f2a63b}.s9{stroke:#f2a63b}.f10{fill:#2f5d8c}.s10{stroke:#2f5d8c}.f11{fill:#8a6d1f}.s11{stroke:#8a6d1f}.f12{fill:#a0561a}.s12{stroke:#a0561a}.f13{fill:#b0303a}.s13{stroke:#b0303a}.f14{fill:#5a5a66}.s14{stroke:#5a5a66}.f15{fill:#ffffff}.s15{stroke:#ffffff}.f16{fill:#3fb950}.s16{stroke:#3fb950}.f17{fill:#f04a4a}.s17{stroke:#f04a4a}.f18{fill:#e3b341}.s18{stroke:#e3b341}.f19{fill:#f07a3a}.s19{stroke:#f07a3a}.f20{fill:#e39a2a}.s20{stroke:#e39a2a}.f21{fill:#a48cf5}.s21{stroke:#a48cf5}}</style>
+<rect class="f0" width="100%" height="100%"/>
+<path class="f4" d="M114.39 15H115.39V22H114.39Z"/>
+<path class="f2" fill-opacity="0.6" d="M114.39 24H115.39V136H114.39Z"/>
+<path class="f4" d="M139.68 19H140.68V22H139.68ZM164.97 19H165.97V22H164.97ZM190.26 19H191.26V22H190.26ZM215.55 19H216.55V22H215.55ZM240.83 15H241.83V22H240.83Z"/>
+<path class="f2" fill-opacity="0.6" d="M240.83 24H241.83V136H240.83Z"/>
+<path class="f4" d="M266.12 19H267.12V22H266.12ZM291.41 19H292.41V22H291.41ZM316.7 19H317.7V22H316.7ZM341.99 19H342.99V22H341.99ZM367.28 15H368.28V22H367.28Z"/>
+<path class="f2" fill-opacity="0.6" d="M367.28 24H368.28V136H367.28Z"/>
+<path class="f4" d="M392.57 19H393.57V22H392.57ZM417.86 19H418.86V22H417.86ZM443.15 19H444.15V22H443.15ZM468.43 19H469.43V22H468.43ZM493.72 15H494.72V22H493.72Z"/>
+<path class="f2" fill-opacity="0.6" d="M493.72 24H494.72V136H493.72Z"/>
+<path class="f4" d="M519.01 19H520.01V22H519.01ZM544.3 19H545.3V22H544.3ZM569.59 19H570.59V22H569.59ZM594.88 19H595.88V22H594.88ZM620.17 15H621.17V22H620.17Z"/>
+<path class="f2" fill-opacity="0.6" d="M620.17 24H621.17V136H620.17Z"/>
+<path class="f4" d="M645.46 19H646.46V22H645.46ZM670.74 19H671.74V22H670.74ZM696.03 19H697.03V22H696.03ZM721.32 19H722.32V22H721.32ZM746.61 15H747.61V22H746.61Z"/>
+<path class="f2" fill-opacity="0.6" d="M746.61 24H747.61V136H746.61Z"/>
+<path class="f4" d="M771.9 19H772.9V22H771.9ZM797.19 19H798.19V22H797.19ZM822.48 19H823.48V22H822.48ZM847.77 19H848.77V22H847.77ZM873.06 15H874.06V22H873.06Z"/>
+<path class="f2" fill-opacity="0.6" d="M873.06 24H874.06V136H873.06Z"/>
+<path class="f4" d="M898.34 19H899.34V22H898.34ZM923.63 19H924.63V22H923.63ZM948.92 19H949.92V22H948.92ZM974.21 19H975.21V22H974.21ZM999.5 15H1000V22H999.5Z"/>
+<path class="f2" fill-opacity="0.6" d="M999.5 24H1000V136H999.5Z"/>
+<path fill="#4ea8de" d="M3 28H6V48H3ZM114.89 47.25H165.47V48.75H114.89ZM164.97 27.25H166.07V48.75H164.97ZM165.47 27.25H203.4V28.75H165.47ZM202.9 27.25H204V48.75H202.9ZM203.4 47.25H241.33V48.75H203.4ZM240.83 27.25H241.93V48.75H240.83ZM241.33 27.25H279.27V28.75H241.33ZM278.77 27.25H279.87V48.75H278.77ZM279.27 47.25H329.85V48.75H279.27ZM329.35 27.25H330.45V48.75H329.35ZM329.85 27.25H367.78V28.75H329.85ZM367.28 27.25H368.38V48.75H367.28ZM367.78 47.25H405.71V48.75H367.78ZM405.21 27.25H406.31V48.75H405.21ZM405.71 27.25H456.29V28.75H405.71ZM455.79 27.25H456.89V48.75H455.79ZM456.29 47.25H494.22V48.75H456.29ZM493.72 27.25H494.82V48.75H493.72ZM494.22 27.25H532.16V28.75H494.22ZM531.66 27.25H532.76V48.75H531.66ZM532.16 47.25H570.09V48.75H532.16ZM569.59 27.25H570.69V48.75H569.59ZM570.09 27.25H620.67V28.75H570.09ZM620.17 27.25H621.27V48.75H620.17ZM620.67 47.25H658.6V48.75H620.67ZM658.1 27.25H659.2V48.75H658.1ZM658.6 27.25H696.53V28.75H658.6ZM696.03 27.25H697.13V48.75H696.03ZM696.53 47.25H734.47V48.75H696.53ZM733.97 27.25H735.07V48.75H733.97ZM734.47 27.25H785.04V28.75H734.47ZM784.54 27.25H785.64V48.75H784.54ZM785.04 47.25H822.98V48.75H785.04ZM822.48 27.25H823.58V48.75H822.48ZM822.98 27.25H860.91V28.75H822.98ZM860.41 27.25H861.51V48.75H860.41ZM860.91 47.25H898.84V48.75H860.91ZM898.34 27.25H899.44V48.75H898.34ZM898.84 27.25H949.42V28.75H898.84ZM948.92 27.25H950.02V48.75H948.92ZM949.42 47.25H987.36V48.75H949.42ZM986.86 27.25H987.96V48.75H986.86ZM987.36 27.25H1000V28.75H987.36Z"/>
+<path class="f1" d="M0 52H1000V80H0Z"/>
+<path fill="#6cc04a" d="M3 56H6V76H3ZM114.89 55.25H367.78V56.75H114.89ZM367.28 55.25H368.38V76.75H367.28ZM367.78 75.25H1000V76.75H367.78Z"/>
+<path class="f16" d="M3.5 88.5H10.5V95.5H3.5Z"/>
+<path class="f10" d="M114.89 81.5H494.22V102.5H114.89Z"/>
+<path class="f3" fill-opacity="0.35" d="M114.89 81.5H115.89V102.5H114.89Z"/>
+<path class="f10" d="M494.22 81.5H1000V102.5H494.22Z"/>
+<path class="f3" fill-opacity="0.35" d="M494.22 81.5H495.22V102.5H494.22Z"/>
+<path class="f1" d="M0 104H1000V132H0Z"/>
+<path fill="#e8a23a" d="M3 108H6V128H3ZM114.89 127.25H456.29V128.75H114.89ZM455.79 107.25H456.89V128.75H455.79ZM456.29 107.25H532.16V108.75H456.29ZM531.66 107.25H532.76V128.75H531.66ZM532.16 127.25H620.67V128.75H532.16ZM620.17 107.25H621.27V128.75H620.17ZM620.67 107.25H785.04V108.75H620.67ZM784.54 107.25H785.64V128.75H784.54ZM785.04 127.25H860.91V128.75H785.04ZM860.41 107.25H861.51V128.75H860.41ZM860.91 107.25H1000V108.75H860.91Z"/>
+<path class="f2" d="M114.39 24H115.39V136H114.39Z"/>
+<path class="f9" fill-opacity="0.08" d="M456.29 24H544.8V136H456.29Z"/>
+<path class="f9" fill-opacity="0.7" d="M544.3 0H545.3V136H544.3Z"/>
+<path class="f9" d="M455.54 0H457.04V136H455.54Z"/>
+<svg x="114.89" y="0" width="885.11" height="136" viewBox="114.89 0 885.11 136">
+<text x="117.89" y="12.5" font-size="10.5" class="m f4">634.0 µs</text>
+<text x="244.33" y="12.5" font-size="10.5" class="m f4">634.5 µs</text>
+<text x="370.78" y="12.5" font-size="10.5" class="m f4">635.0 µs</text>
+<text x="497.22" y="12.5" font-size="10.5" class="m f4">635.5 µs</text>
+<text x="623.67" y="12.5" font-size="10.5" class="m f4">636.0 µs</text>
+<text x="750.11" y="12.5" font-size="10.5" class="m f4">636.5 µs</text>
+<text x="876.56" y="12.5" font-size="10.5" class="m f4">637.0 µs</text>
+</svg>
+<svg x="0" y="24" width="112.89" height="112" viewBox="0 24 112.89 112">
+<text x="10" y="42.38" font-size="12.5" class="f3">BCLK<tspan dx="4" font-size="11" class="f4">(I2S SCK)</tspan></text>
+<text x="10" y="70.38" font-size="12.5" class="f3">WS<tspan dx="4" font-size="11" class="f4">(I2S)</tspan></text>
+<text x="14" y="95.85" font-size="11" class="f4">I2S<tspan dx="4" font-size="11" class="f3">48k</tspan></text>
+</svg>
+<svg x="114.89" y="24" width="885.11" height="112" viewBox="114.89 24 885.11 112">
+<text x="304.56" y="95.85" font-size="11" text-anchor="middle" class="m f3">L -15958 R -3989</text>
+<text x="747.11" y="95.85" font-size="11" text-anchor="middle" class="m f3">L -18536 R -4634</text>
+</svg>
+<svg x="0" y="24" width="112.89" height="112" viewBox="0 24 112.89 112">
+<text x="10" y="122.38" font-size="12.5" class="f3">SD<tspan dx="4" font-size="11" class="f4">(I2S)</tspan></text>
+</svg>
+<svg x="0" y="0" width="1000" height="136" viewBox="0 0 1000 136">
+<rect class="f9" x="455.29" y="0" width="42.72" height="14.3"/>
+<text x="457.29" y="11" font-size="11" fill="#000000">first bit</text>
+</svg>
+</svg>

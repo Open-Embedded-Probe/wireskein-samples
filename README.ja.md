@@ -31,7 +31,15 @@
 | （正常な見本） | [SPI: フラッシュメモリの読み書き](spi-clean/README.ja.md) | [<img src="spi-clean/picture.svg" width="360" alt="">](spi-clean/README.ja.md) |
 | 部品が答えない。または答えが 1 ビットずれている | [SPI: モードが違う](spi-mode/README.ja.md) | [<img src="spi-mode/picture.svg" width="360" alt="">](spi-mode/README.ja.md) |
 | 送ったバイトは全部正しいのに、部品が答えない | [SPI: 1 バイトごとに CS を戻している](spi-cs/README.ja.md) | [<img src="spi-cs/picture.svg" width="360" alt="">](spi-cs/README.ja.md) |
+| 部品が答えない。クロックを遅くしても同じ。配線が長い | [SPI: 長い配線でクロックが振動している](spi-ringing/README.ja.md) | [<img src="spi-ringing/picture.svg" width="360" alt="">](spi-ringing/README.ja.md) |
 | （正常な見本、データ線が 4 本） | [SPI: 4 本の線でのフラッシュの読み出し](spi-quad/README.ja.md) | [<img src="spi-quad/picture.svg" width="360" alt="">](spi-quad/README.ja.md) |
+
+## I2S
+
+| 症状 | サンプル | |
+|---|---|---|
+| （正常な見本） | [I2S: 正常な音のデータ](i2s-clean/README.ja.md) | [<img src="i2s-clean/picture.svg" width="360" alt="">](i2s-clean/README.ja.md) |
+| 小さい音は普通なのに、大きい音が割れる。左右が逆 | [I2S: 形式が違う](i2s-format/README.ja.md) | [<img src="i2s-format/picture.svg" width="360" alt="">](i2s-format/README.ja.md) |
 
 ## CAN
 
