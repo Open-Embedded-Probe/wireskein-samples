@@ -28,6 +28,7 @@
 | 文字の約半分が化ける。化ける文字はいつも同じ | [UART: パリティの設定が合っていない](uart-parity/README.ja.md) | [<img src="uart-parity/picture.svg" width="360" alt="">](uart-parity/README.ja.md) |
 | どの速度でも意味のない文字になる。休みのとき Low | [UART: 上下が逆](uart-inverted/README.ja.md) | [<img src="uart-inverted/picture.svg" width="360" alt="">](uart-inverted/README.ja.md) |
 | 何も届かない。ロジックの線が動かない | [UART: 電圧が入力に足りない](uart-low-voltage/README.ja.md) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/README.ja.md) |
+| 何も届かない。Low が半分の電圧までしか下がらない | [UART: TX どうしをつないでいる](uart-tx-tx/README.ja.md) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/README.ja.md) |
 
 ## SPI
 

@@ -28,6 +28,7 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | About half of the characters are wrong, always the same ones | [UART: the parity is not what the receiver expects](uart-parity/) | [<img src="uart-parity/picture.svg" width="360" alt="">](uart-parity/) |
 | Nothing but rubbish at any speed; the line rests low | [UART: upside down](uart-inverted/) | [<img src="uart-inverted/picture.svg" width="360" alt="">](uart-inverted/) |
 | Nothing arrives; the logic line is flat | [UART: the voltage is too low for the input](uart-low-voltage/) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/) |
+| Nothing arrives; the low stops at half the voltage | [UART: TX wired to TX](uart-tx-tx/) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/) |
 
 ## SPI
 

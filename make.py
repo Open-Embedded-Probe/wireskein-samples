@@ -312,6 +312,12 @@ def uart_low_voltage():
     return {"TX": driven(*uart(TEXT, gap=12), top=1.8)}, []
 
 
+def uart_tx_tx():
+    """Two outputs on one wire: the one that sends pulls low (25 ohm) against the other, at rest high (40 ohm)."""
+    steps, end = uart(TEXT, gap=12)
+    return {"TX": volts(steps, end, 25e-9, 25e-9, low=VDD * 25 / (25 + 40))}, []
+
+
 CAN = [(0x120, b"\x19\x80"), (0x2A4, b"\x01\xf4\x02\x58")]        # a temperature and two speeds, say
 
 
@@ -582,6 +588,7 @@ SAMPLES = {
     "uart-parity": (uart_parity, ("0us", "5500us"), "uart", SAID),
     "uart-inverted": (uart_inverted, ("60us", "560us"), "uart", SAID),
     "uart-low-voltage": (uart_low_voltage, ("60us", "560us"), "uart", SAID),
+    "uart-tx-tx": (uart_tx_tx, ("60us", "560us"), "uart", SAID),
     "can-clean": (can_clean, ("50us", "200us"), "can", [(i, d.hex(), True) for i, d in CAN * 2]),
     "can-error": (can_error, {"picture": None, "zoom": ("287us", "313us")}, "can", [(i, d.hex(), True) for i, d in CAN] + [(CAN[1][0], "data")]),
     "spi-clean": (spi_clean, ("5us", "55us"), "spi",
@@ -607,7 +614,7 @@ REAL = {
     "can-no-ack": ({"picture": ("20us", "330us"), "passive": ("2210us", "2700us")}, "can", [(0x123, "0102", False)] * 21),
 }
 # an input's thresholds, where not the usual ones of this file
-HIGH = {"uart-low-voltage": (0.8, 2.0), "spi-ringing": (1.5, 2.0)}
+HIGH = {"uart-low-voltage": (0.8, 2.0), "uart-tx-tx": (0.8, 2.0), "spi-ringing": (1.5, 2.0)}
 RATE = {"spi-ringing": 200_000_000}          # the ticks a second, where not HZ
 VOLTS = {"spi-ringing": ["CLK", "MOSI"]}     # the lines whose voltages an SPI's sample has
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte

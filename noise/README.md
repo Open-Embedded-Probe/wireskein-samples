@@ -1,6 +1,6 @@
 # Thin lines and odd shapes: which noise is it?
 
-[All samples](../README.md) · [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md)
 
 Noise is cured at its cause, and the cause shows in the shape. Look first at **where the thin lines are**: a logic capture is enough for that. The voltage, if you have it, then settles it.
 
@@ -51,6 +51,7 @@ Noise is cured at its cause, and the cause shows in the shape. Look first at **w
 - **The shape**: a good signal, but its high is too low for the input. The logic line stays flat, as if nothing were sent.
 - **The cure**: a level shifter between parts of different supplies; for the analyzer, a lower threshold.
 - The sample: [UART: the voltage is too low for the input](../uart-low-voltage/).
+- When it is **the low that stops halfway**, two outputs drive the same line: [UART: TX wired to TX](../uart-tx-tx/).
 
 ## Is it the bus, or the analyzer?
 
