@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 {% seo %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    <style>
+      /* on a phone: a sample's row as a card, its picture as wide as the screen (in three columns it was a stamp) */
+      @media (max-width: 640px) {
+        .markdown-body table:has(img), .markdown-body table:has(img) tbody { display: block; width: 100%; }
+        .markdown-body table:has(img) thead { display: none; }
+        .markdown-body table:has(img) tr { display: block; border: 1px solid #d0d7de; margin-bottom: 16px; }
+        .markdown-body table:has(img) td { display: block; border: 0; padding: 6px 10px; }
+        .markdown-body table:has(img) img { width: 100%; }
+      }
+    </style>
   </head>
   <body>
     <div class="container-lg px-3 my-5 markdown-body">
