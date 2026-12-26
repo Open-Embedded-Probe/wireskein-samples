@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="292" viewBox="0 0 1000 292" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="268" viewBox="0 0 1000 268" role="img">
 <title>i2c-spikes.wireskein: 95.0000 µs .. 215.0000 µs</title>
 <style>text{font-family:system-ui,-apple-system,'Segoe UI','Noto Sans JP','Yu Gothic UI',Meiryo,sans-serif;white-space:pre}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans Mono CJK JP',monospace}.f0{fill:#ffffff}.s0{stroke:#ffffff}.f1{fill:none}.s1{stroke:none}.f2{fill:#c8c8c8}.s2{stroke:#c8c8c8}.f3{fill:#000000}.s3{stroke:#000000}.f4{fill:#505050}.s4{stroke:#505050}.f5{fill:#000000}.s5{stroke:#000000}.f6{fill:#404040}.s6{stroke:#404040}.f7{fill:#404040}.s7{stroke:#404040}.f8{fill:#707070}.s8{stroke:#707070}.f9{fill:#404040}.s9{stroke:#404040}.f10{fill:#e2e2e2}.s10{stroke:#e2e2e2}.f11{fill:#d2d2d2}.s11{stroke:#d2d2d2}.f12{fill:#bebebe}.s12{stroke:#bebebe}.f13{fill:#a0a0a0}.s13{stroke:#a0a0a0}.f14{fill:#d0d0d0}.s14{stroke:#d0d0d0}.f15{fill:#000000}.s15{stroke:#000000}.f16{fill:#404040}.s16{stroke:#404040}.f17{fill:#000000}.s17{stroke:#000000}.f18{fill:#909090}.s18{stroke:#909090}.f19{fill:#606060}.s19{stroke:#606060}.f20{fill:#707070}.s20{stroke:#707070}.f21{fill:#707070}.s21{stroke:#707070}</style>
 <rect class="f0" width="100%" height="100%"/>
 <path class="f4" d="M137.38 19H138.38V22H137.38ZM166.36 15H167.36V22H166.36Z"/>
-<path class="f2" fill-opacity="0.6" d="M166.36 24H167.36V292H166.36Z"/>
+<path class="f2" fill-opacity="0.6" d="M166.36 24H167.36V268H166.36Z"/>
 <path class="f4" d="M195.34 19H196.34V22H195.34ZM224.32 19H225.32V22H224.32ZM253.3 19H254.3V22H253.3ZM282.28 19H283.28V22H282.28ZM311.26 15H312.26V22H311.26Z"/>
-<path class="f2" fill-opacity="0.6" d="M311.26 24H312.26V292H311.26Z"/>
+<path class="f2" fill-opacity="0.6" d="M311.26 24H312.26V268H311.26Z"/>
 <path class="f4" d="M340.24 19H341.24V22H340.24ZM369.21 19H370.21V22H369.21ZM398.19 19H399.19V22H398.19ZM427.17 19H428.17V22H427.17ZM456.15 15H457.15V22H456.15Z"/>
-<path class="f2" fill-opacity="0.6" d="M456.15 24H457.15V292H456.15Z"/>
+<path class="f2" fill-opacity="0.6" d="M456.15 24H457.15V268H456.15Z"/>
 <path class="f4" d="M485.13 19H486.13V22H485.13ZM514.11 19H515.11V22H514.11ZM543.09 19H544.09V22H543.09ZM572.06 19H573.06V22H572.06ZM601.04 15H602.04V22H601.04Z"/>
-<path class="f2" fill-opacity="0.6" d="M601.04 24H602.04V292H601.04Z"/>
+<path class="f2" fill-opacity="0.6" d="M601.04 24H602.04V268H601.04Z"/>
 <path class="f4" d="M630.02 19H631.02V22H630.02ZM659 19H660V22H659ZM687.98 19H688.98V22H687.98ZM716.96 19H717.96V22H716.96ZM745.94 15H746.94V22H745.94Z"/>
-<path class="f2" fill-opacity="0.6" d="M745.94 24H746.94V292H745.94Z"/>
+<path class="f2" fill-opacity="0.6" d="M745.94 24H746.94V268H745.94Z"/>
 <path class="f4" d="M774.92 19H775.92V22H774.92ZM803.89 19H804.89V22H803.89ZM832.87 19H833.87V22H832.87ZM861.85 19H862.85V22H861.85ZM890.83 15H891.83V22H890.83Z"/>
-<path class="f2" fill-opacity="0.6" d="M890.83 24H891.83V292H890.83Z"/>
+<path class="f2" fill-opacity="0.6" d="M890.83 24H891.83V268H890.83Z"/>
 <path class="f4" d="M919.81 19H920.81V22H919.81ZM948.79 19H949.79V22H948.79ZM977.77 19H978.77V22H977.77Z"/>
 <path fill="#000000" d="M3 28H6V100H3Z"/>
 <path class="f2" fill-opacity="0.5" d="M130.64 57.17H1000V58.17H130.64Z"/>
@@ -35,40 +35,14 @@
 <path class="f3" fill-opacity="0.35" d="M130.64 241.5H131.64V262.5H130.64Z"/>
 <path class="f10" d="M621.47 241.5H1000V262.5H621.47Z"/>
 <path class="f3" fill-opacity="0.35" d="M621.47 241.5H622.47V262.5H621.47Z"/>
-<path class="f10" d="M130.64 265.5H168.67V286.5H130.64Z"/>
-<path class="f3" fill-opacity="0.35" d="M130.64 265.5H131.64V286.5H130.64Z"/>
-<path class="f10" d="M168.67 265.5H241.12V286.5H168.67Z"/>
-<path class="f3" fill-opacity="0.35" d="M168.67 265.5H169.67V286.5H168.67Z"/>
-<path class="f10" d="M241.12 265.5H313.57V286.5H241.12Z"/>
-<path class="f3" fill-opacity="0.35" d="M241.12 265.5H242.12V286.5H241.12Z"/>
-<path class="f10" d="M313.57 265.5H386.01V286.5H313.57Z"/>
-<path class="f3" fill-opacity="0.35" d="M313.57 265.5H314.57V286.5H313.57Z"/>
-<path class="f10" d="M386.01 265.5H458.46V286.5H386.01Z"/>
-<path class="f3" fill-opacity="0.35" d="M386.01 265.5H387.01V286.5H386.01Z"/>
-<path class="f10" d="M458.46 265.5H530.91V286.5H458.46Z"/>
-<path class="f3" fill-opacity="0.35" d="M458.46 265.5H459.46V286.5H458.46Z"/>
-<path class="f10" d="M530.91 265.5H621.47V286.5H530.91Z"/>
-<path class="f3" fill-opacity="0.35" d="M530.91 265.5H531.91V286.5H530.91Z"/>
-<path class="f10" d="M621.47 265.5H693.91V286.5H621.47Z"/>
-<path class="f3" fill-opacity="0.35" d="M621.47 265.5H622.47V286.5H621.47Z"/>
-<path class="f10" d="M693.91 265.5H766.36V286.5H693.91Z"/>
-<path class="f3" fill-opacity="0.35" d="M693.91 265.5H694.91V286.5H693.91Z"/>
-<path class="f10" d="M766.36 265.5H838.81V286.5H766.36Z"/>
-<path class="f3" fill-opacity="0.35" d="M766.36 265.5H767.36V286.5H766.36Z"/>
-<path class="f10" d="M838.81 265.5H911.25V286.5H838.81Z"/>
-<path class="f3" fill-opacity="0.35" d="M838.81 265.5H839.81V286.5H838.81Z"/>
-<path class="f10" d="M911.25 265.5H983.7V286.5H911.25Z"/>
-<path class="f3" fill-opacity="0.35" d="M911.25 265.5H912.25V286.5H911.25Z"/>
-<path class="f10" d="M983.7 265.5H1000V286.5H983.7Z"/>
-<path class="f3" fill-opacity="0.35" d="M983.7 265.5H984.7V286.5H983.7Z"/>
 <path class="f6" fill-opacity="0.1" d="M292.54 133H304.54V239H292.54Z"/>
 <path class="f6" d="M292.54 133H304.54V134.5H292.54ZM292.54 237.5H304.54V239H292.54ZM292.54 134.5H294.04V237.5H292.54ZM303.04 134.5H304.54V237.5H303.04Z"/>
 <path class="f6" fill-opacity="0.1" d="M627.6 25H639.6V131H627.6Z"/>
 <path class="f6" d="M627.6 25H639.6V26.5H627.6ZM627.6 129.5H639.6V131H627.6ZM627.6 26.5H629.1V129.5H627.6ZM638.1 26.5H639.6V129.5H638.1Z"/>
 <path class="f6" fill-opacity="0.1" d="M785.17 133H797.17V239H785.17Z"/>
 <path class="f6" d="M785.17 133H797.17V134.5H785.17ZM785.17 237.5H797.17V239H785.17ZM785.17 134.5H786.67V237.5H785.17ZM795.67 134.5H797.17V237.5H795.67Z"/>
-<path class="f2" d="M130.14 24H131.14V292H130.14Z"/>
-<svg x="130.64" y="0" width="869.36" height="292" viewBox="130.64 0 869.36 292">
+<path class="f2" d="M130.14 24H131.14V268H130.14Z"/>
+<svg x="130.64" y="0" width="869.36" height="268" viewBox="130.64 0 869.36 268">
 <text x="169.86" y="12.5" font-size="10.5" class="m f4">100 µs</text>
 <text x="314.76" y="12.5" font-size="10.5" class="m f4">120 µs</text>
 <text x="459.65" y="12.5" font-size="10.5" class="m f4">140 µs</text>
@@ -76,36 +50,34 @@
 <text x="749.44" y="12.5" font-size="10.5" class="m f4">180 µs</text>
 <text x="894.33" y="12.5" font-size="10.5" class="m f4">200 µs</text>
 </svg>
-<svg x="0" y="24" width="128.64" height="268" viewBox="0 24 128.64 268">
+<svg x="0" y="24" width="128.64" height="244" viewBox="0 24 128.64 244">
 <text x="10" y="68.38" font-size="12.5" class="f3">SCL</text>
 <text x="126.64" y="99.15" font-size="9.5" text-anchor="end" class="f4">0.10…3.29 V</text>
 <text x="10" y="122.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(I2C SCL)</tspan></text>
 <text x="10" y="176.38" font-size="12.5" class="f3">SDA</text>
 <text x="126.64" y="207.15" font-size="9.5" text-anchor="end" class="f4">0.10…3.29 V</text>
 <text x="10" y="230.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(I2C SDA)</tspan></text>
+</svg>
+<svg x="0" y="0" width="1000" height="268" viewBox="0 0 1000 268">
+<text x="168.67" y="229.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="241.12" y="229.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="313.57" y="229.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="386.01" y="229.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="458.46" y="229.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="530.91" y="229.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="621.47" y="229.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="693.91" y="229.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="766.36" y="229.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="838.81" y="229.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="911.25" y="229.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="983.7" y="229.85" font-size="11" text-anchor="middle" class="f3">0</text>
+</svg>
+<svg x="0" y="24" width="128.64" height="244" viewBox="0 24 128.64 244">
 <text x="14" y="255.85" font-size="11" class="f4">I2C</text>
 </svg>
-<svg x="130.64" y="24" width="869.36" height="268" viewBox="130.64 24 869.36 268">
+<svg x="130.64" y="24" width="869.36" height="244" viewBox="130.64 24 869.36 244">
 <text x="330.96" y="255.85" font-size="11" text-anchor="middle" class="m f3">W 0x48</text>
 <text x="810.73" y="255.85" font-size="11" text-anchor="middle" class="m f3">0x00</text>
-</svg>
-<svg x="0" y="24" width="128.64" height="268" viewBox="0 24 128.64 268">
-<text x="14" y="279.85" font-size="11" class="f4">  bits</text>
-</svg>
-<svg x="130.64" y="24" width="869.36" height="268" viewBox="130.64 24 869.36 268">
-<text x="149.66" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="204.9" y="279.85" font-size="11" text-anchor="middle" class="m f3">1</text>
-<text x="277.34" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="349.79" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="422.24" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="494.68" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="576.19" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="657.69" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="730.14" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="802.58" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="875.03" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="947.48" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
-<text x="991.85" y="279.85" font-size="11" text-anchor="middle" class="m f3">0</text>
 <rect class="f0" x="308.54" y="164.85" width="99.15" height="14.3"/>
 <text x="310.54" y="175.85" font-size="11" class="f6">Thin pulse 100 ns</text>
 <rect class="f0" x="643.6" y="56.85" width="99.15" height="14.3"/>

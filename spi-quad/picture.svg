@@ -122,15 +122,267 @@
 <text x="10" y="284.38" font-size="12.5" class="f3">IO0</text>
 <text x="166.5" y="315.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
 <text x="10" y="338.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI DATA0)</tspan></text>
+</svg>
+<svg x="0" y="0" width="1000" height="748" viewBox="0 0 1000 748">
+<text x="177.52" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="190.28" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="203.04" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="215.8" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="228.57" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="241.33" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="254.09" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="266.85" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="279.61" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="292.37" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="305.13" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="317.9" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="330.66" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="343.42" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="356.18" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="368.94" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="381.7" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="394.47" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="407.23" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="419.99" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="432.75" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="445.51" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="458.27" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="471.03" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="483.8" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="496.56" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="509.32" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="522.08" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="534.84" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="547.6" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="560.37" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="573.13" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="585.89" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="598.65" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="611.41" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="624.17" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="636.93" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="649.7" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="662.46" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="675.22" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="687.98" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="700.74" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="713.5" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="726.27" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="739.03" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="751.79" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="764.55" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="777.31" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="790.07" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="802.83" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="815.6" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="905.56" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="918.33" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="931.09" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="943.85" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="956.61" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="969.37" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="982.13" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="994.9" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+</svg>
+<svg x="0" y="24" width="168.5" height="724" viewBox="0 24 168.5 724">
 <text x="10" y="392.38" font-size="12.5" class="f3">IO1</text>
 <text x="166.5" y="423.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
 <text x="10" y="446.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI DATA1)</tspan></text>
+</svg>
+<svg x="0" y="0" width="1000" height="748" viewBox="0 0 1000 748">
+<text x="177.52" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="190.28" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="203.04" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="215.8" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="228.57" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="241.33" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="254.09" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="266.85" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="279.61" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="292.37" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="305.13" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="317.9" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="330.66" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="343.42" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="356.18" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="368.94" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="381.7" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="394.47" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="407.23" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="419.99" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="432.75" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="445.51" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="458.27" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="471.03" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="483.8" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="496.56" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="509.32" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="522.08" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="534.84" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="547.6" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="560.37" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="573.13" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="585.89" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="598.65" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="611.41" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="624.17" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="636.93" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="649.7" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="662.46" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="675.22" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="687.98" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="700.74" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="713.5" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="726.27" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="739.03" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="751.79" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="764.55" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="777.31" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="790.07" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="802.83" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="815.6" y="445.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="905.56" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="918.33" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="931.09" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="943.85" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="956.61" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="969.37" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="982.13" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="994.9" y="445.85" font-size="11" text-anchor="middle" class="f3">1</text>
+</svg>
+<svg x="0" y="24" width="168.5" height="724" viewBox="0 24 168.5 724">
 <text x="10" y="500.38" font-size="12.5" class="f3">IO2</text>
 <text x="166.5" y="531.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
 <text x="10" y="554.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI DATA2)</tspan></text>
+</svg>
+<svg x="0" y="0" width="1000" height="748" viewBox="0 0 1000 748">
+<text x="177.52" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="190.28" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="203.04" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="215.8" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="228.57" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="241.33" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="254.09" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="266.85" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="279.61" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="292.37" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="305.13" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="317.9" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="330.66" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="343.42" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="356.18" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="368.94" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="381.7" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="394.47" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="407.23" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="419.99" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="432.75" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="445.51" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="458.27" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="471.03" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="483.8" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="496.56" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="509.32" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="522.08" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="534.84" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="547.6" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="560.37" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="573.13" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="585.89" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="598.65" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="611.41" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="624.17" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="636.93" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="649.7" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="662.46" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="675.22" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="687.98" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="700.74" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="713.5" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="726.27" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="739.03" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="751.79" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="764.55" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="777.31" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="790.07" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="802.83" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="815.6" y="553.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="905.56" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="918.33" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="931.09" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="943.85" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="956.61" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="969.37" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="982.13" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="994.9" y="553.85" font-size="11" text-anchor="middle" class="f3">1</text>
+</svg>
+<svg x="0" y="24" width="168.5" height="724" viewBox="0 24 168.5 724">
 <text x="10" y="608.38" font-size="12.5" class="f3">IO3</text>
 <text x="166.5" y="639.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
 <text x="10" y="662.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI DATA3)</tspan></text>
+</svg>
+<svg x="0" y="0" width="1000" height="748" viewBox="0 0 1000 748">
+<text x="177.52" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="190.28" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="203.04" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="215.8" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="228.57" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="241.33" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="254.09" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="266.85" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="279.61" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="292.37" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="305.13" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="317.9" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="330.66" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="343.42" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="356.18" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="368.94" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="381.7" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="394.47" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="407.23" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="419.99" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="432.75" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="445.51" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="458.27" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="471.03" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="483.8" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="496.56" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="509.32" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="522.08" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="534.84" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="547.6" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="560.37" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="573.13" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="585.89" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="598.65" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="611.41" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="624.17" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="636.93" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="649.7" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="662.46" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="675.22" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="687.98" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="700.74" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="713.5" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="726.27" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="739.03" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="751.79" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="764.55" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="777.31" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="790.07" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="802.83" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="815.6" y="661.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="905.56" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="918.33" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="931.09" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="943.85" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="956.61" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="969.37" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="982.13" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="994.9" y="661.85" font-size="11" text-anchor="middle" class="f3">1</text>
+</svg>
+<svg x="0" y="24" width="168.5" height="724" viewBox="0 24 168.5 724">
 <text x="14" y="687.85" font-size="11" class="f4">SPI commands</text>
 </svg>
 <svg x="170.5" y="24" width="829.5" height="724" viewBox="170.5 24 829.5 724">

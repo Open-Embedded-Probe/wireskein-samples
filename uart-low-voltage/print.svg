@@ -57,6 +57,52 @@
 <text x="10" y="68.38" font-size="12.5" class="f3">TX</text>
 <text x="142.81" y="99.15" font-size="9.5" text-anchor="end" class="f4">-0.01…1.79 V</text>
 <text x="10" y="122.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(UART DATA)</tspan></text>
+</svg>
+<svg x="0" y="0" width="1000" height="184" viewBox="0 0 1000 184">
+<text x="237.28" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="252.09" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="266.91" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="281.72" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="296.53" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="311.34" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="326.15" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="340.97" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="385.4" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="400.21" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="415.02" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="429.83" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="444.64" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="459.46" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="474.27" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="489.08" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="533.51" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="548.32" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="563.13" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="577.95" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="592.76" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="607.57" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="622.38" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="637.19" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="681.62" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="696.44" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="711.25" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="726.06" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="740.87" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="755.68" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="770.5" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="785.31" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="829.74" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="844.55" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="859.36" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="874.17" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="888.99" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="903.8" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="918.61" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="933.42" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="977.94" y="121.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="992.75" y="121.85" font-size="11" text-anchor="middle" class="f3">1</text>
+</svg>
+<svg x="0" y="24" width="144.81" height="160" viewBox="0 24 144.81 160">
 <text x="14" y="147.85" font-size="11" class="f4">UART<tspan dx="4" font-size="11" class="f3">115200</tspan></text>
 </svg>
 <svg x="146.81" y="24" width="853.19" height="160" viewBox="146.81 24 853.19 160">

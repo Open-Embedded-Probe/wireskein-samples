@@ -71,6 +71,50 @@
 <text x="10" y="284.38" font-size="12.5" class="f3">MOSI</text>
 <text x="141.6" y="315.15" font-size="9.5" text-anchor="end" class="f4">-0.01…3.29 V</text>
 <text x="10" y="338.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI DATA0)</tspan></text>
+</svg>
+<svg x="0" y="0" width="1000" height="456" viewBox="0 0 1000 456">
+<text x="224.94" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="237.14" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="249.35" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="261.55" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="273.76" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="285.97" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="298.17" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="310.38" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="384.22" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="396.43" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="408.63" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="420.84" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="433.04" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="445.25" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="457.46" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="469.66" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="543.51" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="555.71" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="567.92" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="580.12" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="592.33" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="604.53" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="616.74" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="628.95" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="702.79" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="715" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="727.2" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="739.41" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="751.61" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="763.82" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="776.03" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="788.23" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="862.08" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="874.28" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="886.49" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="898.69" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="910.9" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+<text x="923.1" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="935.31" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
+<text x="947.52" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
+</svg>
+<svg x="0" y="24" width="143.6" height="432" viewBox="0 24 143.6 432">
 <text x="14" y="363.85" font-size="11" class="f4">SPI MOSI</text>
 </svg>
 <svg x="145.6" y="24" width="854.4" height="432" viewBox="145.6 24 854.4 432">
