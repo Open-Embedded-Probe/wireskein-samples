@@ -27,7 +27,7 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | Some of the letters are wrong, the digits are right | [UART: the speed is a little off](uart-baud/) | [<img src="uart-baud/picture.svg" width="360" alt="">](uart-baud/) |
 | About half of the characters are wrong, always the same ones | [UART: the parity is not what the receiver expects](uart-parity/) | [<img src="uart-parity/picture.svg" width="360" alt="">](uart-parity/) |
 | Nothing but rubbish at any speed; the line rests low | [UART: upside down](uart-inverted/) | [<img src="uart-inverted/picture.svg" width="360" alt="">](uart-inverted/) |
-| Nothing arrives; the logic line is flat | [UART: the voltage is too low for the input](uart-low-voltage/) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/) |
+| Nothing arrives; a logic analyzer shows a flat line | [UART: the voltage is too low for the input](uart-low-voltage/) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/) |
 | Nothing arrives; the low stops at half the voltage | [UART: TX wired to TX](uart-tx-tx/) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/) |
 
 ## SPI
@@ -63,7 +63,9 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 
 ## About the samples
 
-Most are **synthetic**: worked out from the circuit (the pull-up resistor, the wire's capacitance, an input's threshold), so each has exactly one thing wrong and the cause is known. Those marked "real hardware" are **cut out of recordings of real devices**, with what was used and how on their pages.
+Most are **synthetic**: worked out from the circuit (the pull-up resistor, the wire's capacitance, an output's strength), so each has exactly one thing wrong and the cause is known. They hold **voltages alone**, as an oscilloscope records them. WireSkein finds the threshold of each line (the dashes), draws the digital line it makes with it right below (`SCL_d` from `SCL`), and reads the bus from that.
+
+Those marked "real hardware" are **cut out of recordings of real devices**, taken with a logic analyzer: they have high and low only, no voltages. What was used and how is on their pages.
 
 `python make.py` makes the synthetic recordings and every picture again, and checks that WireSkein reads each as its page says. (It needs numpy and a wireskein with the `image` command.)
 

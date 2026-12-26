@@ -6,13 +6,13 @@
 
 [**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-low-voltage/uart-low-voltage.wireskein) ・ [uart-low-voltage.wireskein](uart-low-voltage.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
-The text of [the normal line](../uart-clean/), sent by a part that runs on 1.8 V, into an input of 3.3 V logic. The input takes 2.0 V and more for high. The line never gets there, so **the logic line stays flat**: it looks as if nothing were sent.
+The text of [the normal line](../uart-clean/), sent by a part that runs on 1.8 V, into an input of 3.3 V logic. The input takes 2.0 V and more for high. The line never gets there, so **a logic analyzer, or the receiver, sees a flat line**: it looks as if nothing were sent.
 
-The analog line shows the truth. WireSkein finds that it is a digital signal between 0 and 1.8 V, puts a digital line of its own under it (its threshold is the dashed lines), and reads the text from that.
+The voltage shows the truth. WireSkein finds that it is a digital signal between 0 and 1.8 V, sets the threshold for it (the dashed lines), and reads the text.
 
 ## What to look at
 
-- The logic line falls once at the first start bit and stays low.
+- **The numbers at the left of the voltage: up to 1.79 V.** The shape fills the row, so the picture alone does not tell.
 - The voltage: high is 1.8 V, about half of the 3.3 V it should be. The shape, the widths and the text are all right.
 - A logic analyzer alone cannot tell this from a sender that is switched off. **When a line is flat, look at its voltage** with an oscilloscope, an analog channel, or at least a multimeter (a resting UART line should read the supply's voltage).
 

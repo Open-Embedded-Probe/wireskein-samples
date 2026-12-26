@@ -40,15 +40,15 @@ Noise is cured at its cause, and the cause shows in the shape. Look first at **w
 
 [![Rises like a shark's fin](../i2c-weak-pullup/picture.svg)](../i2c-weak-pullup/)
 
-- **The shape**: the voltage rises in a curve and is pulled down again before it is at the top. The logic line looks clean. Only its highs are too short.
+- **The shape**: the voltage rises in a curve and is pulled down again before it is at the top. On a logic analyzer the line looks clean. Only its highs are too short.
 - **The cure**: a smaller pull-up (4.7 kΩ, or 2.2 kΩ at 400 kHz), fewer devices, a shorter wire, or a slower clock.
 - The sample: [I2C: the pull-up is too weak](../i2c-weak-pullup/).
 
 ## The voltage does not reach the threshold
 
-[![A good signal of 1.8 V over a flat logic line](../uart-low-voltage/picture.svg)](../uart-low-voltage/)
+[![A good signal of 1.8 V](../uart-low-voltage/picture.svg)](../uart-low-voltage/)
 
-- **The shape**: a good signal, but its high is too low for the input. The logic line stays flat, as if nothing were sent.
+- **The shape**: a good signal, but its high is too low for the input. A logic analyzer shows a flat line, as if nothing were sent.
 - **The cure**: a level shifter between parts of different supplies; for the analyzer, a lower threshold.
 - The sample: [UART: the voltage is too low for the input](../uart-low-voltage/).
 - When it is **the low that stops halfway**, two outputs drive the same line: [UART: TX wired to TX](../uart-tx-tx/).

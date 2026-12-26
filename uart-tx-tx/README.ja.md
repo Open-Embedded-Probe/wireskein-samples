@@ -6,9 +6,9 @@
 
 [**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-tx-tx/uart-tx-tx.wireskein) ・ [uart-tx-tx.wireskein](uart-tx-tx.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
-[正常なテキスト](../uart-clean/README.ja.md)と同じ内容ですが、線の行き先が、相手の RX ではなく TX です。両端とも出力なので、送る側が Low に引いても、休んでいる相手が High に保とうとし、間の 1.3 V で止まります。入力が Low と読むのは 0.8 V 以下なので、**ロジックの線は High のまま動かず**、何も送られていないように見えます。
+[正常なテキスト](../uart-clean/README.ja.md)と同じ内容ですが、線の行き先が、相手の RX ではなく TX です。両端とも出力なので、送る側が Low に引いても、休んでいる相手が High に保とうとし、間の 1.3 V で止まります。入力が Low と読むのは 0.8 V 以下なので、**ロジックアナライザーや受信側からは High のまま動かず**、何も送られていないように見えます。
 
-WireSkein は、電圧から 2 つの高さを見つけ、すぐ下に自前のデジタルの線を出して（しきい値は破線）、そこからテキストを読みます。
+WireSkein は、電圧から 2 つの高さを見つけ、その間にしきい値（破線）を決めて、テキストを読みます。
 
 ## 見るところ
 

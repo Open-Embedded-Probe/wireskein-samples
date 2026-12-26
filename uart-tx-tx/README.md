@@ -6,9 +6,9 @@
 
 [**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-tx-tx/uart-tx-tx.wireskein) ・ [uart-tx-tx.wireskein](uart-tx-tx.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
-[The normal line](../uart-clean/) again, but its wire goes to the other board's TX, not to its RX. Both ends are outputs. The one that sends pulls the line low while the other, at rest, holds it high, and they meet halfway: at 1.3 V. The input reads low below 0.8 V only, so **the logic line stays high** and nothing seems to be sent.
+[The normal line](../uart-clean/) again, but its wire goes to the other board's TX, not to its RX. Both ends are outputs. The one that sends pulls the line low while the other, at rest, holds it high, and they meet halfway: at 1.3 V. The input reads low below 0.8 V only, so **a logic analyzer, or the receiver, sees a line that stays high**, and nothing seems to be sent.
 
-WireSkein finds the two levels in the voltage, puts a digital line of its own under it (its thresholds are the dashed lines), and reads the text from that.
+WireSkein finds the two levels in the voltage, sets the threshold between them (the dashed lines), and reads the text.
 
 ## What to look at
 

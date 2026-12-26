@@ -3,8 +3,8 @@
     python make.py [NAME ...]        (needs wireskein and numpy)
 
 Synthetic: a bus is worked out as voltages (I2C: an open drain pulled low by a transistor, pulled up by a resistor
-against the wire's capacitance; UART and SPI: outputs that drive both ways), then each line is read as a logic input
-would (a threshold with hysteresis). So the logic lines and the analog ones of a sample are the same signal, and what
+against the wire's capacitance; UART and SPI: outputs that drive both ways). A recording holds the voltages alone;
+WireSkein finds each line's threshold, makes the digital line of it and reads the bus from that. So what
 goes wrong goes wrong for its real reason.
 
 Real (REAL): a part cut out of a recording of real hardware, kept as it is: only its pictures are made again.
@@ -23,7 +23,7 @@ from wireskein import _fileformat as ff
 HERE = Path(__file__).parent
 # the command line that reads and draws: this Python's, or another given (WIRESKEIN=/path/to/wireskein-rs)
 WIRESKEIN = [os.environ["WIRESKEIN"]] if "WIRESKEIN" in os.environ else [sys.executable, "-m", "wireskein.cli"]
-HZ = 20_000_000                      # of the logic lines and of the analog ones
+HZ = 20_000_000                      # the samples a second
 VDD = 3.3
 
 
@@ -164,13 +164,6 @@ def rings(steps, end, hz, mhz=25, damping=0.09, top=VDD):
         x = t[k:] - at
         v[k:] += top * (level - was) * (1 - np.exp(-damping * w * x) * (np.cos(wd * x) + damping * w / wd * np.sin(wd * x)))
     return np.clip(v, -0.7, top + 0.7)               # (the inputs' protection diodes take the rest)
-
-
-def logic(v, low=1.2, high=1.8):
-    """Read as an input with hysteresis: high above `high`, low below `low`, else as it was."""
-    said = np.where(v > high, 1, np.where(v < low, 0, -1)).astype(np.int8)
-    known = np.maximum.accumulate(np.where(said >= 0, np.arange(len(v)), 0))
-    return np.where(said[known] < 0, 1, said[known]).astype(np.uint8)
 
 
 def temperature(nak_address=False):
@@ -613,10 +606,8 @@ REAL = {
     "i2c-bouncing-edges": ({"picture": None, "zoom": ("96.6us", "97.1us")}, "i2c", [("write", 0x42, "")]),
     "can-no-ack": ({"picture": ("20us", "330us"), "passive": ("2210us", "2700us")}, "can", [(0x123, "0102", False)] * 21),
 }
-# an input's thresholds, where not the usual ones of this file
-HIGH = {"uart-low-voltage": (0.8, 2.0), "uart-tx-tx": (0.8, 2.0), "spi-ringing": (1.5, 2.0)}
 RATE = {"spi-ringing": 200_000_000}          # the ticks a second, where not HZ
-VOLTS = {"spi-ringing": ["CLK", "MOSI"]}     # the lines whose voltages an SPI's sample has
+RANGE = {"spi-ringing": (0.7, 4.7)}          # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte
 UNSURE = {"spi-ringing", "i2c-stuck"}
 
@@ -667,13 +658,10 @@ def make(name):
     f, new = d / f"{name}.wireskein", d / f".{name}.new.wireskein"
     lines, marks = maker()
     hz = RATE.get(name, HZ)
-    ch = [ff.Channel(k, ff.pack(logic(v, *HIGH.get(name, ())).tobytes()), len(v)) for k, v in lines.items()]
-    # (the voltages where there is something to see in them: an SPI's trouble is mostly in its logic lines alone)
-    for k in VOLTS.get(name, [] if protocol in ("spi", "i2s") else lines):
-        low, span = (0.7, 4.7) if name in VOLTS else (0.5, 4.5)              # (the converter's range)
-        v = np.clip(np.round((lines[k] + low) / span * 255), 0, 255)
-        ch.append(ff.analog_raw(f"{k} V", v.astype(np.uint8).tolist(), hz, 8, zero=low / span * 255,
-                                scale_nv=span / 255 * 1e9))
+    # (voltages alone, as an oscilloscope has them: WireSkein makes the digital lines of them itself)
+    low, span = RANGE.get(name, (0.5, 4.5))
+    ch = [ff.analog_raw(k, np.clip(np.round((v + low) / span * 255), 0, 255).astype(np.uint8).tolist(), hz, 8,
+                        zero=low / span * 255, scale_nv=span / 255 * 1e9) for k, v in lines.items()]
     # (the same id each time: a sample made again holds the same, and its file is kept as it is)
     ff.write(new, hz, ch, capture_id=(name.encode().hex() + "0" * 32)[:32])
     if marks:

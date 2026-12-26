@@ -27,7 +27,7 @@
 | 文字の一部だけ化ける。数字は正しい | [UART: 速度が少しずれている](uart-baud/README.ja.md) | [<img src="uart-baud/picture.svg" width="360" alt="">](uart-baud/README.ja.md) |
 | 文字の約半分が化ける。化ける文字はいつも同じ | [UART: パリティの設定が合っていない](uart-parity/README.ja.md) | [<img src="uart-parity/picture.svg" width="360" alt="">](uart-parity/README.ja.md) |
 | どの速度でも意味のない文字になる。休みのとき Low | [UART: 上下が逆](uart-inverted/README.ja.md) | [<img src="uart-inverted/picture.svg" width="360" alt="">](uart-inverted/README.ja.md) |
-| 何も届かない。ロジックの線が動かない | [UART: 電圧が入力に足りない](uart-low-voltage/README.ja.md) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/README.ja.md) |
+| 何も届かない。ロジックアナライザーでは線が動かない | [UART: 電圧が入力に足りない](uart-low-voltage/README.ja.md) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/README.ja.md) |
 | 何も届かない。Low が半分の電圧までしか下がらない | [UART: TX どうしをつないでいる](uart-tx-tx/README.ja.md) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/README.ja.md) |
 
 ## SPI
@@ -63,7 +63,9 @@
 
 ## サンプルについて
 
-ほとんどは**合成した波形**です。回路（プルアップ抵抗、配線の容量、入力のしきい値）から計算しているので、おかしい所は 1 つだけで、原因がはっきりしています。「実機」とあるものは、**本物の機材で取った記録**から、見せたい所を切り出したものです。機材と取り方は各ページにあります。
+ほとんどは**合成した波形**です。回路（プルアップ抵抗、配線の容量、出力の強さ）から計算しているので、おかしい所は 1 つだけで、原因がはっきりしています。中身は、オシロスコープで取ったような**電圧だけ**です。WireSkein が線ごとにしきい値（破線）を見つけ、すぐ下にデジタルの線を作って（`SCL` なら `SCL_d`）、そこからバスを読みます。
+
+「実機」とあるものは、**本物の機材で取った記録**から、見せたい所を切り出したものです。ロジックアナライザーで取ったので、High と Low だけで、電圧はありません。機材と取り方は各ページにあります。
 
 `python make.py` で、合成したものの記録と全部の画像を作り直し、WireSkein が各ページの説明どおりに読めることを確かめます（`image` コマンドのある版の wireskein と numpy が要ります）。
 

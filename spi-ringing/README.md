@@ -21,7 +21,8 @@ WireSkein leaves out edges this close together. It shows the bytes as the master
 
 ## What to look at
 
-- Zoom in on one clock. **The thin low at the start of each high, 10 ns wide, should not be there.** The voltage under it shows why.
+- Zoom in on one clock. **The dip right after the rise should not be there.** A logic analyzer, or a chip, with its threshold at 1.5 V sees a low there, 10 ns wide.
+- The digital line `CLK_d` is clean: WireSkein puts a gap between its two thresholds (the dashes), and the dip does not reach the lower one. Many inputs have less of a gap.
 - **You need a fast capture to see it** (this one is 200 MS/s). At 24 MS/s most of these pulses fall between two samples, and the few that show look like stray noise. An oscilloscope shows them best.
 - The data line rings too, but it does no harm: it is read long after it changes.
 
