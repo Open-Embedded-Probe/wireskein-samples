@@ -4,6 +4,8 @@
 
 What a bus looks like when it works, and when it does not. Each sample has a picture, what to look at in it, the usual causes, and the recording itself. Press a picture on a sample's page to open the recording in the browser with [WireSkein](https://github.com/open-embedded-probe/wireskein); nothing to install.
 
+Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise is it?](noise/)
+
 ## I2C
 
 | What you see | Sample | |

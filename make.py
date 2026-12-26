@@ -571,7 +571,7 @@ GOOD = [("write", 0x48, "00"), ("read", 0x48, "1980")]
 SAMPLES = {
     # name: (maker, the picture's range (or {picture: its range}), protocol, what WireSkein must read)
     "i2c-clean": (clean, None, "i2c", GOOD),
-    "i2c-spikes": (spikes, ("95us", "215us"), "i2c", GOOD),
+    "i2c-spikes": (spikes, {"picture": ("95us", "215us"), "zoom": ("160us", "172us")}, "i2c", GOOD),
     "i2c-weak-pullup": (weak_pullup, ("50us", "170us"), "i2c", GOOD),
     "i2c-nak": (nak, None, "i2c", [("write", 0x48, "")] * 3),
     # (what is on the wires: the read cut short is read to its end by the nine clocks)
