@@ -20,6 +20,7 @@
 | 部品が見つからない。呼ぶたびに NAK になる | [I2C: アドレスに誰も応えない](i2c-nak/README.ja.md) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/README.ja.md) |
 | マイコンをリセットしてから全部失敗する。SDA が Low のまま | [I2C: SDA が Low のままで、バスが固まる](i2c-stuck/README.ja.md) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/README.ja.md) |
 | 読み出しだけタイムアウトする。SCL が長い間 Low になる（正常な動き） | [I2C: 部品がクロックを止めて待たせる](i2c-stretch/README.ja.md) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/README.ja.md) |
+| CLK と DIO のピンの時計形の表示器が、I2C のスキャンで見つからない | [TM1637: I2C に似ているだけの表示器](tm1637/README.ja.md) | [<img src="tm1637/picture.svg" width="360" alt="">](tm1637/README.ja.md) |
 
 ## UART
 
@@ -31,6 +32,8 @@
 | どの速度でも意味のない文字になる。休みのとき Low | [UART: 上下が逆](uart-inverted/README.ja.md) | [<img src="uart-inverted/picture.svg" width="360" alt="">](uart-inverted/README.ja.md) |
 | 何も届かない。ロジックアナライザーでは線が動かない | [UART: 電圧が入力に足りない](uart-low-voltage/README.ja.md) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/README.ja.md) |
 | 何も届かない。Low が半分の電圧までしか下がらない | [UART: TX どうしをつないでいる](uart-tx-tx/README.ja.md) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/README.ja.md) |
+| ある基板では読めるのに、別の基板では全部化ける。立ち上がりがゆっくり | [UART: 立ち上がりが遅い](uart-slow-rise/README.ja.md) | [<img src="uart-slow-rise/picture.svg" width="360" alt="">](uart-slow-rise/README.ja.md) |
+| 送っていない 0x00 がときどき届く。フレーミングエラーが 1 つ出る | [UART: 相手の再起動で 0x00 が届く](uart-break/README.ja.md) | [<img src="uart-break/picture.svg" width="360" alt="">](uart-break/README.ja.md) |
 
 ## SPI
 
@@ -42,6 +45,7 @@
 | 部品が答えない。クロックを遅くしても同じ。配線が長い | [SPI: 長い配線でクロックが振動している](spi-ringing/README.ja.md) | [<img src="spi-ringing/picture.svg" width="360" alt="">](spi-ringing/README.ja.md) |
 | 途中までは正しく、ある所から先のバイトが全部おかしい | [SPI: クロックに余分なパルスが 1 つ乗っている](spi-glitch/README.ja.md) | [<img src="spi-glitch/picture.svg" width="360" alt="">](spi-glitch/README.ja.md) |
 | （正常な見本、データ線が 4 本） | [SPI: 4 本の線でのフラッシュの読み出し](spi-quad/README.ja.md) | [<img src="spi-quad/picture.svg" width="360" alt="">](spi-quad/README.ja.md) |
+| （正常な見本、D/C 線のある液晶） | [SPI: 液晶に描く](spi-display/README.ja.md) | [<img src="spi-display/picture.svg" width="360" alt="">](spi-display/README.ja.md) |
 
 ## I2S
 
@@ -63,6 +67,7 @@
 | 症状 | サンプル | |
 |---|---|---|
 | 赤のつもりが緑に、緑のつもりが赤に光る。青は合っている | [RGB LED: 赤と緑が入れ替わる](led-order/README.ja.md) | [<img src="led-order/picture.svg" width="360" alt="">](led-order/README.ja.md) |
+| 先頭の LED だけ、ときどき違う色で一瞬光る。色の指定は変えていない | [RGB LED: 送信が途中で途切れる](led-pause/README.ja.md) | [<img src="led-pause/picture.svg" width="360" alt="">](led-pause/README.ja.md) |
 | ときどき色がちらつく、変わる。送ったバイトは正しい | [RGB LED: 3.3 V の信号を 5 V のテープに入れている](led-level/README.ja.md) | [<img src="led-level/picture.svg" width="360" alt="">](led-level/README.ja.md) |
 
 ## サンプルについて

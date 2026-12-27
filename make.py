@@ -96,7 +96,8 @@ class SPI:
         self._set("CS", level)
         if level:
             self.t += 50e-9
-            self._set("MISO", 1)                     # (let go by the chip, kept high by a pull-up)
+            if "MISO" in self.lines:
+                self._set("MISO", 1)                 # (let go by the chip, kept high by a pull-up)
             self.t += 6 * self.q
         else:
             self.t += self.q
@@ -108,7 +109,8 @@ class SPI:
                 self._set("MOSI", out >> k & 1)
             else:
                 self._set("MOSI", out >> k & 1)
-                self._set("MISO", answer >> k & 1)
+                if "MISO" in self.lines:
+                    self._set("MISO", answer >> k & 1)
                 self.t += self.q
                 self._set("CLK", 1)
             self.t += self.q
@@ -305,6 +307,22 @@ def uart_tx_tx():
     return {"TX": volts(steps, end, 25e-9, 25e-9, low=VDD * 25 / (25 + 40))}, []
 
 
+def uart_slow_rise():
+    """An open output (an opto-coupler, a level shifter) with 47 kohm to 3.3 V, against 80 pF: 3.8 us to rise to 63 %."""
+    steps, end = uart(TEXT, gap=12)
+    return {"TX": volts(steps, end, 47e3 * 80e-12)}, []
+
+
+def uart_break():
+    """The board starts again after its first line: nothing drives TX till its program sets the pin up, 1.2 ms later."""
+    steps, t = uart(b"temp=25.5\r\n")
+    t += 200e-6
+    steps += [(t, 0), (t + 1200e-6, 1)]
+    t += 1500e-6
+    more, end = uart(b"boot v1.2\r\n")
+    return {"TX": driven(steps + [(t + at, level) for at, level in more], t + end)}, []
+
+
 CAN = [(0x120, b"\x19\x80"), (0x2A4, b"\x01\xf4\x02\x58")]        # a temperature and two speeds, say
 
 
@@ -400,6 +418,28 @@ def spi_mode():
     """The master in mode 1 (its data changes at the rising edge), the chip in mode 0 (it reads there): each bit is
     read just before it is there, 9F comes in as 4F, a command the chip does not have."""
     return flash(SPI(mode=1), answers=False), []
+
+
+# a square of 4 by 4 red pixels on a display (an ILI9341, an ST7789): the columns, the rows, the pixels
+DRAWN = [b"\x2a" + bytes([0, 16, 0, 19]), b"\x2b" + bytes([0, 32, 0, 35]), b"\x2c" + b"\xf8\x00" * 16]
+
+
+def spi_display():
+    """A display has a line of its own, DC: low while a command's byte is sent, high while what goes with it is."""
+    spi = SPI(khz=2000)
+    del spi.lines["MISO"]                            # (nothing is read back: the wire is left out, as on most modules)
+    spi.lines["DC"] = [(0, 1)]
+    for sent in DRAWN:
+        spi._set("DC", 0)
+        spi.cs(0)
+        for k, b in enumerate(sent):
+            spi.byte(b)
+            if k == 0:
+                spi._set("DC", 1)
+                spi.t += spi.q
+        spi.cs(1)
+    spi.t += 10e-6
+    return {k: driven(spi.lines[k], spi.t, slew=15e-9) for k in ("CS", "CLK", "DC", "MOSI")}, []
 
 
 GLITCH = 60                          # after so many clocks of the read: in the fourth byte of the data
@@ -553,12 +593,15 @@ def spi_quad():
     return {k: driven(v, end) for k, v in b.lines.items()}, []
 
 
-def leds(data, times=1, gap=300e-6):
+def leds(data, times=1, gap=300e-6, pause=None):
     """An LED strip's line (WS2812B): each bit a pulse, a short one (0.4 us) a 0 and a long one (0.8 us) a 1, 1.25 us a
-    bit; `gap` of low between the sendings, that the LEDs take what they hold."""
+    bit; `gap` of low between the sendings, that the LEDs take what they hold. `pause`: (sending, bit, how long) the sender
+    stops before a bit."""
     t, steps = 60e-6, [(0, 0)]
-    for _ in range(times):
-        for bit in (b >> k & 1 for b in data for k in range(7, -1, -1)):
+    for n in range(times):
+        for i, bit in enumerate(b >> k & 1 for b in data for k in range(7, -1, -1)):
+            if pause and pause[:2] == (n, i):
+                t += pause[2]
             steps += [(t, 1), (t + (0.8e-6 if bit else 0.4e-6), 0)]
             t += 1.25e-6
         t += gap
@@ -578,6 +621,15 @@ def led_order():
     return {"DATA": driven(steps, end)}, marks
 
 
+IN_ORDER = bytes([0, 0xFF, 0, 0xFF, 0, 0, 0, 0, 0xFF, 0x40, 0x40, 0x40])     # red, green, blue, a dim white, green first
+
+
+def led_pause():
+    """Four LEDs sent the same colours three times; the second time an interrupt takes 80 us after two of them."""
+    steps, end = leds(IN_ORDER, 3, pause=(1, 48, 80e-6))
+    return {"DATA": driven(steps, end)}, []
+
+
 def led_level():
     """Five LEDs sent the same colour by a 3.3 V output: the first LED, on 5 V, takes a line above 3.2 V as high (its
     data sheet asks for 3.5 V), and the strip's own switching moves the line about it. What it makes of each bit it
@@ -593,6 +645,27 @@ def led_level():
         if i >= 24:                                  # (its own three bytes it keeps)
             out += [(at + 0.3e-6, 1), (at + (1.1e-6 if bit else 0.65e-6), 0)]
     return {"DIN": v, "DOUT": driven(out, end, top=5.0)}, []
+
+
+# 12:34 (the colon is the eighth segment of the second digit), as bright as it gets
+CLOCK = [b"\x40", b"\xc0\x06\xdb\x4f\x66", b"\x8f"]
+
+
+def turned(b):
+    return int(f"{b:08b}"[::-1], 2)
+
+
+def tm1637():
+    """A TM1637 clock display: a start, bytes each acknowledged, a stop, as I2C has them; no address, and each byte its
+    lowest bit first."""
+    b = I2C(khz=50)
+    for command in CLOCK:
+        b.start()
+        for x in command:
+            b.byte(turned(x))
+        b.stop()
+    v = i2c(b)
+    return {"CLK": v["SCL"], "DIO": v["SDA"]}, []
 
 
 def said(protocol, r):
@@ -628,6 +701,8 @@ SAMPLES = {
     "uart-inverted": (uart_inverted, ("60us", "560us"), "uart", SAID),
     "uart-low-voltage": (uart_low_voltage, ("60us", "560us"), "uart", SAID),
     "uart-tx-tx": (uart_tx_tx, ("60us", "560us"), "uart", SAID),
+    "uart-slow-rise": (uart_slow_rise, ("60us", "560us"), "uart", SAID),
+    "uart-break": (uart_break, None, "uart", ["temp=25.5", "boot v1.2"]),
     "can-clean": (can_clean, ("50us", "200us"), "can", [(i, d.hex(), True) for i, d in CAN * 2]),
     "can-error": (can_error, {"picture": None, "zoom": ("287us", "313us")}, "can", [(i, d.hex(), True) for i, d in CAN] + [(CAN[1][0], "data")]),
     "spi-clean": (spi_clean, ("5us", "55us"), "spi",
@@ -650,6 +725,12 @@ SAMPLES["spi-quad"] = (spi_quad, ("50us", "115us"), "spi",
                         ("eb", "1-4-4", "001010", IN_FLASH[16:].hex())])
 SAMPLES["led-order"] = (led_order, {"picture": ("50us", "190us"), "zoom": ("66us", "76us")}, "rgb_led",
                         ["ff000000ff000000ff404040"] * 2)
+SAMPLES["led-pause"] = (led_pause, ("440us", "720us"), "rgb_led",
+                        [IN_ORDER.hex(), IN_ORDER[:6].hex(), IN_ORDER[6:].hex(), IN_ORDER.hex()])
+SAMPLES["spi-display"] = (spi_display, ("5us", "85us"), "spi", [(b.hex(), None) for b in DRAWN])
+# (as an I2C reader has it, before the chip is known: 40 a write to 0x01, C0 a read of it, 8F a read of 0x78)
+SAMPLES["tm1637"] = (tm1637, None, "i2c", [("write", 1, ""), ("read", 1, bytes(map(turned, CLOCK[1][1:])).hex()),
+                                           ("read", 0x78, "")])
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),

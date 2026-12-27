@@ -20,6 +20,7 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | The device is not found; every call ends in NAK | [I2C: nobody answers the address](i2c-nak/) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/) |
 | Every call fails after the microcontroller was reset; SDA stays low | [I2C: SDA stays low and the bus is stuck](i2c-stuck/) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/) |
 | A read times out; SCL is low for a long time (a working bus) | [I2C: the chip holds the clock](i2c-stretch/) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/) |
+| A clock display with CLK and DIO pins is not found by an I2C scan | [TM1637: a display that only looks like I2C](tm1637/) | [<img src="tm1637/picture.svg" width="360" alt="">](tm1637/) |
 
 ## UART
 
@@ -31,6 +32,8 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | Nothing but rubbish at any speed; the line rests low | [UART: upside down](uart-inverted/) | [<img src="uart-inverted/picture.svg" width="360" alt="">](uart-inverted/) |
 | Nothing arrives; a logic analyzer shows a flat line | [UART: the voltage is too low for the input](uart-low-voltage/) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/) |
 | Nothing arrives; the low stops at half the voltage | [UART: TX wired to TX](uart-tx-tx/) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/) |
+| One board reads it, another gets rubbish. The rises are slow | [UART: the line rises too slowly](uart-slow-rise/) | [<img src="uart-slow-rise/picture.svg" width="360" alt="">](uart-slow-rise/) |
+| A 0x00 nobody sent now and then, with a framing error | [UART: a stray 0x00 when the other board starts again](uart-break/) | [<img src="uart-break/picture.svg" width="360" alt="">](uart-break/) |
 
 ## SPI
 
@@ -42,6 +45,7 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | The chip does not answer, at any clock speed; the wires are long | [SPI: the clock rings on a long wire](spi-ringing/) | [<img src="spi-ringing/picture.svg" width="360" alt="">](spi-ringing/) |
 | The data is right up to one place, and every byte after it is wrong | [SPI: one pulse too many on the clock](spi-glitch/) | [<img src="spi-glitch/picture.svg" width="360" alt="">](spi-glitch/) |
 | (normal: four data lines) | [SPI: a flash read over four lines](spi-quad/) | [<img src="spi-quad/picture.svg" width="360" alt="">](spi-quad/) |
+| (normal: a display, with its D/C line) | [SPI: drawing on a display](spi-display/) | [<img src="spi-display/picture.svg" width="360" alt="">](spi-display/) |
 
 ## I2S
 
@@ -63,6 +67,7 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | What you see | Sample | |
 |---|---|---|
 | Red comes out green and green comes out red; blue is right | [RGB LED: red and green are swapped](led-order/) | [<img src="led-order/picture.svg" width="360" alt="">](led-order/) |
+| The first LEDs flash another colour now and then, though the colours sent never change | [RGB LED: the data stops in the middle](led-pause/) | [<img src="led-pause/picture.svg" width="360" alt="">](led-pause/) |
 | Colours flicker or change now and then; the bytes sent are right | [RGB LED: a 3.3 V signal into a 5 V strip](led-level/) | [<img src="led-level/picture.svg" width="360" alt="">](led-level/) |
 
 ## About the samples
