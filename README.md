@@ -21,6 +21,7 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | Every call fails after the microcontroller was reset; SDA stays low | [I2C: SDA stays low and the bus is stuck](i2c-stuck/) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/) |
 | A read times out; SCL is low for a long time (a working bus) | [I2C: the chip holds the clock](i2c-stretch/) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/) |
 | A clock display with CLK and DIO pins is not found by an I2C scan | [TM1637: a display that only looks like I2C](tm1637/) | [<img src="tm1637/picture.svg" width="360" alt="">](tm1637/) |
+| (normal: a character display with an I2C board) | [I2C: writing on a character display](i2c-lcd/) | [<img src="i2c-lcd/picture.svg" width="360" alt="">](i2c-lcd/) |
 
 ## UART
 
@@ -75,6 +76,12 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | What you see | Sample | |
 |---|---|---|
 | The weight jumps to a far larger value now and then, for one reading | [HX711: the weight jumps now and then](hx711-jumps/) | [<img src="hx711-jumps/picture.svg" width="360" alt="">](hx711-jumps/) |
+
+## 433 MHz remotes
+
+| What you see | Sample | |
+|---|---|---|
+| (normal: random pulses all the time while no button is pressed) | [433 MHz remote: a code in the noise](remote-433/) | [<img src="remote-433/picture.svg" width="360" alt="">](remote-433/) |
 
 ## About the samples
 

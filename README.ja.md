@@ -21,6 +21,7 @@
 | マイコンをリセットしてから全部失敗する。SDA が Low のまま | [I2C: SDA が Low のままで、バスが固まる](i2c-stuck/README.ja.md) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/README.ja.md) |
 | 読み出しだけタイムアウトする。SCL が長い間 Low になる（正常な動き） | [I2C: 部品がクロックを止めて待たせる](i2c-stretch/README.ja.md) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/README.ja.md) |
 | CLK と DIO のピンの時計形の表示器が、I2C のスキャンで見つからない | [TM1637: I2C に似ているだけの表示器](tm1637/README.ja.md) | [<img src="tm1637/picture.svg" width="360" alt="">](tm1637/README.ja.md) |
+| （正常な見本、I2C の基板が付いた文字の液晶） | [I2C: 文字の液晶に書く](i2c-lcd/README.ja.md) | [<img src="i2c-lcd/picture.svg" width="360" alt="">](i2c-lcd/README.ja.md) |
 
 ## UART
 
@@ -75,6 +76,12 @@
 | 症状 | サンプル | |
 |---|---|---|
 | 重さの値がときどき 1 回だけ大きく飛ぶ | [HX711: 重さの値がときどき飛ぶ](hx711-jumps/README.ja.md) | [<img src="hx711-jumps/picture.svg" width="360" alt="">](hx711-jumps/README.ja.md) |
+
+## 433 MHz リモコン
+
+| 症状 | サンプル | |
+|---|---|---|
+| （正常な見本。ボタンを押していない間は、でたらめなパルスが出続ける） | [433 MHz リモコン: 雑音の中のコード](remote-433/README.ja.md) | [<img src="remote-433/picture.svg" width="360" alt="">](remote-433/README.ja.md) |
 
 ## サンプルについて
 

@@ -692,6 +692,58 @@ def hx711_jumps():
     return {"SCK": driven(clk, end, hz=RATE["hx711-jumps"]), "DT": driven(dat, end, hz=RATE["hx711-jumps"])}, []
 
 
+LCD = [(0, 0x28), (0, 0x0C), (0, 0x01), (0, 0x06), (0, 0x80), *((1, x) for x in b"25.5\xdfC"), (0, 0xC0),
+       *((1, x) for x in b"48 %")]
+
+
+def i2c_lcd():
+    """A character display with a port expander on its back, set up and written two rows, as the usual libraries do: for
+    each half of a byte three writes, the half put out, then E high, then E low."""
+    b = I2C(khz=400)
+
+    def write(port):
+        b.start()
+        for x in (0x27 << 1, port):
+            b.byte(x)
+        b.stop()
+
+    def half(v, rs):
+        port = v << 4 | 8 | rs
+        for x in (port, port | 4, port):
+            write(x)
+    for v in (3, 3, 3, 2):
+        half(v, 0)
+        b.t += 100e-6
+    for rs, x in LCD:
+        half(x >> 4, rs)
+        half(x & 15, rs)
+        b.t += 1.6e-3 if (rs, x) == (0, 1) else 0          # (the display takes so long to clear itself)
+    return i2c(b, rise=0.2e-6), []
+
+
+CODE = 0xA5C3F1                      # a remote's own number (20 bits) and the button pressed (4)
+
+
+def remote_433():
+    """What a cheap 433 MHz receiver puts out: noise where nothing is sent, and a button's code five times in it."""
+    rng, steps, t = np.random.default_rng(12), [(0, 0)], 0.2e-3
+
+    def noise(end):
+        nonlocal t
+        while t < end:
+            for level in (1, 0):
+                steps.append((t, level))
+                t += max(40e-6, float(rng.exponential(220e-6)))
+    noise(25e-3)
+    unit = 350e-6
+    for _ in range(5):
+        for high, low in [(1, 31)] + [(3, 1) if CODE >> k & 1 else (1, 3) for k in range(23, -1, -1)]:
+            steps += [(t, 1), (t + high * unit, 0)]
+            t += (high + low) * unit
+    noise(t + 25e-3)
+    return {"DATA": driven(steps, t + 0.2e-3, slew=8e-6, hz=RATE["remote-433"])}, []
+
+
 def said(protocol, r):
     """What a claim read, for the check against what its page says."""
     if protocol == "i2c":
@@ -700,6 +752,8 @@ def said(protocol, r):
         return r["lines"]
     if protocol == "rgb_led":
         return [x["data"] for x in r["frames"]]
+    if protocol == "ook":
+        return sorted({x["value"] for x in r["frames"] if x["bits"] == 24})
     if protocol == "hx711":
         return [(x["value"], x["ok"]) for x in r["readings"]]
     if protocol == "i2s":
@@ -759,6 +813,8 @@ SAMPLES["tm1637"] = (tm1637, None, "i2c", [("write", 1, ""), ("read", 1, bytes(m
                                            ("read", 0x78, "")])
 SAMPLES["hx711-jumps"] = (hx711_jumps, {"picture": ("13.5ms", "13.72ms"), "good": ("1ms", "1.12ms")}, "hx711",
                           [(WEIGHED[0], True), (0x07FFFF, False), (WEIGHED[2], True)])
+SAMPLES["i2c-lcd"] = (i2c_lcd, {"picture": None, "letter": ("6.7ms", "7.48ms")}, "i2c", ['"25.5\u00b0C"', '"48 %"'])
+SAMPLES["remote-433"] = (remote_433, {"picture": ("20ms", "245ms"), "zoom": ("36ms", "72ms")}, "ook", [f"{CODE:06x}"])
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -767,7 +823,7 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"spi-ringing": 200_000_000, "hx711-jumps": 5_000_000}          # the ticks a second, where not HZ
+RATE = {"spi-ringing": 200_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000}          # the ticks a second, where not HZ
 RANGE = {"spi-ringing": (0.7, 4.7), "led-level": (0.5, 6.0)}          # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte
 UNSURE = {"spi-ringing", "i2c-stuck"}
@@ -780,12 +836,20 @@ def run(*a):
     return r.stdout
 
 
+def shown(f):
+    """What a display was sent, as WireSkein reads it."""
+    doc = json.loads(run("analyze", f, "--depth", "device"))
+    return [m["text"] for d in doc["parts"][0]["claims"][0]["devices"] for m in d["messages"] if m["command"] == "TEXT"]
+
+
 def check(name, f, protocol, want, verdicts):
     claims = json.loads(run("analyze", f))["parts"][0]["claims"]
     read = [(c["protocol"], c["verdict"]) for c in claims]
     # (more than one bus: what each data line must read)
     if several := isinstance(want, dict):
         got = {c["roles"].get("data"): said(protocol, c["result"]) for c in claims}
+    elif name == "i2c-lcd":
+        got = shown(f)
     else:
         got = said(protocol, claims[0]["result"]) if claims else None
     n = len(want) if several else 1
