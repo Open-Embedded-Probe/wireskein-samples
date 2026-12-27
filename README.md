@@ -23,6 +23,7 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | A clock display with CLK and DIO pins is not found by an I2C scan | [TM1637: a display that only looks like I2C](tm1637/) | [<img src="tm1637/picture.svg" width="360" alt="">](tm1637/) |
 | (normal: a character display with an I2C board) | [I2C: writing on a character display](i2c-lcd/) | [<img src="i2c-lcd/picture.svg" width="360" alt="">](i2c-lcd/) |
 | (normal: a clock, a sensor and an OLED display on one bus) | [I2C: a clock, a sensor and a small OLED display on one bus](i2c-parts/) | [<img src="i2c-parts/picture.svg" width="360" alt="">](i2c-parts/) |
+| (normal: two parts of the same kind) | [I2C: two sensors with the same address, behind a switch](i2c-switch/) | [<img src="i2c-switch/picture.svg" width="360" alt="">](i2c-switch/) |
 
 ## UART
 
@@ -84,6 +85,13 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | What you see | Sample | |
 |---|---|---|
 | (normal: random pulses all the time while no button is pressed) | [433 MHz remote: a code in the noise](remote-433/) | [<img src="remote-433/picture.svg" width="360" alt="">](remote-433/) |
+
+## Buttons and sensors (lines that are no bus)
+
+| What you see | Sample | |
+|---|---|---|
+| One press counts as several | [A push button: one press is counted several times](button-bounce/) | [<img src="button-bounce/picture.svg" width="360" alt="">](button-bounce/) |
+| The distance is far too large, or 0, now and then | [An ultrasonic sensor: the distance jumps now and then](distance/) | [<img src="distance/picture.svg" width="360" alt="">](distance/) |
 
 ## About the samples
 

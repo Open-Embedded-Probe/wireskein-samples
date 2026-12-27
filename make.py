@@ -788,6 +788,58 @@ def i2c_parts():
     return i2c(b, rise=0.2e-6), []
 
 
+def i2c_switch():
+    """Two temperature sensors with the same address (0x44), each on a channel of its own of an I2C switch (0x70)."""
+    b = I2C(khz=400)
+    for channel, answer in ((0, (0x6123, 0x6D4A)), (1, (0x6A80, 0x5C28))):
+        b.start()
+        for x in (0x70 << 1, 1 << channel):
+            b.byte(x)
+        b.stop()
+        b.start()
+        for x in (0x44 << 1, 0xFD):
+            b.byte(x)
+        b.stop()
+        b.t += 8.4e-3                                         # (the sensor measures)
+        b.start()
+        b.byte(0x44 << 1 | 1)
+        data = b"".join(bytes([x >> 8, x & 255, crc8([x >> 8, x & 255])]) for x in answer)
+        for k, x in enumerate(data):
+            b.byte(x, nak=k == len(data) - 1)
+        b.stop()
+        b.t += 0.3e-3
+    return i2c(b, rise=0.2e-6), []
+
+
+def button_bounce():
+    """A push button to ground with a pull-up of 10 kOhm: its contact bounces as it closes and as it opens."""
+    rng, steps, t = np.random.default_rng(5), [(0, 1)], 20e-3
+    for held in (95e-3, 120e-3, 80e-3):
+        for level, longest in ((0, 3.2e-3), (1, 1.6e-3)):
+            end = t + longest * rng.uniform(0.6, 1.0)
+            steps.append((t, level))
+            while t < end:                                    # (each time it comes apart for less long)
+                apart = max(15e-6, (end - t) * rng.uniform(0.05, 0.3))
+                steps += [(t + apart, 1 - level), (t + apart * rng.uniform(1.2, 1.9), level)]
+                t = steps[-1][0] + rng.uniform(40e-6, 300e-6)
+            t += held if level == 0 else 60e-3
+    return {"BUTTON": volts(steps, t, 1e-6, HZ=RATE["button-bounce"])}, []
+
+
+FAR = (24.0, 31.5, None, 47.2)       # what the distance sensor measures, in cm (None: no sound comes back)
+
+
+def distance():
+    """An HC-SR04 asked four times; the third time no sound comes back, and its echo stays high for 38 ms."""
+    trigger, echo, t, hz = [(0, 0)], [(0, 0)], 5e-3, RATE["distance"]
+    for cm in FAR:
+        trigger += [(t, 1), (t + 10e-6, 0)]
+        up = t + 10e-6 + 450e-6                               # (it sends its eight waves of 40 kHz first)
+        echo += [(up, 1), (up + (38e-3 if cm is None else cm * 2 / 34300), 0)]
+        t += 60e-3
+    return {"TRIG": driven(trigger, t, slew=0.3e-6, hz=hz), "ECHO": driven(echo, t, top=5.0, slew=0.3e-6, hz=hz)}, []
+
+
 CODE = 0xA5C3F1                      # a remote's own number (20 bits) and the button pressed (4)
 
 
@@ -889,6 +941,16 @@ SAMPLES["i2c-parts"] = (i2c_parts, {"picture": None, "zoom": ("0.88ms", "1.34ms"
     "read the time: 2026-12-27 15:31:05", "measure, high precision: temperature 21.40 \u00b0C, humidity 47.36 %RH",
     "pixels, 24 bytes"])
 SAMPLES["remote-433"] = (remote_433, {"picture": ("20ms", "245ms"), "zoom": ("36ms", "72ms")}, "ook", [f"{CODE:06x}"])
+SAMPLES["i2c-switch"] = (i2c_switch, {"picture": None, "zoom": ("20us", "240us")}, "i2c", [
+    (0, "measure, high precision: temperature 21.40 \u00b0C, humidity 47.36 %RH"),
+    (1, "measure, high precision: temperature 27.80 \u00b0C, humidity 39.00 %RH")])
+# (no bus: what the lines do)
+SAMPLES["button-bounce"] = (button_bounce, {"picture": None, "zoom": ("19ms", "24ms")}, None,
+                            {"BUTTON": {"does": "contact", "presses": 3}})
+SAMPLES["distance"] = (distance, {"picture": None, "zoom": ("4.8ms", "7.2ms")}, None,
+                       {"TRIG": {"does": "ultrasonic", "part": "trigger"},
+                        "ECHO": {"does": "ultrasonic", "part": "echo", "count": 4, "out_of_reach": 1,
+                                 "distance_cm": [24.0, 47.2]}})
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -897,8 +959,8 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"spi-ringing": 200_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000}          # the ticks a second, where not HZ
-RANGE = {"spi-ringing": (0.7, 4.7), "led-level": (0.5, 6.0)}          # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
+RATE = {"spi-ringing": 200_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "distance": 500_000}          # the ticks a second, where not HZ
+RANGE = {"spi-ringing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0)}          # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte
 UNSURE = {"spi-ringing", "i2c-stuck"}
 
@@ -916,12 +978,27 @@ def shown(f):
     return [m["text"] for d in doc["parts"][0]["claims"][0]["devices"] for m in d.get("messages", [])]
 
 
+def behind(f):
+    """What each part behind an I2C switch said last, with the channel it is on."""
+    doc = json.loads(run("analyze", f, "--depth", "device"))
+    return [(d["evidence"]["behind"]["channel"], d["messages"][-1]["text"])
+            for d in doc["parts"][0]["claims"][0]["devices"] if "behind" in d["evidence"]]
+
+
 def check(name, f, protocol, want, verdicts):
-    claims = json.loads(run("analyze", f))["parts"][0]["claims"]
+    part = json.loads(run("analyze", f))["parts"][0]
+    claims = part["claims"]
+    if protocol is None:
+        got = {x["line"]: {k: x.get(k) for k in want.get(x["line"], {})} for x in part["other_lines"]}
+        if claims or got != want:
+            raise SystemExit(f"{name}: read as {claims} {part['other_lines']}, not {want}")
+        return
     read = [(c["protocol"], c["verdict"]) for c in claims]
     # (more than one bus: what each data line must read)
     if several := isinstance(want, dict):
         got = {c["roles"].get("data"): said(protocol, c["result"]) for c in claims}
+    elif name == "i2c-switch":
+        got = behind(f)
     elif name in ("i2c-lcd", "i2c-parts"):
         got = [x for x in shown(f) if x in want]
     else:
