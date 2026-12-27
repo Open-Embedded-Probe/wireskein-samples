@@ -14,7 +14,7 @@ A distance sensor of the HC-SR04 kind, asked four times. Three times it says 24.
 
 - **A pulse of 10 µs on TRIG asks for one measurement.** The sensor sends its sound, then takes ECHO high.
 - **ECHO is high for as long as the sound takes there and back.** The distance is that time × 343 m/s ÷ 2: in cm, the microseconds divided by 58. The 1399 µs in the picture are 24.0 cm.
-- **The third ECHO is high for 38 ms.** Divided by 58 that is some 655 cm, but the sensor reaches only about 4 m. It is no distance: it is how the sensor says that nothing came back.
+- **The third ECHO is high for 38 ms.** Divided by 58 that is some 655 cm, but the sensor reaches only about 4 m. It is no distance: it is how the sensor says that nothing came back. WireSkein puts an orange frame around it.
 - **ECHO is at 5 V.** 3.3 V is enough for TRIG, but ECHO wired straight to a 3.3 V microcontroller can damage the pin.
 
 ## How to fix it

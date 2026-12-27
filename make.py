@@ -840,6 +840,51 @@ def distance():
     return {"TRIG": driven(trigger, t, slew=0.3e-6, hz=hz), "ECHO": driven(echo, t, top=5.0, slew=0.3e-6, hz=hz)}, []
 
 
+CLICKS = [1] * 6 + [-1] * 2          # how the knob is turned: six clicks one way, two back
+
+
+def rotary_encoder():
+    """A knob's two contacts to ground with pull-ups of 10 kOhm: four steps a click, each contact bouncing."""
+    rng, t, at, hz = np.random.default_rng(3), 20e-3, 0, RATE["rotary-encoder"]
+    lines, turn = [[(0, 1)], [(0, 1)]], [(1, 1), (0, 1), (0, 0), (1, 0)]
+    for way in CLICKS:
+        for _ in range(4):
+            at += way
+            k = next(k for k in (0, 1) if lines[k][-1][1] != turn[at % 4][k])
+            level, end = turn[at % 4][k], t + 0.7e-3 * rng.uniform(0.2, 1.0)
+            lines[k].append((t, level))
+            now = t
+            while now < end and rng.random() < 0.8:
+                apart = rng.uniform(20e-6, 90e-6)
+                lines[k] += [(now + apart, 1 - level), (now + apart * 1.7, level)]
+                now = lines[k][-1][0] + rng.uniform(30e-6, 200e-6)
+            t += rng.uniform(3.5e-3, 6e-3)
+        t += 25e-3
+    return {n: volts(x, t, 1e-6, HZ=hz) for n, x in zip(("CLK", "DT"), lines)}, []
+
+
+def half_bridge():
+    """The two gates' signals of a half bridge at 20 kHz, 1 us between them; three times the low one comes on early."""
+    period, high, low, t = 50e-6, [(0, 0)], [(0, 1)], 30e-6
+    for k in range(40):
+        on = period * (0.45 + 0.25 * np.sin(k / 6))
+        early = 1.6e-6 if k in (17, 18, 31) else 0             # (it was told its new time a period too soon)
+        low.append((t - 1e-6, 0))
+        high += [(t, 1), (t + on, 0)]
+        low.append((t + on + 1e-6 - early, 1))
+        t += period
+    return {"HIGH": driven(high, t), "LOW": driven(low, t)}, []
+
+
+def dht_no_answer():
+    """A DHT22 asked three times by an Arduino, and not one answer: the line only goes back up through its pull-up."""
+    steps, t = [(0, 1)], 0.2
+    for _ in range(3):
+        steps += [(t, 0), (t + 20e-3, 1)]
+        t += 2.0
+    return {"DATA": volts(steps, t - 1.6, 1e-6, HZ=RATE["dht-no-answer"])}, []
+
+
 CODE = 0xA5C3F1                      # a remote's own number (20 bits) and the button pressed (4)
 
 
@@ -951,6 +996,12 @@ SAMPLES["distance"] = (distance, {"picture": None, "zoom": ("4.8ms", "7.2ms")}, 
                        {"TRIG": {"does": "ultrasonic", "part": "trigger"},
                         "ECHO": {"does": "ultrasonic", "part": "echo", "count": 4, "out_of_reach": 1,
                                  "distance_cm": [24.0, 47.2]}})
+SAMPLES["rotary-encoder"] = (rotary_encoder, {"picture": None, "zoom": ("19ms", "37ms")}, None,
+                             {"CLK": {"does": "encoder", "steps": [24, 8]}, "DT": {"does": "encoder", "steps": [8, 24]}})
+SAMPLES["half-bridge"] = (half_bridge, {"picture": ("830us", "1030us"), "zoom": ("905us", "915us")}, None,
+                          {"HIGH": {"does": "bridge", "on": 1, "both_on": 3}, "LOW": {"does": "bridge", "with": "HIGH"}})
+SAMPLES["dht-no-answer"] = (dht_no_answer, {"picture": None, "zoom": ("190ms", "240ms")}, None,
+                            {"DATA": {"does": "asked", "to": "dht", "count": 3}})
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -959,7 +1010,8 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"spi-ringing": 200_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "distance": 500_000}          # the ticks a second, where not HZ
+RATE = {"spi-ringing": 200_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "distance": 500_000,
+        "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
 RANGE = {"spi-ringing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0)}          # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte
 UNSURE = {"spi-ringing", "i2c-stuck"}

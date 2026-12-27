@@ -16,7 +16,7 @@ One side of the button is at GND; the other is pulled up to 3.3 V by 10 kΩ. Pre
 
 - **In the whole picture each press looks like one low.** Magnify an edge, and there are many.
 - **It bounces when it is let go, too.** A program that takes care only of the press can count the release as another.
-- **The Summary says how often it was pressed and how long it bounced at most.** Wait longer than that.
+- **The blue frames are the bounces WireSkein found**, each with how long it lasts. The Summary says how often the button was pressed, and the longest bounce. Wait longer than that.
 
 ## How to fix it
 
