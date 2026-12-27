@@ -36,6 +36,7 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | Nothing arrives; the low stops at half the voltage | [UART: TX wired to TX](uart-tx-tx/) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/) |
 | One board reads it, another gets rubbish. The rises are slow | [UART: the line rises too slowly](uart-slow-rise/) | [<img src="uart-slow-rise/picture.svg" width="360" alt="">](uart-slow-rise/) |
 | A 0x00 nobody sent now and then, with a framing error | [UART: a stray 0x00 when the other board starts again](uart-break/) | [<img src="uart-break/picture.svg" width="360" alt="">](uart-break/) |
+| The device answers with an error, or with the value of something else | [Modbus: the register's number is one off](modbus-address/) | [<img src="modbus-address/picture.svg" width="360" alt="">](modbus-address/) |
 
 ## SPI
 

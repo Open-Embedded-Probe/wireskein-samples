@@ -36,6 +36,7 @@
 | 何も届かない。Low が半分の電圧までしか下がらない | [UART: TX どうしをつないでいる](uart-tx-tx/README.ja.md) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/README.ja.md) |
 | ある基板では読めるのに、別の基板では全部化ける。立ち上がりがゆっくり | [UART: 立ち上がりが遅い](uart-slow-rise/README.ja.md) | [<img src="uart-slow-rise/picture.svg" width="360" alt="">](uart-slow-rise/README.ja.md) |
 | 送っていない 0x00 がときどき届く。フレーミングエラーが 1 つ出る | [UART: 相手の再起動で 0x00 が届く](uart-break/README.ja.md) | [<img src="uart-break/picture.svg" width="360" alt="">](uart-break/README.ja.md) |
+| 機器がエラーを返す。または、別の項目の値が返る | [Modbus: レジスタの番号が 1 つずれている](modbus-address/README.ja.md) | [<img src="modbus-address/picture.svg" width="360" alt="">](modbus-address/README.ja.md) |
 
 ## SPI
 

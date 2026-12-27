@@ -323,6 +323,28 @@ def uart_break():
     return {"TX": driven(steps + [(t + at, level) for at, level in more], t + end)}, []
 
 
+def crc16(b):
+    """Modbus RTU's check, its low byte first."""
+    crc = 0xFFFF
+    for x in b:
+        crc ^= x
+        for _ in range(8):
+            crc = crc >> 1 ^ (0xA001 if crc & 1 else 0)
+    return bytes([*b, crc & 255, crc >> 8])
+
+
+def modbus_address():
+    """A sensor (unit 1) that keeps ten holding registers, asked for two, for one it has not (the manual's 40010 taken
+    for number 10), and for the one meant (9)."""
+    steps, t = [], 0.5e-3
+    for b, wait in (((1, 3, 0, 0, 0, 2), 6e-3), ((1, 3, 4, 0, 255, 1, 226), 12e-3), ((1, 3, 0, 10, 0, 1), 6e-3),
+                    ((1, 0x83, 2), 12e-3), ((1, 3, 0, 9, 0, 1), 6e-3), ((1, 3, 2, 0, 1), 1e-3)):
+        more, end = uart(crc16(bytes(b)), 9600)
+        steps += [(t + at, level) for at, level in more]
+        t += end + wait
+    return {"RX": driven(steps, t)}, []
+
+
 CAN = [(0x120, b"\x19\x80"), (0x2A4, b"\x01\xf4\x02\x58")]        # a temperature and two speeds, say
 
 
@@ -794,7 +816,7 @@ def said(protocol, r):
     if protocol == "i2c":
         return [(x["rw"], x["addr"], x["bytes"].replace(" ", "")) for x in r["transactions"]]
     if protocol == "uart":
-        return r["lines"]
+        return [m["text"] for m in r["modbus_rtu"]] if "modbus_rtu" in r else r["lines"]
     if protocol == "rgb_led":
         return [x["data"] for x in r["frames"]]
     if protocol == "ook":
@@ -859,6 +881,10 @@ SAMPLES["tm1637"] = (tm1637, None, "i2c", [("write", 1, ""), ("read", 1, bytes(m
 SAMPLES["hx711-jumps"] = (hx711_jumps, {"picture": ("13.5ms", "13.72ms"), "good": ("1ms", "1.12ms")}, "hx711",
                           [(WEIGHED[0], True), (0x07FFFF, False), (WEIGHED[2], True)])
 SAMPLES["i2c-lcd"] = (i2c_lcd, {"picture": None, "letter": ("6.7ms", "7.48ms")}, "i2c", ['"25.5\u00b0C"', '"48 %"'])
+SAMPLES["modbus-address"] = (modbus_address, {"picture": None, "refused": ("37ms", "62ms")}, "uart", [
+    "unit 1: read holding registers 0 to 1", "unit 1: holding registers 0 to 1 = 255, 482",
+    "unit 1: read holding register 10", "unit 1: error 2, illegal data address",
+    "unit 1: read holding register 9", "unit 1: holding register 9 = 1"])
 SAMPLES["i2c-parts"] = (i2c_parts, {"picture": None, "zoom": ("0.88ms", "1.34ms")}, "i2c", [
     "read the time: 2026-12-27 15:31:05", "measure, high precision: temperature 21.40 \u00b0C, humidity 47.36 %RH",
     "pixels, 24 bytes"])
