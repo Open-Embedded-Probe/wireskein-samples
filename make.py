@@ -136,12 +136,12 @@ def uart(text, baud=115200, idle=1, gap=0, even=False):
     return steps, t + 100e-6
 
 
-def driven(steps, end, top=VDD, slew=25e-9):
+def driven(steps, end, top=VDD, slew=25e-9, hz=HZ):
     """The voltage of an output that drives both ways: 0 or `top`."""
-    return volts(steps, end, slew, slew, top, 0.0)
+    return volts(steps, end, slew, slew, top, 0.0, hz)
 
 
-def volts(steps, end, rise, fall=20e-9, VDD=VDD, low=0.1):
+def volts(steps, end, rise, fall=20e-9, VDD=VDD, low=0.1, HZ=HZ):
     """The line's voltage: towards `low` while pulled low, else up to VDD through the pull-up (time constants)."""
     n = round(end * HZ)
     want = np.empty(n)
@@ -668,6 +668,30 @@ def tm1637():
     return {"CLK": v["SCL"], "DIO": v["SDA"]}, []
 
 
+WEIGHED = [84213, 84377, 84290]         # what an HX711 measures, three times (some 250 g on a kitchen scale's cell)
+
+
+def hx711_jumps():
+    """An HX711 read 80 times a second; in the second reading an interrupt comes while the clock is high, and holds it
+    there for 75 us: past 60 us the chip turns itself off and lets its line go high, the clocks left over bring ones,
+    and it takes 50 ms to have a reading again."""
+    clk, dat, t, us = [(0, 0)], [(0, 1)], 1e-3, 1e-6
+    for n, value in enumerate(WEIGHED):
+        dat.append((t, 0))
+        x = t + 40 * us
+        for k in range(25):
+            held = (n, k) == (1, 5)
+            off = n == 1 and k > 5
+            clk += [(x, 1), (x + (75 if held else 1) * us, 0)]
+            dat.append((x + 0.1 * us, 1 if off or k == 24 else value >> (23 - k) & 1))
+            if held:
+                dat.append((x + 60 * us, 1))
+            x += (76 if held else 2) * us
+        t += 50e-3 if n == 1 else 12.5e-3
+    end = x + 1e-3
+    return {"SCK": driven(clk, end, hz=RATE["hx711-jumps"]), "DT": driven(dat, end, hz=RATE["hx711-jumps"])}, []
+
+
 def said(protocol, r):
     """What a claim read, for the check against what its page says."""
     if protocol == "i2c":
@@ -676,6 +700,8 @@ def said(protocol, r):
         return r["lines"]
     if protocol == "rgb_led":
         return [x["data"] for x in r["frames"]]
+    if protocol == "hx711":
+        return [(x["value"], x["ok"]) for x in r["readings"]]
     if protocol == "i2s":
         return [(x["left"], x["right"]) for x in r["frames"] if "right" in x]
     if protocol == "can":
@@ -731,6 +757,8 @@ SAMPLES["spi-display"] = (spi_display, ("5us", "85us"), "spi", [(b.hex(), None) 
 # (as an I2C reader has it, before the chip is known: 40 a write to 0x01, C0 a read of it, 8F a read of 0x78)
 SAMPLES["tm1637"] = (tm1637, None, "i2c", [("write", 1, ""), ("read", 1, bytes(map(turned, CLOCK[1][1:])).hex()),
                                            ("read", 0x78, "")])
+SAMPLES["hx711-jumps"] = (hx711_jumps, {"picture": ("13.5ms", "13.72ms"), "good": ("1ms", "1.12ms")}, "hx711",
+                          [(WEIGHED[0], True), (0x07FFFF, False), (WEIGHED[2], True)])
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -739,7 +767,7 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"spi-ringing": 200_000_000}          # the ticks a second, where not HZ
+RATE = {"spi-ringing": 200_000_000, "hx711-jumps": 5_000_000}          # the ticks a second, where not HZ
 RANGE = {"spi-ringing": (0.7, 4.7), "led-level": (0.5, 6.0)}          # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte
 UNSURE = {"spi-ringing", "i2c-stuck"}

@@ -70,6 +70,12 @@
 | 先頭の LED だけ、ときどき違う色で一瞬光る。色の指定は変えていない | [RGB LED: 送信が途中で途切れる](led-pause/README.ja.md) | [<img src="led-pause/picture.svg" width="360" alt="">](led-pause/README.ja.md) |
 | ときどき色がちらつく、変わる。送ったバイトは正しい | [RGB LED: 3.3 V の信号を 5 V のテープに入れている](led-level/README.ja.md) | [<img src="led-level/picture.svg" width="360" alt="">](led-level/README.ja.md) |
 
+## HX711（はかり）
+
+| 症状 | サンプル | |
+|---|---|---|
+| 重さの値がときどき 1 回だけ大きく飛ぶ | [HX711: 重さの値がときどき飛ぶ](hx711-jumps/README.ja.md) | [<img src="hx711-jumps/picture.svg" width="360" alt="">](hx711-jumps/README.ja.md) |
+
 ## サンプルについて
 
 ほとんどは**合成した波形**です。回路（プルアップ抵抗、配線の容量、出力の強さ）から計算しているので、おかしい所は 1 つだけで、原因がはっきりしています。中身は、オシロスコープで取ったような**電圧だけ**です。WireSkein が線ごとにしきい値（破線）を見つけ、すぐ下にデジタルの線（「└ デジタル」）を作って、そこからバスを読みます。

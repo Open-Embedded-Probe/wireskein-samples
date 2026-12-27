@@ -70,6 +70,12 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | The first LEDs flash another colour now and then, though the colours sent never change | [RGB LED: the data stops in the middle](led-pause/) | [<img src="led-pause/picture.svg" width="360" alt="">](led-pause/) |
 | Colours flicker or change now and then; the bytes sent are right | [RGB LED: a 3.3 V signal into a 5 V strip](led-level/) | [<img src="led-level/picture.svg" width="360" alt="">](led-level/) |
 
+## HX711 (scales)
+
+| What you see | Sample | |
+|---|---|---|
+| The weight jumps to a far larger value now and then, for one reading | [HX711: the weight jumps now and then](hx711-jumps/) | [<img src="hx711-jumps/picture.svg" width="360" alt="">](hx711-jumps/) |
+
 ## About the samples
 
 Most are **synthetic**: worked out from the circuit (the pull-up resistor, the wire's capacitance, an output's strength), so each has exactly one thing wrong and the cause is known. They hold **voltages alone**, as an oscilloscope records them. WireSkein finds the threshold of each line (the dashes), draws the digital line it makes with it right below (*└ digital*), and reads the bus from that.
