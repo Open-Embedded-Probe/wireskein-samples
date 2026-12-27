@@ -721,6 +721,51 @@ def i2c_lcd():
     return i2c(b, rise=0.2e-6), []
 
 
+# five columns of dots a character, the lowest bit at the top, and an empty one between
+DOTS = {"2": "4261514946", "1": "00427f4000", ".": "0060600000", "4": "1814127f10"}
+OLED = bytes.fromhex("aed580a83fd300408d142000a1c8da1281cfd9f1db40a4a6af")
+
+
+def crc8(b):
+    c = 0xFF
+    for x in b:
+        c ^= x
+        for _ in range(8):
+            c = (c << 1 ^ (0x31 if c & 0x80 else 0)) & 0xFF
+    return c
+
+
+def i2c_parts():
+    """A clock's time read, a temperature measured and written on a small OLED display: three parts on one bus."""
+    b = I2C(khz=400)
+
+    def write(addr, *data):
+        b.start()
+        for x in (addr << 1, *data):
+            b.byte(x)
+
+    def read(addr, data):
+        b.byte(addr << 1 | 1)
+        for k, x in enumerate(data):
+            b.byte(x, nak=k == len(data) - 1)
+        b.stop()
+    write(0x3C, 0x00, *OLED)
+    b.stop()
+    write(0x68, 0x00)
+    b.again()
+    read(0x68, bytes([0x05, 0x31, 0x15, 0x01, 0x27, 0x12, 0x26]))
+    write(0x44, 0xFD)
+    b.stop()
+    b.t += 8.4e-3                                             # (the sensor measures)
+    b.start()
+    read(0x44, b"".join(bytes([x >> 8, x & 255, crc8([x >> 8, x & 255])]) for x in (0x6123, 0x6D4A)))
+    write(0x3C, 0x00, 0x21, 40, 63, 0x22, 3, 3)
+    b.stop()
+    write(0x3C, 0x40, *b"".join(bytes.fromhex(DOTS[c]) + b"\0" for c in "21.4"))
+    b.stop()
+    return i2c(b, rise=0.2e-6), []
+
+
 CODE = 0xA5C3F1                      # a remote's own number (20 bits) and the button pressed (4)
 
 
@@ -814,6 +859,9 @@ SAMPLES["tm1637"] = (tm1637, None, "i2c", [("write", 1, ""), ("read", 1, bytes(m
 SAMPLES["hx711-jumps"] = (hx711_jumps, {"picture": ("13.5ms", "13.72ms"), "good": ("1ms", "1.12ms")}, "hx711",
                           [(WEIGHED[0], True), (0x07FFFF, False), (WEIGHED[2], True)])
 SAMPLES["i2c-lcd"] = (i2c_lcd, {"picture": None, "letter": ("6.7ms", "7.48ms")}, "i2c", ['"25.5\u00b0C"', '"48 %"'])
+SAMPLES["i2c-parts"] = (i2c_parts, {"picture": None, "zoom": ("0.88ms", "1.34ms")}, "i2c", [
+    "read the time: 2026-12-27 15:31:05", "measure, high precision: temperature 21.40 \u00b0C, humidity 47.36 %RH",
+    "pixels, 24 bytes"])
 SAMPLES["remote-433"] = (remote_433, {"picture": ("20ms", "245ms"), "zoom": ("36ms", "72ms")}, "ook", [f"{CODE:06x}"])
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
@@ -837,9 +885,9 @@ def run(*a):
 
 
 def shown(f):
-    """What a display was sent, as WireSkein reads it."""
+    """What the parts on the bus were told and said, as WireSkein reads it."""
     doc = json.loads(run("analyze", f, "--depth", "device"))
-    return [m["text"] for d in doc["parts"][0]["claims"][0]["devices"] for m in d["messages"] if m["command"] == "TEXT"]
+    return [m["text"] for d in doc["parts"][0]["claims"][0]["devices"] for m in d.get("messages", [])]
 
 
 def check(name, f, protocol, want, verdicts):
@@ -848,8 +896,8 @@ def check(name, f, protocol, want, verdicts):
     # (more than one bus: what each data line must read)
     if several := isinstance(want, dict):
         got = {c["roles"].get("data"): said(protocol, c["result"]) for c in claims}
-    elif name == "i2c-lcd":
-        got = shown(f)
+    elif name in ("i2c-lcd", "i2c-parts"):
+        got = [x for x in shown(f) if x in want]
     else:
         got = said(protocol, claims[0]["result"]) if claims else None
     n = len(want) if several else 1

@@ -22,6 +22,7 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | A read times out; SCL is low for a long time (a working bus) | [I2C: the chip holds the clock](i2c-stretch/) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/) |
 | A clock display with CLK and DIO pins is not found by an I2C scan | [TM1637: a display that only looks like I2C](tm1637/) | [<img src="tm1637/picture.svg" width="360" alt="">](tm1637/) |
 | (normal: a character display with an I2C board) | [I2C: writing on a character display](i2c-lcd/) | [<img src="i2c-lcd/picture.svg" width="360" alt="">](i2c-lcd/) |
+| (normal: a clock, a sensor and an OLED display on one bus) | [I2C: a clock, a sensor and a small OLED display on one bus](i2c-parts/) | [<img src="i2c-parts/picture.svg" width="360" alt="">](i2c-parts/) |
 
 ## UART
 
