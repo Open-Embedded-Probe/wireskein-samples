@@ -162,7 +162,7 @@ quality: the rate is enough for every clock, no noise, no line stopped
 It says which lines are which bus, who did not answer, and whether the rate was high enough.
 
 - **CI**: write down what you expect, such as "0x48 answers" or "the UART runs at 115200 bps and prints this". Every recording then passes or fails. A recording that failed is kept, and only then do you open it on the screen.
-- **AI**: an AI can record with a command, read with commands or over MCP (explained below), and decide what to look into next.
+- **AI**: an AI can record and read, with commands or over MCP (explained below), and decide what to look into next.
 - **You**: for a signal you have never seen, or to find out why a test failed, the screen is the quickest way.
 
 ### MCP: how an AI uses a tool directly
@@ -173,7 +173,7 @@ Makers of measuring tools have begun to support it as well.
 
 | Tool | What it does over MCP |
 |---|---|
-| **WireSkein** (`wireskein mcp`) | Reads recordings: a summary, the buses decoded, their contents item by item, times measured, a test passed or failed. With the app open, it can also look at the waveform on the screen and put markers on it |
+| **WireSkein** (`wireskein mcp`) | **Lists the devices and records from them**, and reads recordings: a summary, the buses decoded, their contents item by item, times measured, a test passed or failed. With the app open, it can also look at the waveform on the screen and put markers on it |
 | **Saleae Logic 2** | An official MCP server, switched on in the software's settings (for the logic analyzers) |
 | **The software of the WeAct Logic Analyzer V2** (U3LogicAnalyzer) | Is reported to include an MCP server that records and analyzes (not tried for this page) |
 
@@ -184,9 +184,11 @@ pip install wireskein
 claude mcp add wireskein -- wireskein mcp
 ```
 
-Then ask something like "find out what happens on the I2C bus in this recording". The AI gets a summary first, and reads in detail only where it needs to. It gets text and numbers rather than a picture of the wave, so it misreads less, and copes with long recordings.
+Then ask something like "find out what happens on the I2C bus in this recording", or "record one second of I2C with the logic analyzer that is connected, and see if the sensor answers". The AI gets a summary first, and reads in detail only where it needs to. It gets text and numbers rather than a picture of the wave, so it misreads less, and copes with long recordings.
 
-**Recording is not among the MCP tools.** It drives real hardware, so the AI runs a command for it (`wireskein capture`). In the AI app, you decide whether it may run commands.
+**The AI app keeps the AI from driving your hardware unasked.** Most apps ask you before a tool runs. A safe setting is to always allow the tools that only read, and to be asked each time for the one that records (`capture`). WireSkein also never overwrites an existing file unless told to.
+
+An AI cannot connect the wires, though. You tell it which line goes to which channel ("D0 is SCL, D1 is SDA"), and checking the ground and the voltages stays your job.
 
 For more, see the [advanced guide](https://github.com/open-embedded-probe/wireskein/blob/main/docs/guide-advanced.md) (commands and CI) and the [guide for AI agents](https://github.com/open-embedded-probe/wireskein/blob/main/docs/ai-guide.md).
 
