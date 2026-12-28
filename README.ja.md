@@ -21,7 +21,7 @@
 
 オシロスコープで保存した CSV も、そのまま開いて中身を読めます。保存のしかたは[オシロスコープ: 保存した CSV を開いて、中身を読む](scope-csv/README.ja.md)で説明しています。
 
-どちらも、1 秒に何回測るかを**サンプリング速度**（MS/s。1 MS/s は 1 秒に 100 万回）で表します。遅いと、細いパルスを見落とします。
+どちらも、1 秒に何回測るかを**サンプリング速度**（MS/s。1 MS/s は 1 秒に 100 万回）で表します。遅いと、細いパルスを見落としたり、本当はない波形が見えたりします。どのくらいの速さにすればよいかは、[取り込みが遅すぎて、信号が違う形に見える](slow-sampling/README.ja.md)で説明しています。
 
 ## どのノイズか分からないとき
 
@@ -37,11 +37,13 @@
 | ときどき失敗する。変わらないはずの所に細い線が出る | [I2C: 隣の線から入ったスパイク](i2c-spikes/README.ja.md) | [<img src="i2c-spikes/picture.svg" width="360" alt="">](i2c-spikes/README.ja.md) |
 | 通信はできているのに、余分なクロックが見える。ソフトが読み違える（実機） | [I2C: エッジがばたついて、余分なクロックが見える](i2c-bouncing-edges/README.ja.md) | [<img src="i2c-bouncing-edges/picture.svg" width="360" alt="">](i2c-bouncing-edges/README.ja.md) |
 | 部品が見つからない。呼ぶたびに NAK になる | [I2C: アドレスに誰も応えない](i2c-nak/README.ja.md) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/README.ja.md) |
+| 1 つなら読めるセンサーが、同じものを 2 つつなぐと、読めない、値がおかしい | [I2C: 同じセンサーを 2 つつないだら、値がおかしい](i2c-same-address/README.ja.md) | [<img src="i2c-same-address/picture.svg" width="360" alt="">](i2c-same-address/README.ja.md) |
 | マイコンをリセットしてから全部失敗する。SDA が Low のまま | [I2C: SDA が Low のままで、バスが固まる](i2c-stuck/README.ja.md) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/README.ja.md) |
 | 読み出しだけタイムアウトする。SCL が長い間 Low になる（正常な動き） | [I2C: 部品がクロックを止めて待たせる](i2c-stretch/README.ja.md) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/README.ja.md) |
 | CLK と DIO のピンの時計形の表示器が、I2C のスキャンで見つからない | [TM1637: I2C に似ているだけの表示器](tm1637/README.ja.md) | [<img src="tm1637/picture.svg" width="360" alt="">](tm1637/README.ja.md) |
 | （正常な見本、I2C の基板が付いた文字の液晶） | [I2C: 文字の液晶に書く](i2c-lcd/README.ja.md) | [<img src="i2c-lcd/picture.svg" width="360" alt="">](i2c-lcd/README.ja.md) |
 | （正常な見本、時計とセンサーと OLED を 1 つのバスで） | [I2C: 時計、センサー、小さな OLED を 1 つのバスで使う](i2c-parts/README.ja.md) | [<img src="i2c-parts/picture.svg" width="360" alt="">](i2c-parts/README.ja.md) |
+| （正常な見本、I2C スキャナー） | [I2C: スキャナーで、つながっている部品を探す](i2c-scan/README.ja.md) | [<img src="i2c-scan/picture.svg" width="360" alt="">](i2c-scan/README.ja.md) |
 | （正常な見本、同じ部品を 2 個使う） | [I2C: 同じアドレスのセンサーを、スイッチで 2 個使う](i2c-switch/README.ja.md) | [<img src="i2c-switch/picture.svg" width="360" alt="">](i2c-switch/README.ja.md) |
 
 ## UART
@@ -55,7 +57,9 @@
 | 何も届かない。ロジックアナライザーでは正しく読める（3.3 V から 5 V へ） | [UART: 電圧が入力に足りない](uart-low-voltage/README.ja.md) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/README.ja.md) |
 | 何も届かない。Low が半分の電圧までしか下がらない | [UART: TX どうしをつないでいる](uart-tx-tx/README.ja.md) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/README.ja.md) |
 | ある基板では読めるのに、別の基板では全部化ける。立ち上がりがゆっくり | [UART: 立ち上がりが遅い](uart-slow-rise/README.ja.md) | [<img src="uart-slow-rise/picture.svg" width="360" alt="">](uart-slow-rise/README.ja.md) |
+| 起動のときだけ文字が化ける。その後は正しい（ESP8266） | [UART: 起動のときだけ文字が化ける](uart-boot/README.ja.md) | [<img src="uart-boot/picture.svg" width="360" alt="">](uart-boot/README.ja.md) |
 | 送っていない 0x00 がときどき届く。フレーミングエラーが 1 つ出る | [UART: 相手の再起動で 0x00 が届く](uart-break/README.ja.md) | [<img src="uart-break/picture.svg" width="360" alt="">](uart-break/README.ja.md) |
+| 要求を送っても答えがない。送ったバイトは全部正しい（RS-485） | [RS-485: 送信の最後の 1 バイトが欠ける](rs485-early/README.ja.md) | [<img src="rs485-early/picture.svg" width="360" alt="">](rs485-early/README.ja.md) |
 | 機器がエラーを返す。または、別の項目の値が返る | [Modbus: レジスタの番号が 1 つずれている](modbus-address/README.ja.md) | [<img src="modbus-address/picture.svg" width="360" alt="">](modbus-address/README.ja.md) |
 
 ## SPI
@@ -67,6 +71,8 @@
 | 送ったバイトは全部正しいのに、部品が答えない | [SPI: 1 バイトごとに CS を戻している](spi-cs/README.ja.md) | [<img src="spi-cs/picture.svg" width="360" alt="">](spi-cs/README.ja.md) |
 | 部品が答えない。クロックを遅くしても同じ。配線が長い | [SPI: 長い配線でクロックが振動している](spi-ringing/README.ja.md) | [<img src="spi-ringing/picture.svg" width="360" alt="">](spi-ringing/README.ja.md) |
 | 途中までは正しく、ある所から先のバイトが全部おかしい | [SPI: クロックに余分なパルスが 1 つ乗っている](spi-glitch/README.ja.md) | [<img src="spi-glitch/picture.svg" width="360" alt="">](spi-glitch/README.ja.md) |
+| `Card Mount Failed`、`initialization failed!` と出る（SD カード） | [SD カード: 認識されない](sd-no-answer/README.ja.md) | [<img src="sd-no-answer/picture.svg" width="360" alt="">](sd-no-answer/README.ja.md) |
+| SD カードのモジュールをつなぐと、同じ SPI のセンサーが読めない、値がおかしい | [SPI: SD カードをつなぐと、センサーの値がおかしくなる](spi-shared-miso/README.ja.md) | [<img src="spi-shared-miso/picture.svg" width="360" alt="">](spi-shared-miso/README.ja.md) |
 | （正常な見本、データ線が 4 本） | [SPI: 4 本の線でのフラッシュの読み出し](spi-quad/README.ja.md) | [<img src="spi-quad/picture.svg" width="360" alt="">](spi-quad/README.ja.md) |
 | （正常な見本、D/C 線のある液晶） | [SPI: 液晶に描く](spi-display/README.ja.md) | [<img src="spi-display/picture.svg" width="360" alt="">](spi-display/README.ja.md) |
 | LED やリレーが 1 回前の形で動く、並びがずれる（74HC595） | [シフトレジスター（74HC595）: LED が 1 回前の形で光る](shift-register/README.ja.md) | [<img src="shift-register/picture.svg" width="360" alt="">](shift-register/README.ja.md) |

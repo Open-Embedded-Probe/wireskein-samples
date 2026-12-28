@@ -21,7 +21,7 @@ Two temperature and humidity sensors of the same kind (SHT40, address `0x44`). T
 
 - **Both sensors always say the same.** The switch is not switched. Look for a write to `0x70` before each reading.
 - **The two values are swapped.** The switching is one step late. Switch before the measurement is started, not after it is read.
-- **The value is neither sensor's, or its check (CRC) fails.** With two channels chosen at once (`03`), both sensors answer at the same time and their bits mix.
+- **The value is neither sensor's, or its check (CRC) fails.** With two channels chosen at once (`03`), both sensors answer at the same time and their bits mix. See [two of the same sensor, and the values are wrong](../i2c-same-address/README.md).
 - **Nobody answers at `0x70`.** The pins A0 to A2 set the switch's address, `0x70` to `0x77`. Its RESET pin has to be high.
 - **The switch answers, a sensor behind it does not.** Each channel's own bus needs pull-up resistors too.
 - **There is another `0x44` in front of the switch.** It answers whatever the channel, together with the one behind.

@@ -69,7 +69,7 @@
 </svg>
 <svg x="211.09" y="24" width="788.91" height="160" viewBox="211.09 24 788.91 160">
 <text x="337.97" y="147.85" font-size="11" text-anchor="middle" class="m f3">unit 1: read holding register 10</text>
-<text x="742.68" y="147.85" font-size="11" text-anchor="middle" class="m f3">error 2</text>
+<text x="742.68" y="147.85" font-size="11" text-anchor="middle" class="m f3">unit 1: error 2…</text>
 </svg>
 <svg x="0" y="24" width="209.09" height="160" viewBox="0 24 209.09 160">
 <text x="14" y="171.85" font-size="11" class="f4">  UART bytes</text>

@@ -323,6 +323,17 @@ def uart_break():
     return {"TX": driven(steps + [(t + at, level) for at, level in more], t + end)}, []
 
 
+def uart_boot():
+    """An ESP8266 just reset: its ROM tells how it started at 74880 baud (115200 meant for a crystal of 40 MHz, on one
+    of 26 MHz), then the program opens the port at 115200. (The wait between the two is made shorter.)"""
+    hz = RATE["uart-boot"]
+    rom, t = uart(b"\r\n ets Jan  8 2013,rst cause:4, boot mode:(3,6)\r\n\r\nwdt reset\r\n"
+                  b"load 0x4010f000, len 3460, room 16 \r\n", 74880)
+    t += 0.6e-3
+    more, end = uart(b"\r\nstart\r\ntemp=25.5\r\nhumi=48.2\r\n")
+    return {"TX": driven(rom + [(t + at, level) for at, level in more], t + end, hz=hz, slew=0.1e-6)}, []
+
+
 def crc16(b):
     """Modbus RTU's check, its low byte first."""
     crc = 0xFFFF
@@ -343,6 +354,32 @@ def modbus_address():
         steps += [(t + at, level) for at, level in more]
         t += end + wait
     return {"RX": driven(steps, t)}, []
+
+
+def rs485(early):
+    """A master of Modbus on RS-485, three requests: its TX, its transceiver's DE (high: drive the bus), and the bus as
+    a receiver on it gives it. `early`: DE falls as the last byte is handed to the UART's shift register, 20 us after
+    its start bit has begun, and the device, its request cut short, says nothing."""
+    hz, bit = RATE["rs485-early"], 1 / 9600
+    ask, answer = crc16(bytes((1, 3, 0, 0, 0, 2))), crc16(bytes((1, 3, 4, 0, 255, 1, 226)))
+    tx, de, bus, t = [(0, 1)], [(0, 0)], [(0, 1)], 2e-3
+    for _ in range(3):
+        steps, _ = uart(ask, 9600)
+        start = t + 100e-6
+        done = start + 10 * len(ask) * bit
+        off = done - 10 * bit + 20e-6 if early else done + 20e-6
+        de += [(t, 1), (off, 0)]
+        sent = [(t + at, level) for at, level in steps[1:]]
+        tx += sent
+        bus += [x for x in sent if x[0] < off]
+        if bus[-1][1] == 0:                 # (nobody drives the bus: its resistors hold it at 1)
+            bus.append((off, 1))
+        t = done + 6e-3
+        if not early:
+            steps, _ = uart(answer, 9600)
+            bus += [(t + at, level) for at, level in steps[1:]]
+        t += 20e-3
+    return {k: driven(x, t, hz=hz, slew=1e-6) for k, x in (("TX", tx), ("DE", de), ("BUS", bus))}, []
 
 
 CAN = [(0x120, b"\x19\x80"), (0x2A4, b"\x01\xf4\x02\x58")]        # a temperature and two speeds, say
@@ -436,10 +473,84 @@ def spi_clean():
     return flash(SPI()), []
 
 
+def sampled(name):
+    """A flash read at 4 MHz, recorded at the name's rate: the same waveform, looked at more or less often."""
+    spi = SPI(khz=4000)
+    flash(spi)
+    return {k: driven(v, spi.t, slew=10e-9, hz=RATE[name]) for k, v in spi.lines.items()}, []
+
+
 def spi_mode():
     """The master in mode 1 (its data changes at the rising edge), the chip in mode 0 (it reads there): each bit is
     read just before it is there, 9F comes in as 4F, a command the chip does not have."""
     return flash(SPI(mode=1), answers=False), []
+
+
+def sd_crc(data):
+    """The last byte of an SD card's command: its check in seven bits, and a 1."""
+    c = 0
+    for b in data:
+        for k in range(7, -1, -1):
+            c = (c << 1 ^ (0x09 if (c >> 6 ^ b >> k) & 1 else 0)) & 0x7F
+    return c << 1 | 1
+
+
+def sd_start(spi, commands):
+    """A card woken with 80 clocks and asked, each command in a select of its own: (its number, what goes with it, the
+    card's answer; none: nothing for eight bytes)."""
+    for _ in range(10):
+        spi.byte(0xFF)
+    spi.t += 20e-6
+    for number, arg, answer in commands:
+        sent = bytes([0x40 | number]) + arg.to_bytes(4, "big")
+        spi.cs(0)
+        for b in (*sent, sd_crc(sent), 0xFF):
+            spi.byte(b)
+        for b in answer or b"\xff" * 8:
+            spi.byte(0xFF, b)
+        spi.cs(1)
+        spi.t += 60e-6
+    return {k: driven(v, spi.t) for k, v in spi.lines.items()}
+
+
+def sd_card():
+    """A card that is there: woken, asked its voltage, told to start until it is ready, its kind asked."""
+    asked = [(0, 0, b"\x01"), (8, 0x1AA, b"\x01\x00\x00\x01\xaa")]
+    for ready in (1, 0):
+        asked += [(55, 0, b"\x01"), (41, 0x40000000, bytes([ready]))]
+    return sd_start(SPI(khz=400), [*asked, (58, 0, b"\x00\xc0\xff\x80\x00")]), []
+
+
+def sd_none():
+    """No card, or one whose answer does not arrive: the first command again and again."""
+    return sd_start(SPI(khz=400), [(0, 0, b"")] * 4), []
+
+
+def spi_shared(lets_go):
+    """An SD card's module and a sensor (a BME280) on one SPI, each with its own select. The module's buffer drives MISO
+    also while the card is not asked (its enable tied to ground), high (40 ohm), against the sensor's lows (25 ohm):
+    1.27 V. `lets_go`: a module that lets go of MISO."""
+    spi, both = SPI(khz=400), []
+    sd_start(spi, [(0, 0, b"\x01"), (8, 0x1AA, b"\x01\x00\x00\x01\xaa"), (55, 0, b"\x01"), (41, 0x40000000, b"\x00")])
+    card, spi.lines["CS"] = spi.lines["CS"], [(0, 1)]
+    # who are you (D0: 60, a BME280), is it at work (F3: 00), then its readings, twice (from F7 on)
+    for out, back in ((b"\xd0", b"\x60"), (b"\xf3", b"\x00"), (b"\xf7", b"\x51\x2a\x40\x83\x9c\x10\x6f\x21"),
+                      (b"\xf7", b"\x51\x2a\x60\x83\x9b\xf0\x6f\x1c")):
+        start = spi.t
+        spi.cs(0)
+        for b in out:
+            spi.byte(b)
+        for b in back:
+            spi.byte(0, b)
+        spi.cs(1)
+        both.append((start, spi.t))
+        spi.t += 60e-6
+    lines = {"CLK": spi.lines["CLK"], "MOSI": spi.lines["MOSI"], "CS_SD": card, "CS_BME": spi.lines["CS"]}
+    out = {k: driven(v, spi.t) for k, v in lines.items()}
+    free, fought = driven(spi.lines["MISO"], spi.t), volts(spi.lines["MISO"], spi.t, 25e-9, 25e-9, low=VDD * 25 / 65)
+    for a, b in () if lets_go else both:
+        free[round(a * HZ):round(b * HZ)] = fought[round(a * HZ):round(b * HZ)]
+    return {"CLK": out["CLK"], "MOSI": out["MOSI"], "MISO": free, "CS_SD": out["CS_SD"], "CS_BME": out["CS_BME"]}, []
 
 
 # a square of 4 by 4 red pixels on a display (an ILI9341, an ST7789): the columns, the rows, the pixels
@@ -811,6 +922,43 @@ def i2c_switch():
     return i2c(b, rise=0.2e-6), []
 
 
+THERE = (0x3C, 0x57, 0x68)            # a display, and a clock's module: its memory and the clock itself
+
+
+def i2c_scan():
+    """A scanner calls every address once, 0x08 to 0x77, to see who answers."""
+    b = I2C()
+    b.t = 200e-6
+    for a in range(0x08, 0x78):
+        b.start()
+        b.byte(a << 1, nak=a not in THERE)
+        b.stop()
+        b.t -= 40e-6
+    b.t += 200e-6
+    return i2c(b), []
+
+
+def i2c_same(both):
+    """Two temperature sensors (SHT40) with one address, 0x44, on one bus: both take the command and both answer, and
+    SDA is low where either pulls it low. `both`: else the first alone."""
+    b = I2C(khz=400)
+    for answers in (((0x6123, 0x6D4A), (0x6A80, 0x5C28)), ((0x612B, 0x6D31), (0x6A8C, 0x5C0E))):
+        b.start()
+        for x in (0x44 << 1, 0xFD):
+            b.byte(x)
+        b.stop()
+        b.t += 8.4e-3                                         # (they measure)
+        b.start()
+        b.byte(0x44 << 1 | 1)
+        said = [b"".join(bytes([x >> 8, x & 255, crc8([x >> 8, x & 255])]) for x in a) for a in answers]
+        data = [x & y for x, y in zip(*said)] if both else said[0]
+        for k, x in enumerate(data):
+            b.byte(x, nak=k == len(data) - 1)
+        b.stop()
+        b.t += 0.3e-3
+    return i2c(b, rise=0.2e-6), []
+
+
 def button_bounce():
     """A push button to ground with a pull-up of 10 kOhm: its contact bounces as it closes and as it opens."""
     rng, steps, t = np.random.default_rng(5), [(0, 1)], 20e-3
@@ -1160,7 +1308,9 @@ def said(protocol, r):
     if protocol == "i2c":
         return [(x["rw"], x["addr"], x["bytes"].replace(" ", "")) for x in r["transactions"]]
     if protocol == "uart":
-        return [m["text"] for m in r["modbus_rtu"]] if "modbus_rtu" in r else r["lines"]
+        if "modbus_rtu" in r:
+            return [m["text"] for m in r["modbus_rtu"]]
+        return r["lines"] if "lines" in r else r["bytes"]["hex"]
     if protocol == "rgb_led":
         return [x["data"] for x in r["frames"]]
     if protocol == "ook":
@@ -1173,6 +1323,8 @@ def said(protocol, r):
         return [(x["id"], x["data"], x["ack"]) for x in r["frames"]] + [(x["id"], x["error"]) for x in r.get("errors", [])]
     if protocol == "onewire":
         return [x.get("text", x["presence"]) for x in r["resets"]]
+    if "sd" in r:
+        return [x["text"] for x in r["sd"]]
     if "commands" in r:
         return [(x["command"], x["lines"], x.get("address"), x["data"]) for x in r["commands"]]
     return [(x.get("MOSI", x.get("DATA")), x.get("MISO")) for x in r["transfers"]]
@@ -1231,6 +1383,14 @@ SAMPLES["modbus-address"] = (modbus_address, {"picture": None, "refused": ("37ms
     "unit 1: read holding registers 0 to 1", "unit 1: holding registers 0 to 1 = 255, 482",
     "unit 1: read holding register 10", "unit 1: error 2, illegal data address",
     "unit 1: read holding register 9", "unit 1: holding register 9 = 1"])
+SAMPLES["uart-boot"] = (uart_boot, {"picture": None, "zoom": ("12.5ms", "14.9ms")}, "uart", [
+    "", " ets Jan  8 2013,rst cause:4, boot mode:(3,6)", "", "wdt reset", "load 0x4010f000, len 3460, room 16 ", "", "start",
+    "temp=25.5", "humi=48.2"])
+ASKED = "unit 1: read holding registers 0 to 1"
+SAMPLES["rs485-early"] = (lambda: rs485(True), {"picture": ("0ms", "46ms"), "zoom": ("7.9ms", "10.7ms")}, "uart", {
+    "TX": [ASKED] * 3, "BUS": "01030000 0002c4".replace(" ", "") * 3})
+SAMPLES["rs485-answered"] = (lambda: rs485(False), {"rs485-answered": ("0ms", "46ms")}, "uart", {
+    "TX": [ASKED] * 3, "BUS": [ASKED, "unit 1: holding registers 0 to 1 = 255, 482"] * 3})
 SAMPLES["i2c-parts"] = (i2c_parts, {"picture": None, "zoom": ("0.88ms", "1.34ms")}, "i2c", [
     "read the time: 2026-12-27 15:31:05", "measure, high precision: temperature 21.40 \u00b0C, humidity 47.36 %RH",
     "pixels, 24 bytes"])
@@ -1273,8 +1433,29 @@ SAMPLES["ds18b20"] = (ds18b20, {"picture": None, "zoom": ("14ms", "27ms"), "rese
     "skip ROM, convert temperature", "skip ROM, read scratchpad: 85 °C", "skip ROM, read scratchpad: 21.5625 °C"])
 SAMPLES["ds18b20-none"] = (ds18b20_none, {"ds18b20-none": None}, "onewire",
                            ["skip ROM, convert temperature, no device"] * 3)
+SAMPLES["sd-no-answer"] = (sd_none, {"picture": None, "zoom": ("230us", "440us")}, "spi", ["CMD0 reset: no answer"] * 4)
+SAMPLES["sd-answers"] = (sd_card, {"sd-answers": None, "answer-zoom": ("230us", "440us")}, "spi", [
+    "CMD0 reset: idle", "CMD8 check voltage: ok", "CMD55 an ACMD follows", "ACMD41 start: not ready yet",
+    "CMD55 an ACMD follows", "ACMD41 start: ready", "CMD58 read OCR: SDHC / SDXC"])
+SHARED = {"CS_SD": ["CMD0 reset: idle", "CMD8 check voltage: ok", "CMD55 an ACMD follows", "ACMD41 start: ready"],
+          "CS_BME": [("d000", "ff60"), ("f300", "ff00"), ("f7" + "00" * 8, "ff512a40839c106f21"),
+                     ("f7" + "00" * 8, "ff512a60839bf06f1c")]}
+SAMPLES["spi-shared-miso"] = (lambda: spi_shared(False), {"picture": None, "zoom": ("1160us", "1460us")}, "spi", SHARED)
+SAMPLES["spi-shared-good"] = (lambda: spi_shared(True), {"spi-shared-good": None}, "spi", SHARED)
+MEASURE = ("write", 0x44, "fd")
+SAMPLES["i2c-same-address"] = (lambda: i2c_same(True), {"picture": None, "zoom": ("8.55ms", "8.76ms")}, "i2c", [
+    MEASURE, ("read", 0x44, "6000404c0860"), MEASURE, ("read", 0x44, "60080c4c0040")])
+SAMPLES["one-sensor"] = (lambda: i2c_same(False), {"one-sensor": None}, "i2c", [
+    MEASURE, ("read", 0x44, "6123f56d4a72"), MEASURE, ("read", 0x44, "612b4c6d3160")])
+READ = [(o.hex(), i.hex()) for o, i in zip(SENT, BACK)]
+SAMPLES["slow-sampling"] = (lambda: sampled("slow-sampling"), {"picture": ("10us", "25us")}, None, {
+    "CS": {"does": "moves"}, "CLK": {"does": "fast"}, "MOSI": {"does": "fast"}, "MISO": {"does": "fast"}})
+SAMPLES["fast-enough"] = (lambda: sampled("fast-enough"), {"fast-enough": ("10us", "25us")}, "spi", READ)
+SAMPLES["just-enough"] = (lambda: sampled("just-enough"), {"just-enough": ("10us", "25us")}, "spi", READ)
+SAMPLES["i2c-scan"] = (i2c_scan, {"picture": None, "zoom": ("6.68ms", "7.08ms")}, "i2c", [
+    ("write", a, "") for a in range(0x08, 0x78)])
 # more recordings of a page
-DIR = {"ds18b20-none": "ds18b20"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
+DIR = {"fast-enough": "slow-sampling", "just-enough": "slow-sampling", "one-sensor": "i2c-same-address", "spi-shared-good": "spi-shared-miso", "rs485-answered": "rs485-early", "ds18b20-none": "ds18b20", "sd-answers": "sd-no-answer"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -1283,7 +1464,7 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
+RATE = {"slow-sampling": 5_000_000, "just-enough": 10_000_000, "fast-enough": 50_000_000, "uart-boot": 5_000_000, "rs485-early": 1_000_000, "rs485-answered": 1_000_000, "spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
 # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 RANGE = {"spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),
@@ -1310,7 +1491,8 @@ TABLES = {
 }
 COLOURS_OF = [(0x4E, 0xA8, 0xDE), (0x6C, 0xC0, 0x4A), (0xE8, 0xA2, 0x3A), (0xD0, 0x5C, 0xC8)]      # (WireSkein's own)
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte; no select
-UNSURE = {"ds18b20-none", "spi-ringing", "i2c-stuck", "shift-register", "shift-late"}
+UNSURE = {x: ["likely"] for x in ("ds18b20-none", "spi-ringing", "i2c-stuck", "shift-register", "shift-late")} | {
+    "rs485-early": ["confirmed", "likely"]}
 
 
 def run(*a):
@@ -1342,9 +1524,9 @@ def check(name, f, protocol, want, verdicts):
             raise SystemExit(f"{name}: read as {claims} {part['other_lines']}, not {want}")
         return
     read = [(c["protocol"], c["verdict"]) for c in claims]
-    # (more than one bus: what each data line must read)
+    # (more than one bus: what each data line, or each select, must read)
     if several := isinstance(want, dict):
-        got = {c["roles"].get("data"): said(protocol, c["result"]) for c in claims}
+        got = {c["roles"].get("cs") or c["roles"].get("data"): said(protocol, c["result"]) for c in claims}
     elif name == "i2c-switch":
         got = behind(f)
     elif name in ("i2c-lcd", "i2c-parts"):
@@ -1416,7 +1598,7 @@ def make(name):
         new.unlink()
     else:
         new.replace(f)
-    check(name, f, protocol, want, ["likely"] if name in UNSURE else ["confirmed"])
+    check(name, f, protocol, want, UNSURE.get(name, ["confirmed"]))
     pictures(d, f, window if isinstance(window, dict) else {"picture": window})
     return f.stat().st_size
 

@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="456" viewBox="0 0 1000 456" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img">
 <title>spi-ringing.wireskein: 10.0000 µs .. 20.5000 µs</title>
 <style>text{font-family:system-ui,-apple-system,'Segoe UI','Noto Sans JP','Yu Gothic UI',Meiryo,sans-serif;white-space:pre}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans Mono CJK JP',monospace}.f0{fill:#ffffff}.s0{stroke:#ffffff}.f1{fill:none}.s1{stroke:none}.f2{fill:#c8c8c8}.s2{stroke:#c8c8c8}.f3{fill:#000000}.s3{stroke:#000000}.f4{fill:#505050}.s4{stroke:#505050}.f5{fill:#000000}.s5{stroke:#000000}.f6{fill:#404040}.s6{stroke:#404040}.f7{fill:#404040}.s7{stroke:#404040}.f8{fill:#707070}.s8{stroke:#707070}.f9{fill:#404040}.s9{stroke:#404040}.f10{fill:#e2e2e2}.s10{stroke:#e2e2e2}.f11{fill:#d2d2d2}.s11{stroke:#d2d2d2}.f12{fill:#bebebe}.s12{stroke:#bebebe}.f13{fill:#a0a0a0}.s13{stroke:#a0a0a0}.f14{fill:#d0d0d0}.s14{stroke:#d0d0d0}.f15{fill:#000000}.s15{stroke:#000000}.f16{fill:#404040}.s16{stroke:#404040}.f17{fill:#000000}.s17{stroke:#000000}.f18{fill:#909090}.s18{stroke:#909090}.f19{fill:#606060}.s19{stroke:#606060}.f20{fill:#707070}.s20{stroke:#707070}.f21{fill:#707070}.s21{stroke:#707070}</style>
 <rect class="f0" width="100%" height="100%"/>
 <path class="f4" d="M179.76 19H180.76V22H179.76ZM212.23 19H213.23V22H212.23ZM244.69 19H245.69V22H244.69ZM277.16 19H278.16V22H277.16ZM309.62 15H310.62V22H309.62Z"/>
-<path class="f2" fill-opacity="0.6" d="M309.62 24H310.62V456H309.62Z"/>
+<path class="f2" fill-opacity="0.6" d="M309.62 24H310.62V480H309.62Z"/>
 <path class="f4" d="M342.09 19H343.09V22H342.09ZM374.55 19H375.55V22H374.55ZM407.02 19H408.02V22H407.02ZM439.48 19H440.48V22H439.48ZM471.95 15H472.95V22H471.95Z"/>
-<path class="f2" fill-opacity="0.6" d="M471.95 24H472.95V456H471.95Z"/>
+<path class="f2" fill-opacity="0.6" d="M471.95 24H472.95V480H471.95Z"/>
 <path class="f4" d="M504.41 19H505.41V22H504.41ZM536.88 19H537.88V22H536.88ZM569.34 19H570.34V22H569.34ZM601.81 19H602.81V22H601.81ZM634.27 15H635.27V22H634.27Z"/>
-<path class="f2" fill-opacity="0.6" d="M634.27 24H635.27V456H634.27Z"/>
+<path class="f2" fill-opacity="0.6" d="M634.27 24H635.27V480H634.27Z"/>
 <path class="f4" d="M666.74 19H667.74V22H666.74ZM699.2 19H700.2V22H699.2ZM731.67 19H732.67V22H731.67ZM764.13 19H765.13V22H764.13ZM796.6 15H797.6V22H796.6Z"/>
-<path class="f2" fill-opacity="0.6" d="M796.6 24H797.6V456H796.6Z"/>
+<path class="f2" fill-opacity="0.6" d="M796.6 24H797.6V480H796.6Z"/>
 <path class="f4" d="M829.06 19H830.06V22H829.06ZM861.52 19H862.52V22H861.52ZM893.99 19H894.99V22H893.99ZM926.45 19H927.45V22H926.45ZM958.92 15H959.92V22H958.92Z"/>
-<path class="f2" fill-opacity="0.6" d="M958.92 24H959.92V456H958.92Z"/>
+<path class="f2" fill-opacity="0.6" d="M958.92 24H959.92V480H958.92Z"/>
 <path class="f4" d="M991.38 19H992.38V22H991.38Z"/>
 <path fill="#000000" d="M3 28H6V100H3Z"/>
 <path class="f2" fill-opacity="0.5" d="M147.8 97.05H1000V98.05H147.8ZM147.8 56.99H1000V57.99H147.8Z"/>
@@ -36,28 +36,29 @@
 <path class="f1" d="M0 320H1000V348H0Z"/>
 <path fill="#000000" d="M3 324H6V344H3ZM147.8 343.25H167.28V344.75H147.8ZM167.28 343.25H229.77V344.75H167.28ZM229.27 323.25H230.37V344.75H229.27ZM229.77 323.25H310.94V324.75H229.77ZM310.44 323.25H311.54V344.75H310.44ZM310.94 343.25H375.05V344.75H310.94ZM375.05 343.25H473.26V344.75H375.05ZM472.76 323.25H473.86V344.75H472.76ZM473.26 323.25H582.83V324.75H473.26ZM582.83 323.25H790.6V324.75H582.83ZM790.6 323.25H919.65V324.75H790.6ZM919.15 323.25H920.25V344.75H919.15ZM919.65 343.25H1000V344.75H919.65Z"/>
 <path class="f18" d="M3.5 356.5H10.5V363.5H3.5Z"/>
-<path class="f10" d="M270.35 349.5H838.89V370.5H270.35Z"/>
+<path class="f10" d="M270.35 349.5H1000V370.5H270.35Z"/>
 <path class="f3" fill-opacity="0.35" d="M270.35 349.5H271.35V370.5H270.35Z"/>
-<path class="f10" d="M960.23 349.5H1000V370.5H960.23Z"/>
-<path class="f3" fill-opacity="0.35" d="M960.23 349.5H961.23V370.5H960.23Z"/>
-<path class="f1" d="M0 372H1000V452H0Z"/>
-<path fill="#000000" d="M3 376H6V448H3Z"/>
-<path class="f2" fill-opacity="0.5" d="M147.8 448H1000V449H147.8ZM147.8 404.36H1000V405.36H147.8Z"/>
-<path fill="#000000" fill-opacity="0.45" d="M147.8 375.5H999.8V376.5H147.8Z"/>
-<path stroke="#000000" fill="none" stroke-linejoin="round" stroke-width="1" d="M148.3 376L999.3 376"/>
+<path class="f10" d="M270.35 373.5H838.89V394.5H270.35Z"/>
+<path class="f3" fill-opacity="0.35" d="M270.35 373.5H271.35V394.5H270.35Z"/>
+<path class="f10" d="M960.23 373.5H1000V394.5H960.23Z"/>
+<path class="f3" fill-opacity="0.35" d="M960.23 373.5H961.23V394.5H960.23Z"/>
+<path fill="#000000" d="M3 400H6V472H3Z"/>
+<path class="f2" fill-opacity="0.5" d="M147.8 472H1000V473H147.8ZM147.8 428.36H1000V429.36H147.8Z"/>
+<path fill="#000000" fill-opacity="0.45" d="M147.8 399.5H999.8V400.5H147.8Z"/>
+<path stroke="#000000" fill="none" stroke-linejoin="round" stroke-width="1" d="M148.3 400L999.3 400"/>
 <path class="f5" fill-opacity="0.1" d="M267.35 241H1000V347H267.35Z"/>
 <path class="f5" d="M267.35 241H1000V242.5H267.35ZM267.35 345.5H1000V347H267.35ZM267.35 242.5H268.85V345.5H267.35Z"/>
 <path class="f6" fill-opacity="0.1" d="M307.94 133H323.27V239H307.94Z"/>
 <path class="f6" d="M307.94 133H323.27V134.5H307.94ZM307.94 237.5H323.27V239H307.94ZM307.94 134.5H309.44V237.5H307.94ZM321.77 134.5H323.27V237.5H321.77Z"/>
-<path class="f2" d="M147.3 24H148.3V456H147.3Z"/>
-<svg x="147.8" y="0" width="852.2" height="456" viewBox="147.8 0 852.2 456">
+<path class="f2" d="M147.3 24H148.3V480H147.3Z"/>
+<svg x="147.8" y="0" width="852.2" height="480" viewBox="147.8 0 852.2 480">
 <text x="313.12" y="12.5" font-size="10.5" class="m f4">12 µs</text>
 <text x="475.45" y="12.5" font-size="10.5" class="m f4">14 µs</text>
 <text x="637.77" y="12.5" font-size="10.5" class="m f4">16 µs</text>
 <text x="800.1" y="12.5" font-size="10.5" class="m f4">18 µs</text>
 <text x="962.42" y="12.5" font-size="10.5" class="m f4">20 µs</text>
 </svg>
-<svg x="0" y="24" width="145.8" height="432" viewBox="0 24 145.8 432">
+<svg x="0" y="24" width="145.8" height="456" viewBox="0 24 145.8 456">
 <text x="10" y="68.38" font-size="12.5" class="f3">CS</text>
 <text x="143.8" y="99.15" font-size="9.5" text-anchor="end" class="f4">-0.15…3.45 V</text>
 <text x="10" y="122.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI CS?)</tspan></text>
@@ -68,7 +69,7 @@
 <text x="143.8" y="315.15" font-size="9.5" text-anchor="end" class="f4">-0.63…3.93 V</text>
 <text x="10" y="338.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI MOSI?)</tspan></text>
 </svg>
-<svg x="0" y="0" width="1000" height="456" viewBox="0 0 1000 456">
+<svg x="0" y="0" width="1000" height="480" viewBox="0 0 1000 480">
 <text x="270.35" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
 <text x="351.52" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
 <text x="432.68" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
@@ -79,18 +80,24 @@
 <text x="838.49" y="337.85" font-size="11" text-anchor="middle" class="f3">1</text>
 <text x="960.23" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
 </svg>
-<svg x="0" y="24" width="145.8" height="432" viewBox="0 24 145.8 432">
-<text x="14" y="363.85" font-size="11" class="f4">SPI MOSI</text>
+<svg x="0" y="24" width="145.8" height="456" viewBox="0 24 145.8 456">
+<text x="14" y="363.85" font-size="11" class="f4">SPI NOR flash</text>
 </svg>
-<svg x="147.8" y="24" width="852.2" height="432" viewBox="147.8 24 852.2 432">
-<text x="554.62" y="363.85" font-size="11" text-anchor="middle" class="m f3">0x9f</text>
-<text x="980.12" y="363.85" font-size="11" text-anchor="middle" class="m f3">0x00</text>
+<svg x="147.8" y="24" width="852.2" height="456" viewBox="147.8 24 852.2 456">
+<text x="635.18" y="363.85" font-size="11" text-anchor="middle" class="m f3">read ID</text>
 </svg>
-<svg x="0" y="24" width="145.8" height="432" viewBox="0 24 145.8 432">
-<text x="10" y="416.38" font-size="12.5" class="f3">MISO</text>
-<text x="143.8" y="447.15" font-size="9.5" text-anchor="end" class="f4">0.00…3.30 V</text>
+<svg x="0" y="24" width="145.8" height="456" viewBox="0 24 145.8 456">
+<text x="14" y="387.85" font-size="11" class="f4">  SPI MOSI</text>
 </svg>
-<svg x="147.8" y="24" width="852.2" height="432" viewBox="147.8 24 852.2 432">
+<svg x="147.8" y="24" width="852.2" height="456" viewBox="147.8 24 852.2 456">
+<text x="554.62" y="387.85" font-size="11" text-anchor="middle" class="m f3">0x9f</text>
+<text x="980.12" y="387.85" font-size="11" text-anchor="middle" class="m f3">0x00</text>
+</svg>
+<svg x="0" y="24" width="145.8" height="456" viewBox="0 24 145.8 456">
+<text x="10" y="440.38" font-size="12.5" class="f3">MISO</text>
+<text x="143.8" y="471.15" font-size="9.5" text-anchor="end" class="f4">0.00…3.30 V</text>
+</svg>
+<svg x="147.8" y="24" width="852.2" height="456" viewBox="147.8 24 852.2 456">
 <rect class="f0" x="550.06" y="272.85" width="167.24" height="14.3"/>
 <text x="552.06" y="283.85" font-size="11" class="f5">No answer to 9F (who are you)</text>
 <rect class="f0" x="327.27" y="164.85" width="81.55" height="14.3"/>

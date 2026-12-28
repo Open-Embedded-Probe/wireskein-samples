@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="456" viewBox="0 0 1000 456" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img">
 <title>spi-ringing.wireskein: 11.9000 µs .. 12.9000 µs</title>
 <style>text{font-family:system-ui,-apple-system,'Segoe UI','Noto Sans JP','Yu Gothic UI',Meiryo,sans-serif;white-space:pre}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans Mono CJK JP',monospace}.f0{fill:#fbfbfc}.s0{stroke:#fbfbfc}.f1{fill:#f1f3f6}.s1{stroke:#f1f3f6}.f2{fill:#dce0e6}.s2{stroke:#dce0e6}.f3{fill:#1d222b}.s3{stroke:#1d222b}.f4{fill:#6a7280}.s4{stroke:#6a7280}.f5{fill:#1d6fd6}.s5{stroke:#1d6fd6}.f6{fill:#c27a00}.s6{stroke:#c27a00}.f7{fill:#d02fa8}.s7{stroke:#d02fa8}.f8{fill:#008eb0}.s8{stroke:#008eb0}.f9{fill:#c86a00}.s9{stroke:#c86a00}.f10{fill:#c9dcf2}.s10{stroke:#c9dcf2}.f11{fill:#f3e1a6}.s11{stroke:#f3e1a6}.f12{fill:#f6c699}.s12{stroke:#f6c699}.f13{fill:#f2aeb3}.s13{stroke:#f2aeb3}.f14{fill:#c8c8d0}.s14{stroke:#c8c8d0}.f15{fill:#101010}.s15{stroke:#101010}.f16{fill:#1e8e3e}.s16{stroke:#1e8e3e}.f17{fill:#d02424}.s17{stroke:#d02424}.f18{fill:#e3b341}.s18{stroke:#e3b341}.f19{fill:#f07a3a}.s19{stroke:#f07a3a}.f20{fill:#e39a2a}.s20{stroke:#e39a2a}.f21{fill:#6a4fd0}.s21{stroke:#6a4fd0}@media (prefers-color-scheme:dark){.f0{fill:#15171c}.s0{stroke:#15171c}.f1{fill:#1a1d23}.s1{stroke:#1a1d23}.f2{fill:#2a2e36}.s2{stroke:#2a2e36}.f3{fill:#dde1e8}.s3{stroke:#dde1e8}.f4{fill:#8a93a3}.s4{stroke:#8a93a3}.f5{fill:#6cb4ff}.s5{stroke:#6cb4ff}.f6{fill:#ffd14a}.s6{stroke:#ffd14a}.f7{fill:#ff6bd6}.s7{stroke:#ff6bd6}.f8{fill:#5fe3ff}.s8{stroke:#5fe3ff}.f9{fill:#f2a63b}.s9{stroke:#f2a63b}.f10{fill:#2f5d8c}.s10{stroke:#2f5d8c}.f11{fill:#8a6d1f}.s11{stroke:#8a6d1f}.f12{fill:#a0561a}.s12{stroke:#a0561a}.f13{fill:#b0303a}.s13{stroke:#b0303a}.f14{fill:#5a5a66}.s14{stroke:#5a5a66}.f15{fill:#ffffff}.s15{stroke:#ffffff}.f16{fill:#3fb950}.s16{stroke:#3fb950}.f17{fill:#f04a4a}.s17{stroke:#f04a4a}.f18{fill:#e3b341}.s18{stroke:#e3b341}.f19{fill:#f07a3a}.s19{stroke:#f07a3a}.f20{fill:#e39a2a}.s20{stroke:#e39a2a}.f21{fill:#a48cf5}.s21{stroke:#a48cf5}}</style>
 <rect class="f0" width="100%" height="100%"/>
 <path class="f4" d="M164.34 19H165.34V22H164.34ZM198.43 19H199.43V22H198.43ZM232.52 15H233.52V22H232.52Z"/>
-<path class="f2" fill-opacity="0.6" d="M232.52 24H233.52V456H232.52Z"/>
+<path class="f2" fill-opacity="0.6" d="M232.52 24H233.52V480H232.52Z"/>
 <path class="f4" d="M266.61 19H267.61V22H266.61ZM300.7 19H301.7V22H300.7ZM334.78 19H335.78V22H334.78ZM368.87 19H369.87V22H368.87ZM402.96 15H403.96V22H402.96Z"/>
-<path class="f2" fill-opacity="0.6" d="M402.96 24H403.96V456H402.96Z"/>
+<path class="f2" fill-opacity="0.6" d="M402.96 24H403.96V480H402.96Z"/>
 <path class="f4" d="M437.05 19H438.05V22H437.05ZM471.14 19H472.14V22H471.14ZM505.22 19H506.22V22H505.22ZM539.31 19H540.31V22H539.31ZM573.4 15H574.4V22H573.4Z"/>
-<path class="f2" fill-opacity="0.6" d="M573.4 24H574.4V456H573.4Z"/>
+<path class="f2" fill-opacity="0.6" d="M573.4 24H574.4V480H573.4Z"/>
 <path class="f4" d="M607.49 19H608.49V22H607.49ZM641.58 19H642.58V22H641.58ZM675.66 19H676.66V22H675.66ZM709.75 19H710.75V22H709.75ZM743.84 15H744.84V22H743.84Z"/>
-<path class="f2" fill-opacity="0.6" d="M743.84 24H744.84V456H743.84Z"/>
+<path class="f2" fill-opacity="0.6" d="M743.84 24H744.84V480H743.84Z"/>
 <path class="f4" d="M777.93 19H778.93V22H777.93ZM812.02 19H813.02V22H812.02ZM846.1 19H847.1V22H846.1ZM880.19 19H881.19V22H880.19ZM914.28 15H915.28V22H914.28Z"/>
-<path class="f2" fill-opacity="0.6" d="M914.28 24H915.28V456H914.28Z"/>
+<path class="f2" fill-opacity="0.6" d="M914.28 24H915.28V480H914.28Z"/>
 <path class="f4" d="M948.37 19H949.37V22H948.37ZM982.46 19H983.46V22H982.46Z"/>
 <path fill="#4ea8de" d="M3 28H6V100H3Z"/>
 <path class="f2" fill-opacity="0.5" d="M147.8 97.05H1000V98.05H147.8ZM147.8 56.99H1000V57.99H147.8Z"/>
@@ -35,22 +35,23 @@
 <path class="f18" d="M3.5 356.5H10.5V363.5H3.5Z"/>
 <path class="f10" d="M147.8 349.5H1000V370.5H147.8Z"/>
 <path class="f3" fill-opacity="0.35" d="M147.8 349.5H148.8V370.5H147.8Z"/>
-<path class="f1" d="M0 372H1000V452H0Z"/>
-<path fill="#d05cc8" d="M3 376H6V448H3Z"/>
-<path class="f2" fill-opacity="0.5" d="M147.8 448H1000V449H147.8ZM147.8 404.36H1000V405.36H147.8Z"/>
-<path stroke="#d05cc8" fill="none" stroke-linejoin="round" stroke-width="1.5" d="M147.8 376L1000 376"/>
+<path class="f10" d="M147.8 373.5H1000V394.5H147.8Z"/>
+<path class="f3" fill-opacity="0.35" d="M147.8 373.5H148.8V394.5H147.8Z"/>
+<path fill="#d05cc8" d="M3 400H6V472H3Z"/>
+<path class="f2" fill-opacity="0.5" d="M147.8 472H1000V473H147.8ZM147.8 428.36H1000V429.36H147.8Z"/>
+<path stroke="#d05cc8" fill="none" stroke-linejoin="round" stroke-width="1.5" d="M147.8 400L1000 400"/>
 <path class="f5" d="M147.8 241H1000V242.5H147.8ZM147.8 345.5H1000V347H147.8Z"/>
 <path class="f6" fill-opacity="0.1" d="M238.54 133H342.55V239H238.54Z"/>
 <path class="f6" d="M238.54 133H342.55V134.5H238.54ZM238.54 237.5H342.55V239H238.54ZM238.54 134.5H240.04V237.5H238.54ZM341.05 134.5H342.55V237.5H341.05Z"/>
-<path class="f2" d="M147.3 24H148.3V456H147.3Z"/>
-<svg x="147.8" y="0" width="852.2" height="456" viewBox="147.8 0 852.2 456">
+<path class="f2" d="M147.3 24H148.3V480H147.3Z"/>
+<svg x="147.8" y="0" width="852.2" height="480" viewBox="147.8 0 852.2 480">
 <text x="236.02" y="12.5" font-size="10.5" class="m f4">12.0 µs</text>
 <text x="406.46" y="12.5" font-size="10.5" class="m f4">12.2 µs</text>
 <text x="576.9" y="12.5" font-size="10.5" class="m f4">12.4 µs</text>
 <text x="747.34" y="12.5" font-size="10.5" class="m f4">12.6 µs</text>
 <text x="917.78" y="12.5" font-size="10.5" class="m f4">12.8 µs</text>
 </svg>
-<svg x="0" y="24" width="145.8" height="432" viewBox="0 24 145.8 432">
+<svg x="0" y="24" width="145.8" height="456" viewBox="0 24 145.8 456">
 <text x="10" y="68.38" font-size="12.5" class="f3">CS</text>
 <text x="143.8" y="99.15" font-size="9.5" text-anchor="end" class="f4">-0.15…3.45 V</text>
 <text x="10" y="122.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI CS?)</tspan></text>
@@ -61,20 +62,26 @@
 <text x="143.8" y="315.15" font-size="9.5" text-anchor="end" class="f4">-0.63…3.93 V</text>
 <text x="10" y="338.38" font-size="12.5" class="f3">└ digital<tspan dx="4" font-size="11" class="f4">(SPI MOSI?)</tspan></text>
 </svg>
-<svg x="0" y="0" width="1000" height="456" viewBox="0 0 1000 456">
+<svg x="0" y="0" width="1000" height="480" viewBox="0 0 1000 480">
 <text x="667.64" y="337.85" font-size="11" text-anchor="middle" class="f3">0</text>
 </svg>
-<svg x="0" y="24" width="145.8" height="432" viewBox="0 24 145.8 432">
-<text x="14" y="363.85" font-size="11" class="f4">SPI MOSI</text>
+<svg x="0" y="24" width="145.8" height="456" viewBox="0 24 145.8 456">
+<text x="14" y="363.85" font-size="11" class="f4">SPI NOR flash</text>
 </svg>
-<svg x="147.8" y="24" width="852.2" height="432" viewBox="147.8 24 852.2 432">
-<text x="573.9" y="363.85" font-size="11" text-anchor="middle" class="m f3">0x9f</text>
+<svg x="147.8" y="24" width="852.2" height="456" viewBox="147.8 24 852.2 456">
+<text x="573.9" y="363.85" font-size="11" text-anchor="middle" class="m f3">read ID</text>
 </svg>
-<svg x="0" y="24" width="145.8" height="432" viewBox="0 24 145.8 432">
-<text x="10" y="416.38" font-size="12.5" class="f3">MISO</text>
-<text x="143.8" y="447.15" font-size="9.5" text-anchor="end" class="f4">0.00…3.30 V</text>
+<svg x="0" y="24" width="145.8" height="456" viewBox="0 24 145.8 456">
+<text x="14" y="387.85" font-size="11" class="f4">  SPI MOSI</text>
 </svg>
-<svg x="147.8" y="24" width="852.2" height="432" viewBox="147.8 24 852.2 432">
+<svg x="147.8" y="24" width="852.2" height="456" viewBox="147.8 24 852.2 456">
+<text x="573.9" y="387.85" font-size="11" text-anchor="middle" class="m f3">0x9f</text>
+</svg>
+<svg x="0" y="24" width="145.8" height="456" viewBox="0 24 145.8 456">
+<text x="10" y="440.38" font-size="12.5" class="f3">MISO</text>
+<text x="143.8" y="471.15" font-size="9.5" text-anchor="end" class="f4">0.00…3.30 V</text>
+</svg>
+<svg x="147.8" y="24" width="852.2" height="456" viewBox="147.8 24 852.2 456">
 <rect class="f0" x="490.28" y="272.85" width="167.24" height="14.3"/>
 <text x="492.28" y="283.85" font-size="11" class="f5">No answer to 9F (who are you)</text>
 <rect class="f0" x="346.55" y="164.85" width="81.55" height="14.3"/>

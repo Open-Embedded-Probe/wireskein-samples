@@ -21,7 +21,7 @@ There are two kinds of tools for looking at waveforms.
 
 A CSV saved by an oscilloscope can be opened and read as it is. [Oscilloscope: open a saved CSV and read what is in it](scope-csv/) shows how to save one.
 
-For both, the **sample rate** says how often they measure: 1 MS/s is a million times a second. If it is too low, thin pulses are missed.
+For both, the **sample rate** says how often they measure: 1 MS/s is a million times a second. If it is too low, thin pulses are missed, or you see a waveform that is not there. [Recorded too slowly: the signal looks like something else](slow-sampling/) shows how fast is fast enough.
 
 ## When you do not know which noise it is
 
@@ -37,11 +37,13 @@ Thin lines or odd shapes on the wave, or a clean one that does not get through, 
 | Fails now and then; thin lines where nothing should change | [I2C: spikes from a neighbouring wire](i2c-spikes/) | [<img src="i2c-spikes/picture.svg" width="360" alt="">](i2c-spikes/) |
 | The bus works, but clocks show that should not be there, or the software misreads it (real hardware) | [I2C: bouncing edges show clocks that are not there](i2c-bouncing-edges/) | [<img src="i2c-bouncing-edges/picture.svg" width="360" alt="">](i2c-bouncing-edges/) |
 | The device is not found; every call ends in NAK | [I2C: nobody answers the address](i2c-nak/) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/) |
+| One sensor reads fine; with a second one of the same kind the values are wrong, or reading fails | [I2C: two of the same sensor, and the values are wrong](i2c-same-address/) | [<img src="i2c-same-address/picture.svg" width="360" alt="">](i2c-same-address/) |
 | Every call fails after the microcontroller was reset; SDA stays low | [I2C: SDA stays low and the bus is stuck](i2c-stuck/) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/) |
 | A read times out; SCL is low for a long time (a working bus) | [I2C: the chip holds the clock](i2c-stretch/) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/) |
 | A clock display with CLK and DIO pins is not found by an I2C scan | [TM1637: a display that only looks like I2C](tm1637/) | [<img src="tm1637/picture.svg" width="360" alt="">](tm1637/) |
 | (normal: a character display with an I2C board) | [I2C: writing on a character display](i2c-lcd/) | [<img src="i2c-lcd/picture.svg" width="360" alt="">](i2c-lcd/) |
 | (normal: a clock, a sensor and an OLED display on one bus) | [I2C: a clock, a sensor and a small OLED display on one bus](i2c-parts/) | [<img src="i2c-parts/picture.svg" width="360" alt="">](i2c-parts/) |
+| (normal: an I2C scanner) | [I2C: finding the connected parts with a scanner](i2c-scan/) | [<img src="i2c-scan/picture.svg" width="360" alt="">](i2c-scan/) |
 | (normal: two parts of the same kind) | [I2C: two sensors with the same address, behind a switch](i2c-switch/) | [<img src="i2c-switch/picture.svg" width="360" alt="">](i2c-switch/) |
 
 ## UART
@@ -55,7 +57,9 @@ Thin lines or odd shapes on the wave, or a clean one that does not get through, 
 | Nothing arrives; a logic analyzer reads it correctly (3.3 V into 5 V) | [UART: the voltage is too low for the input](uart-low-voltage/) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/) |
 | Nothing arrives; the low stops at half the voltage | [UART: TX wired to TX](uart-tx-tx/) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/) |
 | One board reads it, another gets rubbish. The rises are slow | [UART: the line rises too slowly](uart-slow-rise/) | [<img src="uart-slow-rise/picture.svg" width="360" alt="">](uart-slow-rise/) |
+| Rubbish at start-up only, fine after it (an ESP8266) | [UART: rubbish at start-up only](uart-boot/) | [<img src="uart-boot/picture.svg" width="360" alt="">](uart-boot/) |
 | A 0x00 nobody sent now and then, with a framing error | [UART: a stray 0x00 when the other board starts again](uart-break/) | [<img src="uart-break/picture.svg" width="360" alt="">](uart-break/) |
+| No answer to a request, though every byte sent is right (RS-485) | [RS-485: the last byte is cut off](rs485-early/) | [<img src="rs485-early/picture.svg" width="360" alt="">](rs485-early/) |
 | The device answers with an error, or with the value of something else | [Modbus: the register's number is one off](modbus-address/) | [<img src="modbus-address/picture.svg" width="360" alt="">](modbus-address/) |
 
 ## SPI
@@ -67,6 +71,8 @@ Thin lines or odd shapes on the wave, or a clean one that does not get through, 
 | The chip does not answer though every byte sent is right | [SPI: CS let go after every byte](spi-cs/) | [<img src="spi-cs/picture.svg" width="360" alt="">](spi-cs/) |
 | The chip does not answer, at any clock speed; the wires are long | [SPI: the clock rings on a long wire](spi-ringing/) | [<img src="spi-ringing/picture.svg" width="360" alt="">](spi-ringing/) |
 | The data is right up to one place, and every byte after it is wrong | [SPI: one pulse too many on the clock](spi-glitch/) | [<img src="spi-glitch/picture.svg" width="360" alt="">](spi-glitch/) |
+| `Card Mount Failed` or `initialization failed!` (an SD card) | [SD card: it is not recognized](sd-no-answer/) | [<img src="sd-no-answer/picture.svg" width="360" alt="">](sd-no-answer/) |
+| A sensor on SPI reads wrong, or is not found, once an SD card module is connected | [SPI: a sensor goes wrong once an SD card is connected](spi-shared-miso/) | [<img src="spi-shared-miso/picture.svg" width="360" alt="">](spi-shared-miso/) |
 | (normal: four data lines) | [SPI: a flash read over four lines](spi-quad/) | [<img src="spi-quad/picture.svg" width="360" alt="">](spi-quad/) |
 | (normal: a display, with its D/C line) | [SPI: drawing on a display](spi-display/) | [<img src="spi-display/picture.svg" width="360" alt="">](spi-display/) |
 | LEDs or relays show the pattern sent before, or are off by some places (74HC595) | [Shift register (74HC595): the LEDs show the pattern sent before](shift-register/) | [<img src="shift-register/picture.svg" width="360" alt="">](shift-register/) |

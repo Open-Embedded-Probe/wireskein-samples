@@ -387,7 +387,7 @@
 </svg>
 <svg x="170.5" y="24" width="829.5" height="724" viewBox="170.5 24 829.5 724">
 <text x="493.37" y="687.85" font-size="11" text-anchor="middle" class="m f3">QUAD_IO_READ 0x001000 48 65 6c 6c 6f 20 66 72 6f 6d 20 61 20 66 6c 61</text>
-<text x="952.78" y="687.85" font-size="11" text-anchor="middle" class="m f3">EB</text>
+<text x="952.78" y="687.85" font-size="11" text-anchor="middle" class="m f3">QUAD_IO_REA…</text>
 </svg>
 <svg x="0" y="24" width="168.5" height="724" viewBox="0 24 168.5 724">
 <text x="14" y="711.85" font-size="11" class="f4">  SPI parts of a command</text>
