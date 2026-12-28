@@ -304,7 +304,7 @@ I2C、UART、CAN、数 MHz までの SPI なら、USB 2.0 で足ります。
 | Kingst LA2016 | USB 2.0 | — | 16 本 200 MS/s、線 1 本に 5000 万回 | -4〜+4 V | 速い信号の、短い記録 |
 | **WeAct Logic Analyzer V2（OEP）**<br>チップは CH32H417 | USB 3、5 Gbps | 8 本 200、16 本 160 MS/s | なし | ボードの電源の設定で変わる | **安く、16 本を長く** |
 | Sipeed SLogic16U3 | USB 3、5 Gbps | 16 本 200、8 本 400、4 本 800 MS/s | — | 0〜6 V | 速い信号。5 V も直接 |
-| Sipeed SLogic32U3 | USB 3.2、10 Gbps | 32 本 200、16 本 400、8 本 800 MS/s | — | 0〜6 V | 線が多く、しかも速いとき |
+| Sipeed SLogic32U3 | USB 3.2、10 Gbps | 32 本 200、16 本 400、8 本 800、**4 本 1400 MS/s（1.4 GS/s）** | — | 0〜6 V | 線が多く、しかも速いとき |
 | Digilent Analog Discovery 3 | USB 2.0 | 合計で約 10 MS/s | 16 本 125 MS/s、線 1 本に 32,768 点 | 固定（3.3 V 用、5 V も可） | 1 台で何でも。学習や試作 |
 | PicoScope 2000 の MSO | USB | — | アナログ 2ch、最大 1 GS/s。デジタル 16 本。合計で最大 1 億 2800 万点 | — | 電圧と中身を、パソコンの画面で |
 | Saleae Logic Pro 8 / 16 | USB 3 | デジタル 500、アナログ 50 MS/s | — | 選べる | 電圧と中身を同時に見たいとき |
@@ -335,7 +335,7 @@ USB 3 のボードとしては、とても安いものです。これにも OEP 
 
 ### SLogic32U3: 余裕がほしいとき
 
-USB が 10 Gbps なので、WeAct Logic Analyzer V2 の 2 倍運べます。16 本で 400 MS/s なら、40 MHz の SPI も 10 倍で取れます。しきい値も変えられます。ただし、パソコンの側にも 10 Gbps の口が要ります。5 Gbps の口につなぐと、速さは半分以下になります。
+USB が 10 Gbps なので、WeAct Logic Analyzer V2 の 2 倍運べます。線を 4 本に絞ると、1 本あたり最高 1.4 GS/s（1400 MS/s）で取れます。Logic Analyzer V2 の 200 MS/s の 7 倍で、0.7 ns ごとに 1 回測る速さです。16 本で 400 MS/s なら、40 MHz の SPI も 10 倍で取れます。しきい値も変えられます。ただし、パソコンの側にも 10 Gbps の口が要ります。5 Gbps の口につなぐと、速さは半分以下になります。
 
 ### Kingst などの USB 2.0 の機材
 

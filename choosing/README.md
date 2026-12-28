@@ -304,7 +304,7 @@ These are instruments that record logic, with the figures the makers publish, as
 | Kingst LA2016 | USB 2.0 | — | 16 lines at 200 MS/s, 50 million measurements a line | -4 to +4 V | short recordings of fast signals |
 | **WeAct Logic Analyzer V2 (OEP)**<br>its chip is a CH32H417 | USB 3, 5 Gbps | 8 lines at 200, 16 at 160 MS/s | none | depends on the board's supply setting | **16 lines for long, at a low price** |
 | Sipeed SLogic16U3 | USB 3, 5 Gbps | 16 lines at 200, 8 at 400, 4 at 800 MS/s | — | 0 to 6 V | fast signals; 5 V directly |
-| Sipeed SLogic32U3 | USB 3.2, 10 Gbps | 32 lines at 200, 16 at 400, 8 at 800 MS/s | — | 0 to 6 V | many lines, and fast |
+| Sipeed SLogic32U3 | USB 3.2, 10 Gbps | 32 lines at 200, 16 at 400, 8 at 800, **4 at 1400 MS/s (1.4 GS/s)** | — | 0 to 6 V | many lines, and fast |
 | Digilent Analog Discovery 3 | USB 2.0 | about 10 MS/s in total | 16 lines at 125 MS/s, 32,768 points a line | fixed (for 3.3 V, accepts 5 V) | everything in one; learning and trying out circuits |
 | PicoScope 2000 MSO | USB | — | 2 analog channels at up to 1 GS/s, 16 digital lines; up to 128 million points in all | — | voltage and data on the computer's screen |
 | Saleae Logic Pro 8 / 16 | USB 3 | 500 MS/s digital, 50 MS/s analog | — | can be chosen | seeing voltage and data together |
@@ -335,7 +335,7 @@ For a USB 3 board it is very cheap. It takes the OEP firmware too.
 
 ### SLogic32U3: when you want room to spare
 
-Its USB runs at 10 Gbps, so it carries twice as much as the WeAct Logic Analyzer V2. With 16 lines at 400 MS/s, it records even SPI at 40 MHz at 10 times. You can set the threshold too. But the computer also needs a 10 Gbps port. On a 5 Gbps port you get half the rate or less.
+Its USB runs at 10 Gbps, so it carries twice as much as the WeAct Logic Analyzer V2. With only 4 lines it reaches 1.4 GS/s (1400 MS/s) on each: 7 times the 200 MS/s of the Logic Analyzer V2, one measurement every 0.7 ns. With 16 lines at 400 MS/s, it records even SPI at 40 MHz at 10 times. You can set the threshold too. But the computer also needs a 10 Gbps port. On a 5 Gbps port you get half the rate or less.
 
 ### Kingst and other USB 2.0 instruments
 
