@@ -117,6 +117,7 @@ Thin lines or odd shapes on the wave, or a clean one that does not get through, 
 | What you see | Sample | |
 |---|---|---|
 | One press counts as several | [A push button: one press is counted several times](button-bounce/) | [<img src="button-bounce/picture.svg" width="360" alt="">](button-bounce/) |
+| The button is pressed though nobody touches it; a hand near by changes it | [A push button: pressed though nobody touches it](button-floating/) | [<img src="button-floating/picture.svg" width="360" alt="">](button-floating/) |
 | A knob counts wrong, or backwards | [A rotary encoder: the count is wrong, or goes the other way](rotary-encoder/) | [<img src="rotary-encoder/picture.svg" width="360" alt="">](rotary-encoder/) |
 | The distance is far too large, or 0, now and then | [An ultrasonic sensor: the distance jumps now and then](distance/) | [<img src="distance/picture.svg" width="360" alt="">](distance/) |
 | "Failed to read from DHT sensor", or `nan` | [A DHT11 / DHT22: no answer from the sensor](dht-no-answer/) | [<img src="dht-no-answer/picture.svg" width="360" alt="">](dht-no-answer/) |
@@ -128,6 +129,7 @@ Thin lines or odd shapes on the wave, or a clean one that does not get through, 
 |---|---|---|
 | A board restarts again and again, with `Brownout detector was triggered` | [Power: the board restarts again and again once Wi-Fi is used](brownout/) | [<img src="brownout/picture.svg" width="360" alt="">](brownout/) |
 | Transistors get hot, or die now and then | [A half bridge: both transistors on at once](half-bridge/) | [<img src="half-bridge/picture.svg" width="360" alt="">](half-bridge/) |
+| The motor's position drifts a little with every turn to and fro | [A stepper motor: its position drifts as it goes to and fro](stepper-dir/) | [<img src="stepper-dir/picture.svg" width="360" alt="">](stepper-dir/) |
 | A servo twitches now and then, since RGB LEDs were added | [Servo: it twitches now and then once RGB LEDs are lit](servo-twitch/) | [<img src="servo-twitch/picture.svg" width="360" alt="">](servo-twitch/) |
 | A lamp turned down suddenly flashes bright; it works in one country and not in another | [Dimmer: turned down, the lamp suddenly flashes bright](dimmer/) | [<img src="dimmer/picture.svg" width="360" alt="">](dimmer/) |
 

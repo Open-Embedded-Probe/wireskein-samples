@@ -494,12 +494,12 @@ When the voltage wanders across the threshold, the digital line shows highs and 
 **How to recognize it**
 
 - **It changes when you touch it or bring a hand near, and it works while you measure it.** A probe is enough to give the charge a way out.
-- The changes repeat every 20 ms (50 Hz) or 16.7 ms (60 Hz).
+- The changes repeat every 20 ms (50 Hz) or 16.7 ms (60 Hz). WireSkein frames such a stretch of a recorded voltage: *Floating? Moves at 50 Hz*.
 - The result differs from board to board and from day to day.
 
 **The cure**
 
-- Give an input that is in use **a pull-up or a pull-down resistor**. For buttons and switches the microcontroller's own (`INPUT_PULLUP`) will do.
+- Give an input that is in use **a pull-up or a pull-down resistor**. For buttons and switches the microcontroller's own (`INPUT_PULLUP`) will do. An example: [A push button: pressed though nobody touches it](../button-floating/README.md).
 - Look for a wire that has come out or a bad solder joint. A line that only seems to be connected floats too.
 - Make unused pins outputs, or turn on their internal pull-ups. An input left at a middle voltage draws extra current.
 

@@ -974,6 +974,35 @@ def button_bounce():
     return {"BUTTON": volts(steps, t, 1e-6, HZ=RATE["button-bounce"])}, []
 
 
+def button_floating(pulled):
+    """A push button to ground, pressed once for 100 ms. With no pull-up nobody holds the pin while it is not pressed:
+    the mains' field moves it; `pulled`: with the pin's own pull-up of 45 kOhm, which leaves a little of it."""
+    hz, end, press, let_go = RATE["button-floating"], 380e-3, 150e-3, 250e-3
+    t = np.arange(round(end * hz)) / hz
+    hum = 1.25 * np.sin(2 * np.pi * 50 * t + 0.4) + 0.4 * np.sin(2 * np.pi * 150 * t + 1)
+    rng = np.random.default_rng(9)
+    if pulled:
+        v = volts([(0, 1), (press, 0), (let_go, 1)], end, 2e-6, HZ=hz) + np.where((t < press) | (t > let_go), 0.02 * hum, 0)
+    else:
+        # (charged again in some milliseconds after it opens)
+        loose = np.where(t < press, 1, 1 - np.exp(-np.maximum(t - let_go, 0) / 6e-3))
+        v = np.where((t >= press) & (t < let_go), 0.0, np.clip((1.6 + hum) * loose, -0.3, VDD + 0.3))
+    return {"BUTTON": v + 0.015 * rng.normal(size=len(v))}, []
+
+
+def stepper(still):
+    """A stepper driver's STEP and DIR: ten steps on, ten back, ten on, a step every 0.5 ms; DIR changes `still`
+    seconds before the first step of the next ten."""
+    hz, step, way, t = RATE["stepper-dir"], [(0, 0)], [(0, 0)], 0.4e-3
+    for k in range(3):
+        way.append((t, 1 - k % 2))
+        t += still
+        for _ in range(10):
+            step += [(t, 1), (t + 5e-6, 0)]
+            t += 505e-6
+    return {"STEP": driven(step, t, hz=hz), "DIR": driven(way, t, hz=hz)}, []
+
+
 FAR = (24.0, 31.5, None, 47.2)       # what the distance sensor measures, in cm (None: no sound comes back)
 
 
@@ -1401,6 +1430,11 @@ SAMPLES["i2c-switch"] = (i2c_switch, {"picture": None, "zoom": ("20us", "240us")
 # (no bus: what the lines do)
 SAMPLES["button-bounce"] = (button_bounce, {"picture": None, "zoom": ("19ms", "24ms")}, None,
                             {"BUTTON": {"does": "contact", "presses": 3}})
+SAMPLES["button-floating"] = (lambda: button_floating(False), {"picture": None}, None, {"BUTTON": {"does": "moves"}})
+SAMPLES["button-pulled"] = (lambda: button_floating(True), {"button-pulled": None}, None, {"BUTTON": {"does": "moves"}})
+STEPS = {"STEP": {"does": "steps", "steps": [20, 10]}, "DIR": {"does": "steps", "part": "dir"}}
+SAMPLES["stepper-dir"] = (lambda: stepper(200e-9), {"picture": None, "zoom": ("5.448ms", "5.4575ms")}, None, STEPS)
+SAMPLES["stepper-good"] = (lambda: stepper(6e-6), {"stepper-good": None}, None, STEPS)
 SAMPLES["distance"] = (distance, {"picture": None, "zoom": ("4.8ms", "7.2ms")}, None,
                        {"TRIG": {"does": "ultrasonic", "part": "trigger"},
                         "ECHO": {"does": "ultrasonic", "part": "echo", "count": 4, "out_of_reach": 1,
@@ -1455,7 +1489,7 @@ SAMPLES["just-enough"] = (lambda: sampled("just-enough"), {"just-enough": ("10us
 SAMPLES["i2c-scan"] = (i2c_scan, {"picture": None, "zoom": ("6.68ms", "7.08ms")}, "i2c", [
     ("write", a, "") for a in range(0x08, 0x78)])
 # more recordings of a page
-DIR = {"fast-enough": "slow-sampling", "just-enough": "slow-sampling", "one-sensor": "i2c-same-address", "spi-shared-good": "spi-shared-miso", "rs485-answered": "rs485-early", "ds18b20-none": "ds18b20", "sd-answers": "sd-no-answer"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
+DIR = {"button-pulled": "button-floating", "stepper-good": "stepper-dir", "fast-enough": "slow-sampling", "just-enough": "slow-sampling", "one-sensor": "i2c-same-address", "spi-shared-good": "spi-shared-miso", "rs485-answered": "rs485-early", "ds18b20-none": "ds18b20", "sd-answers": "sd-no-answer"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -1464,7 +1498,7 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"slow-sampling": 5_000_000, "just-enough": 10_000_000, "fast-enough": 50_000_000, "uart-boot": 5_000_000, "rs485-early": 1_000_000, "rs485-answered": 1_000_000, "spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
+RATE = {"button-floating": 100_000, "button-pulled": 100_000, "stepper-dir": 20_000_000, "stepper-good": 20_000_000, "slow-sampling": 5_000_000, "just-enough": 10_000_000, "fast-enough": 50_000_000, "uart-boot": 5_000_000, "rs485-early": 1_000_000, "rs485-answered": 1_000_000, "spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
 # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 RANGE = {"spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),
