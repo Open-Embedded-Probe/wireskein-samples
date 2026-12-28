@@ -19,6 +19,8 @@ There are two kinds of tools for looking at waveforms.
 - **A logic analyzer** records many lines for a long time. It keeps only high and low, not the voltage.
 - **An oscilloscope** shows the shape of the voltage itself, on fewer lines.
 
+A CSV saved by an oscilloscope can be opened and read as it is. [Oscilloscope: open a saved CSV and read what is in it](scope-csv/) shows how to save one.
+
 For both, the **sample rate** says how often they measure: 1 MS/s is a million times a second. If it is too low, thin pulses are missed.
 
 ## When you do not know which noise it is

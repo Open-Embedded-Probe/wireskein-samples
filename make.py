@@ -970,6 +970,21 @@ def dimmer(hz=60, delay_ms=(5.0, 8.8), n=16):
     return {**v, "LAMP": lamp[:len(v["ZERO"])]}, []
 
 
+SCREEN = 6e-3                        # what an oscilloscope's screen shows, in seconds
+SAVED = b"temp=25.5\r\nhumi=48.2\r\npres=1013\r\nlight=320\r\n"
+
+
+def scope_csv(points):
+    """A UART line as an oscilloscope saves it: a time and a voltage a row, `points` of them over the screen, the
+    voltages in the steps of its converter of 8 bits, with a little noise."""
+    steps, _ = uart(SAVED, gap=3)
+    v = driven(steps, SCREEN + 1e-5)
+    t = np.arange(points) * SCREEN / points
+    x = v[np.round(t * HZ).astype(int)] + np.random.default_rng(3).normal(0, 0.03, points)
+    step = 8 * 0.66 / 200                            # (8 divisions of 0.66 V)
+    return "Time(s),CH1(V)\n" + "".join(f"{a:.6e},{b:.3f}\n" for a, b in zip(t, np.round(x / step) * step))
+
+
 def signal():
     """One signal put out in three ways into the same 70 pF of wire and inputs: by an output that drives both ways, and by
     a transistor that only pulls down, the way up left to 4.7 kohm or to 47 kohm."""
@@ -1171,6 +1186,11 @@ SHOWN = {
     "dimmer": {"range": (-2.3, 3.6), "inputs": [], "own": True},
     "too-strong": {"range": (-0.3, 3.6), "inputs": [("I2C INPUT", "SDA", 0.99, 2.31)], "own": False},
 }
+# files as an instrument saves them: name: (the page, what is in it, protocol, what WireSkein must read)
+TABLES = {
+    "scope-memory": ("scope-csv", lambda: scope_csv(6000), "uart", SAVED.decode().split()),
+    "scope-screen": ("scope-csv", lambda: scope_csv(1200), None, {"CH1": {"does": "fast"}}),
+}
 COLOURS_OF = [(0x4E, 0xA8, 0xDE), (0x6C, 0xC0, 0x4A), (0xE8, 0xA2, 0x3A), (0xD0, 0x5C, 0xC8)]      # (WireSkein's own)
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte; no select
 UNSURE = {"spi-ringing", "i2c-stuck", "shift-register", "shift-late"}
@@ -1284,6 +1304,21 @@ def make(name):
     return f.stat().st_size
 
 
+def table(name):
+    """A CSV file, and its picture."""
+    page, maker, protocol, want = TABLES[name]
+    d = HERE / page
+    d.mkdir(exist_ok=True)
+    f = d / f"{name}.csv"
+    f.write_text(maker())
+    check(name, f, protocol, want, ["confirmed"])
+    # (the page's first picture is the first of them; its print too)
+    first = page not in [TABLES[n][0] for n in list(TABLES)[:list(TABLES).index(name)]]
+    pictures(d, f, {"picture" if first else name: ("60us", "560us")})
+    return f.stat().st_size
+
+
 if __name__ == "__main__":
-    for name in sys.argv[1:] or [*SAMPLES, *REAL]:
-        print(f"{name}: {(keep if name in REAL else make)(name)} bytes, read as expected")
+    for name in sys.argv[1:] or [*SAMPLES, *REAL, *TABLES]:
+        how = keep if name in REAL else table if name in TABLES else make
+        print(f"{name}: {how(name)} bytes, read as expected")
