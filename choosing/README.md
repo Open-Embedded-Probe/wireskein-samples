@@ -141,7 +141,7 @@ Often the **way you work** decides before performance does.
 
 For the last two, **a large screen and good knobs are money wasted**. Check these instead:
 
-- **Is there a published way to control it from a program?** On benchtop models that is commands over LAN or USB (SCPI). On USB models it is something like PicoSDK for the PicoScope, the WaveForms SDK for the Analog Discovery, or Saleae's Automation API. Instruments that work with sigrok-cli, and OEP probes, record from a plain command.
+- **Is there a published way to control it from a program?** On benchtop models that is commands over LAN or USB (SCPI). On USB models it is something like PicoSDK for the PicoScope, the WaveForms SDK for the Analog Discovery, or Saleae's Automation API. For an AI, also check **whether it supports MCP** ([explained below](#mcp-how-an-ai-uses-a-tool-directly)). Instruments that work with sigrok-cli, and OEP probes, record from a plain command.
 - **Does it run on your computer?** In CI that is often Linux without a screen.
 - **Does it keep going when left alone?** If you must press a button on it to start, or if it opens a window that asks something, you cannot automate it.
 - **Can it stay connected?** If the wires have to be moved each time, it is not automatic. A cheap one left on each board under test can be more useful than one expensive one shared by all.
@@ -162,8 +162,31 @@ quality: the rate is enough for every clock, no noise, no line stopped
 It says which lines are which bus, who did not answer, and whether the rate was high enough.
 
 - **CI**: write down what you expect, such as "0x48 answers" or "the UART runs at 115200 bps and prints this". Every recording then passes or fails. A recording that failed is kept, and only then do you open it on the screen.
-- **AI**: from the command line or the MCP server, an AI can record, read, and decide what to look into next.
+- **AI**: an AI can record with a command, read with commands or over MCP (explained below), and decide what to look into next.
 - **You**: for a signal you have never seen, or to find out why a test failed, the screen is the quickest way.
+
+### MCP: how an AI uses a tool directly
+
+**MCP** (Model Context Protocol) is a common way to connect AI apps to other tools. Once a tool that supports it is registered, the AI calls it by itself and gets the results. Nobody has to show it screenshots or paste results. Claude Code, Claude Desktop and many other AI apps support it.
+
+Makers of measuring tools have begun to support it as well.
+
+| Tool | What it does over MCP |
+|---|---|
+| **WireSkein** (`wireskein mcp`) | Reads recordings: a summary, the buses decoded, their contents item by item, times measured, a test passed or failed. With the app open, it can also look at the waveform on the screen and put markers on it |
+| **Saleae Logic 2** | An official MCP server, switched on in the software's settings (for the logic analyzers) |
+| **The software of the WeAct Logic Analyzer V2** (U3LogicAnalyzer) | Is reported to include an MCP server that records and analyzes (not tried for this page) |
+
+WireSkein's MCP server **reads recordings from any instrument**: `.sr`, VCD, the CSV of an oscilloscope and more. It takes one line to register, in Claude Code for example:
+
+```
+pip install wireskein
+claude mcp add wireskein -- wireskein mcp
+```
+
+Then ask something like "find out what happens on the I2C bus in this recording". The AI gets a summary first, and reads in detail only where it needs to. It gets text and numbers rather than a picture of the wave, so it misreads less, and copes with long recordings.
+
+**Recording is not among the MCP tools.** It drives real hardware, so the AI runs a command for it (`wireskein capture`). In the AI app, you decide whether it may run commands.
 
 For more, see the [advanced guide](https://github.com/open-embedded-probe/wireskein/blob/main/docs/guide-advanced.md) (commands and CI) and the [guide for AI agents](https://github.com/open-embedded-probe/wireskein/blob/main/docs/ai-guide.md).
 
@@ -387,4 +410,4 @@ sigrok-cli is a command-line program that records from many instruments. Some ma
 
 ### Where the figures come from
 
-[Kingst's products](http://www.qdkingst.com/en/products) ・ [Sipeed SLogic16U3](https://wiki.sipeed.com/hardware/en/logic_analyzer/slogic16u3/Introduction) (with a table that compares it to the SLogic32U3) ・ [Saleae's comparison](https://saleae.com/compare-logic) ・ [Analog Discovery 3 specifications](https://studica.com/images/uploaded/Resources/Digilent/Analog_Discovery_3_specifications.pdf) ・ [PicoScope 2000](https://www.picotech.com/oscilloscope/2000/picoscope-2000-overview) ・ [RIGOL DHO900](https://www.rigol.com/intl/products/oscilloscope/DHO900.html) ・ [Saleae's API](https://docs.saleae.com/) ・ [the WeAct Logic Analyzer V2 at CNX Software](https://www.cnx-software.com/2026/11/12/weact-logic-analyzer-v2-a-10-usb-3-0-logic-analyzer-board-compatible-with-sigrok-pulseview/) ・ [capturing with OEP probes](https://github.com/Open-Embedded-Probe/oep-probe-arduino/blob/main/docs/guide/capture.md)
+[Kingst's products](http://www.qdkingst.com/en/products) ・ [Sipeed SLogic16U3](https://wiki.sipeed.com/hardware/en/logic_analyzer/slogic16u3/Introduction) (with a table that compares it to the SLogic32U3) ・ [Saleae's comparison](https://saleae.com/compare-logic) ・ [Analog Discovery 3 specifications](https://studica.com/images/uploaded/Resources/Digilent/Analog_Discovery_3_specifications.pdf) ・ [PicoScope 2000](https://www.picotech.com/oscilloscope/2000/picoscope-2000-overview) ・ [RIGOL DHO900](https://www.rigol.com/intl/products/oscilloscope/DHO900.html) ・ [Saleae's API and MCP](https://docs.saleae.com/) ・ [the WeAct Logic Analyzer V2 at CNX Software](https://www.cnx-software.com/2026/11/12/weact-logic-analyzer-v2-a-10-usb-3-0-logic-analyzer-board-compatible-with-sigrok-pulseview/) ・ [U3LogicAnalyzer at Electronics-Lab](https://www.electronics-lab.com/news/weact-studio-logicanalyzer-v2-is-a-200-mhz-16-channel-usb-3-0-logic-analyzer-debugger/) ・ [capturing with OEP probes](https://github.com/Open-Embedded-Probe/oep-probe-arduino/blob/main/docs/guide/capture.md)

@@ -141,7 +141,7 @@
 
 下の 2 つでは、**画面の大きさもノブも、値段に入れる意味がありません**。代わりに、次を確かめます。
 
-- **プログラムから動かす方法が公開されているか**。据え置きの機種なら、LAN や USB から命令を送る方法（SCPI）です。USB 型なら、PicoScope の PicoSDK、Analog Discovery の WaveForms SDK、Saleae の Automation API のようなものです。sigrok-cli に対応した機材と OEP のプローブは、コマンドだけで取り込めます。
+- **プログラムから動かす方法が公開されているか**。据え置きの機種なら、LAN や USB から命令を送る方法（SCPI）です。USB 型なら、PicoScope の PicoSDK、Analog Discovery の WaveForms SDK、Saleae の Automation API のようなものです。AI に任せるなら、**MCP に対応しているか**も見ます（[下で説明](#mcp-ai-が道具を直接使うための口)します）。sigrok-cli に対応した機材と OEP のプローブは、コマンドだけで取り込めます。
 - **使うパソコンで動くか**。CI では、画面のない Linux のことがよくあります。
 - **放っておいても止まらないか**。始めるときに本体のボタンを押す必要があるものや、確認の画面が出るものは、自動にできません。
 - **つないだままにできるか**。毎回線をつなぎ替えるのでは、自動になりません。安いものを、テストする基板ごとに 1 台つないでおくほうが、高いものを 1 台使い回すより役に立つこともあります。
@@ -162,8 +162,31 @@ quality: the rate is enough for every clock, no noise, no line stopped
 どの線が何のバスか、誰が答えなかったか、記録の速さが足りていたかが、文字で分かります。
 
 - **CI**: 「0x48 が答える」「UART が 115200 bps で、この文字が出る」といった期待を書いておき、取り込むたびに合否を出します。失敗したときの記録は残るので、そのときだけ画面で開きます。
-- **AI**: コマンドか MCP サーバーから、AI が取り込み、読み、次に何を調べるかを決められます。
+- **AI**: AI がコマンドで取り込み、コマンドか MCP（下で説明します）で読み、次に何を調べるかを決められます。
 - **人**: 初めて見る信号や、テストが落ちた理由を調べるときは、画面が早道です。
+
+### MCP: AI が道具を直接使うための口
+
+**MCP**（Model Context Protocol）は、AI のアプリと、外の道具をつなぐための共通の決まりです。MCP に対応した道具を登録しておくと、AI が自分でその道具を呼び出し、結果を受け取れます。人が画面を写して見せたり、結果を貼り付けたりする必要がありません。Claude Code や Claude Desktop など、多くの AI のアプリが対応しています。
+
+測る道具の側でも、対応が始まっています。
+
+| 道具 | MCP でできること |
+|---|---|
+| **WireSkein**（`wireskein mcp`） | 記録を読む。要約、バスの解読、中身を 1 件ずつ、時間の測定、テストの合否。アプリを開いていれば、画面の波形を見る、印を付けるなどの操作も |
+| **Saleae Logic 2** | 公式の MCP サーバーが、ソフトの設定から使える（ロジックアナライザーの機種） |
+| **WeAct Logic Analyzer V2 の付属ソフト**（U3LogicAnalyzer） | 取り込みと解析ができる MCP サーバーが付いていると紹介されている（このページでは試していません） |
+
+WireSkein の MCP は、**どの機材で取った記録でも読めます**。`.sr`、VCD、オシロスコープの CSV なども同じです。登録は 1 行です（Claude Code の場合）。
+
+```
+pip install wireskein
+claude mcp add wireskein -- wireskein mcp
+```
+
+後は、「この記録の I2C で、何が起きているか調べて」のように頼みます。AI は、まず要約を受け取り、必要な所だけをくわしく読みます。波形の画像ではなく、文字と数字で渡るので、読み違いが少なく、長い記録でも扱えます。
+
+**取り込みは、MCP のツールには入れていません**。実際の機材を動かすことなので、AI がコマンド（`wireskein capture`）を実行する形にしてあります。コマンドを実行してよいかは、AI のアプリの側で人が決められます。
 
 くわしくは、[上級者向けの手引き](https://github.com/open-embedded-probe/wireskein/blob/main/docs/guide-advanced.ja.md)（コマンドと CI）と、[AI エージェント向けのガイド](https://github.com/open-embedded-probe/wireskein/blob/main/docs/ai-guide.ja.md)にあります。
 
@@ -387,4 +410,4 @@ sigrok-cli は、たくさんの機材に対応した、コマンドで動く取
 
 ### 数字の出典
 
-[Kingst の製品一覧](http://www.qdkingst.com/en/products) ・ [Sipeed SLogic16U3](https://wiki.sipeed.com/hardware/en/logic_analyzer/slogic16u3/Introduction)（SLogic32U3 との比較の表も） ・ [Saleae の比較](https://saleae.com/compare-logic) ・ [Analog Discovery 3 の仕様書](https://studica.com/images/uploaded/Resources/Digilent/Analog_Discovery_3_specifications.pdf) ・ [PicoScope 2000](https://www.picotech.com/oscilloscope/2000/picoscope-2000-overview) ・ [RIGOL DHO900](https://www.rigol.com/intl/products/oscilloscope/DHO900.html) ・ [Saleae の API](https://docs.saleae.com/) ・ [WeAct Logic Analyzer V2 の紹介（CNX Software）](https://www.cnx-software.com/2026/11/12/weact-logic-analyzer-v2-a-10-usb-3-0-logic-analyzer-board-compatible-with-sigrok-pulseview/) ・ [OEP のプローブの取り込み](https://github.com/Open-Embedded-Probe/oep-probe-arduino/blob/main/docs/guide/capture.ja.md)
+[Kingst の製品一覧](http://www.qdkingst.com/en/products) ・ [Sipeed SLogic16U3](https://wiki.sipeed.com/hardware/en/logic_analyzer/slogic16u3/Introduction)（SLogic32U3 との比較の表も） ・ [Saleae の比較](https://saleae.com/compare-logic) ・ [Analog Discovery 3 の仕様書](https://studica.com/images/uploaded/Resources/Digilent/Analog_Discovery_3_specifications.pdf) ・ [PicoScope 2000](https://www.picotech.com/oscilloscope/2000/picoscope-2000-overview) ・ [RIGOL DHO900](https://www.rigol.com/intl/products/oscilloscope/DHO900.html) ・ [Saleae の API と MCP](https://docs.saleae.com/) ・ [WeAct Logic Analyzer V2 の紹介（CNX Software）](https://www.cnx-software.com/2026/11/12/weact-logic-analyzer-v2-a-10-usb-3-0-logic-analyzer-board-compatible-with-sigrok-pulseview/) ・ [U3LogicAnalyzer の紹介（Electronics-Lab）](https://www.electronics-lab.com/news/weact-studio-logicanalyzer-v2-is-a-200-mhz-16-channel-usb-3-0-logic-analyzer-debugger/) ・ [OEP のプローブの取り込み](https://github.com/Open-Embedded-Probe/oep-probe-arduino/blob/main/docs/guide/capture.ja.md)
