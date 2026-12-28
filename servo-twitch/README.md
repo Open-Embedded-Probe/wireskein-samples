@@ -50,7 +50,7 @@ An **interrupt** stops what the program is doing, at a set time for example, to 
 
 If the pulses are all of one length, the signal is not the cause.
 
-- **The supply drops**: a servo takes 0.5 A to 1 A or more as it starts to move. Taken from USB or from the 5 V of the microcontroller's board, that pulls the voltage down, and may even restart the microcontroller. Give the servo its own supply, with a capacitor of some 470 µF close to it.
+- **The supply drops**: a servo takes 0.5 A to 1 A or more as it starts to move. Taken from USB or from the 5 V of the microcontroller's board, that pulls the voltage down, and may even [restart the microcontroller](../brownout/). Give the servo its own supply, with a capacitor of some 470 µF close to it.
 - **The grounds are not joined**: with two supplies, always connect their grounds. Without that, the servo cannot tell what is high and what is low.
 - **The signal's wire is long**: it picks up noise from the servo's own current. Look at the voltage at the servo's end with an oscilloscope; [Which noise is it?](../noise/) shows how to tell one kind from another.
 

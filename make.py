@@ -986,6 +986,35 @@ def servo_twitch():
     return {"SERVO": driven(pulses, 113e-3, hz=rate), "LEDS": driven(lines, 113e-3, hz=rate)}, []
 
 
+# a board's text as its radio is switched on, and what an ESP32 says as its supply falls below 2.43 V and it starts again
+BEFORE = b"wifi: connecting...\r\n"
+FELL = b"\r\nBrownout detector was triggered\r\n\r\n"
+AGAIN = b"ets Jun  8 2016 00:22:57\r\n\r\nrst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)\r\n"
+
+
+def brownout():
+    """An ESP32's supply and its serial port: each time the radio sends, the supply falls by what the wires and the
+    regulator cannot give; the third time below 2.43 V, where the chip stops and starts again."""
+    rate, steps, t = RATE["brownout"], [(0, 1)], 0
+    bursts = [(2.6e-3, 0.35e-3, 2.80), (3.9e-3, 0.35e-3, 2.72), (5.2e-3, 1e-3, 1.9)]     # (when, how long, towards what)
+    fell = 5.2e-3 + 0.34e-3
+    for text, at in ((BEFORE, 0.3e-3), (FELL, fell + 0.1e-3), (AGAIN, fell + 4.4e-3)):
+        line, t = uart(text)
+        steps += [(at + when, v) for when, v in line[1:]]
+        t += at
+    n = round((t + 0.5e-3) * rate)
+    x, v, supply = np.arange(n) / rate, 3.28, np.empty(n)
+    to = np.full(n, 3.28)
+    for at, long, low in bursts:
+        to[(x >= at) & (x < min(at + long, fell if at < fell < at + long else 1))] = low
+    for i in range(n):
+        v += (to[i] - v) / rate / 0.35e-3                # (into the board's own capacitors)
+        supply[i] = v
+    # (its own output is as high as its supply)
+    tx = driven(steps, n / rate, top=1.0, hz=rate)[:n] * supply
+    return {"3V3": supply + np.random.default_rng(6).normal(0, 0.012, n), "TXD0": tx}, []
+
+
 SCREEN = 6e-3                        # what an oscilloscope's screen shows, in seconds
 SAVED = b"temp=25.5\r\nhumi=48.2\r\npres=1013\r\nlight=320\r\n"
 
@@ -1165,6 +1194,9 @@ SAMPLES["dimmer"] = (dimmer, {"picture": None, "zoom": ("95ms", "146ms")}, None,
     "ZERO": {"does": "dimmer", "mains_hz": 60}, "GATE": {"does": "dimmer"}, "LAMP": {"does": "voltage"}})
 SAMPLES["servo-twitch"] = (servo_twitch, {"picture": None, "zoom": ("81ms", "85.5ms")}, "rgb_led",
                            {"LEDS": [("203008" * 40)] * 5})
+SAMPLES["brownout"] = (brownout, {"picture": None, "zoom": ("2.2ms", "8ms")}, "uart", [
+    "wifi: connecting...", "", "Brownout detector was triggered", "", "ets Jun  8 2016 00:22:57", "",
+    "rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)"])
 SAMPLES["signal"] = (signal, {"picture": ("5us", "55us"), "zoom": ("28us", "42us")}, None, {
     x: {"does": "clock"} for x in ("OUTPUT", "PULLUP 4.7k", "PULLUP 47k")})
 SAMPLES["floating"] = (floating, {"floating": ("205ms", "380ms")}, None, {"PIN": {"does": "moves"}})
@@ -1184,7 +1216,7 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
+RATE = {"spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
 # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 RANGE = {"spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),
