@@ -917,6 +917,22 @@ def signal():
             **{f"PULLUP {r}k": volts(steps, end, r * 1e3 * wire, low=0.02) for r in (4.7, 47)}}, []
 
 
+def too_strong():
+    """One part that pulls a line low, twice with each pull-up, smaller and smaller. It pulls as an I2C part must at the
+    least (3 mA at 0.4 V: some 130 ohm), and with the pull-up that divides the supply: the low rises."""
+    half, wire, pulls = 10e-6, 70e-12, 130
+    v, marks, now, n = [], [], VDD, round(half * HZ)
+    for ohm, name in ((4700, "4.7k"), (1000, "1k"), (470, "470"), (220, "220"), (100, "100")):
+        marks.append((len(v), None, name, "SDA"))
+        for level in (1, 0, 1, 0):
+            to = VDD if level else VDD * pulls / (pulls + ohm)
+            by = ohm if level else pulls * ohm / (pulls + ohm)
+            for _ in range(n):
+                now += (to - now) * (1 - np.exp(-1 / HZ / (by * wire)))
+                v.append(now)
+    return {"SDA": np.array(v + [VDD] * n)}, marks
+
+
 def crossing():
     """Eight pulses of a clock at the far end of a long wire, with no resistor and with one that suits it: without, the
     swing after each edge is so wide that it crosses the threshold and comes back."""
@@ -1038,7 +1054,8 @@ SAMPLES["signal"] = (signal, {"picture": ("5us", "55us"), "zoom": ("28us", "42us
 SAMPLES["floating"] = (floating, {"floating": ("205ms", "380ms")}, None, {"PIN": {"does": "moves"}})
 SAMPLES["crossing"] = (crossing, {"crossing": ("1.7us", "5.3us"), "crossing-zoom": ("1.9us", "2.7us")}, None, {
     "NO RESISTOR": {"does": "moves", "changes": 48}, "WITH 33 OHM": {"does": "clock"}})
-DIR = {"floating": "signal", "crossing": "signal"}         # more recordings of a page
+SAMPLES["too-strong"] = (too_strong, {"too-strong": None}, None, {"SDA": {"does": "clock"}})
+DIR = {"floating": "signal", "crossing": "signal", "too-strong": "signal"}         # more recordings of a page
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),

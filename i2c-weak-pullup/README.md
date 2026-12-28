@@ -20,4 +20,4 @@ The same exchange as [a normal read](../i2c-clean/), with 47 kΩ pull-ups where 
 - Only the microcontroller's internal pull-ups are on (often 20 to 50 kΩ). Add resistors: 4.7 kΩ to 3.3 V is a usual start, 2.2 kΩ for 400 kHz or long wires. What each resistor is good for, and what it costs in current: [choosing a pull-up resistor](../signal/README.md#choosing-a-pull-up-resistor-i2c).
 - Too much wire or too many devices: each adds capacitance, and the rise takes longer in proportion.
 - No time to change the circuit? Lower the clock.
-- Do not go too small either: the devices must be able to pull the line low (3 mA at least; about 1 kΩ is the limit at 3.3 V).
+- Do not go too small either: the devices must be able to pull the line low (3 mA at least; about 1 kΩ is the limit at 3.3 V). What happens below that: [too small](../signal/README.md#too-small-the-low-does-not-get-low).

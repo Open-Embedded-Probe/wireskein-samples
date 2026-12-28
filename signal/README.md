@@ -122,10 +122,30 @@ Reckon with 50 pF for one or two parts on a board or on short wires, and 100 pF 
 
 - **The internal pull-ups are often not enough.** A microcontroller's own are tens of kilohms (about 45 kΩ in an ESP32, some 20 to 80 kΩ in others). That is fine for a button or against floating, but too much for I2C. At 100 kHz on short wires it may seem to work, with no margin, and it fails with a faster clock or one more part. Add resistors outside.
 - **When in doubt, take 4.7 kΩ**, or start from 2.2 kΩ for 400 kHz. Looking at the rise on the waveform settles it.
-- **About 1 kΩ is the lower limit** at 3.3 V. Ordinary I2C parts are only guaranteed to pull 3 mA, so with less resistance the low does not get low enough.
+- **About 1 kΩ is the lower limit** at 3.3 V. Ordinary I2C parts are only guaranteed to pull 3 mA, so with less resistance [the low does not get low enough](#too-small-the-low-does-not-get-low).
 - **Resistors on modules are in parallel.** Many sensor modules carry pull-ups of their own. Three with 4.7 kΩ each make about 1.6 kΩ. If you connect many, remove some so that the total does not get too small.
 
 - The sample: [I2C: the pull-up is too weak](../i2c-weak-pullup/) (47 kΩ: it just works at 100 kHz, and not at 400 kHz).
+
+### Too small: the low does not get low
+
+[![The smaller the pull-up, the higher the low](too-strong.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/too-strong.wireskein)
+
+[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/too-strong.wireskein) ・ [too-strong.wireskein](too-strong.wireskein) ・ [SVG](too-strong.svg)
+
+The same part pulls the line low in the same way each time. Only the pull-up gets smaller from left to right. The transistor that pulls low has a resistance of its own (about 130 Ω here, a weak I2C part that is guaranteed for 3 mA and no more). The pull-up and this resistance divide the 3.3 V, so **the smaller the pull-up, the further the low rises above 0 V**.
+
+| Pull-up | Voltage of the low | Current while low | Result |
+|---|---|---|---|
+| 4.7 kΩ | 0.09 V | 0.7 mA | Fine |
+| 1 kΩ | 0.38 V | 2.9 mA | Just under the standard's limit (0.4 V) |
+| 470 Ω | 0.72 V | 5.5 mA | Outside the standard. It may be read, but with no margin for noise |
+| 220 Ω | 1.2 V | 9.4 mA | Above what an I2C input must read as low (30 % of the supply, about 1.0 V) |
+| 100 Ω | 1.9 V | 14 mA | No longer looks low. It is gone from the digital line in the picture too |
+
+- **A clean digital line proves nothing here.** At 220 Ω the picture still shows a low, because WireSkein chose a higher threshold to suit this waveform. A real part may not read it as low. Look at the voltage of the low, with an oscilloscope for instance.
+- **It tends to happen with many modules on one bus.** Each pull-up is right by itself, but in parallel they get too small.
+- A small pull-up is not the only cause of a high low. When two outputs fight over a line, the low stops halfway too: [UART: TX wired to TX](../uart-tx-tx/).
 
 ## Noise from the surroundings
 
@@ -158,4 +178,4 @@ Take care when you measure, too. There is so little charge that touching the wir
 
 If you see thin lines or odd shapes in a waveform, [Which noise is it?](../noise/) finds the cause from the shape.
 
-The three recordings on this page are **synthetic**, worked out from the circuit.
+The four recordings on this page are **synthetic**, worked out from the circuit.
