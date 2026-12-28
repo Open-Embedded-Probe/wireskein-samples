@@ -40,6 +40,8 @@ Thin lines or odd shapes on the wave, or a clean one that does not get through, 
 | One sensor reads fine; with a second one of the same kind the values are wrong, or reading fails | [I2C: two of the same sensor, and the values are wrong](i2c-same-address/) | [<img src="i2c-same-address/picture.svg" width="360" alt="">](i2c-same-address/) |
 | Every call fails after the microcontroller was reset; SDA stays low | [I2C: SDA stays low and the bus is stuck](i2c-stuck/) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/) |
 | A read times out; SCL is low for a long time (a working bus) | [I2C: the chip holds the clock](i2c-stretch/) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/) |
+| An EEPROM gives 255 straight after a write; read later, it is right | [EEPROM: read straight after a write, it gives 255](eeprom-busy/) | [<img src="eeprom-busy/picture.svg" width="360" alt="">](eeprom-busy/) |
+| A long text written to an EEPROM is wrong from some byte on, and another place has changed | [EEPROM: a long text is wrong from some byte on](eeprom-page/) | [<img src="eeprom-page/picture.svg" width="360" alt="">](eeprom-page/) |
 | A clock display with CLK and DIO pins is not found by an I2C scan | [TM1637: a display that only looks like I2C](tm1637/) | [<img src="tm1637/picture.svg" width="360" alt="">](tm1637/) |
 | (normal: a character display with an I2C board) | [I2C: writing on a character display](i2c-lcd/) | [<img src="i2c-lcd/picture.svg" width="360" alt="">](i2c-lcd/) |
 | (normal: a clock, a sensor and an OLED display on one bus) | [I2C: a clock, a sensor and a small OLED display on one bus](i2c-parts/) | [<img src="i2c-parts/picture.svg" width="360" alt="">](i2c-parts/) |
@@ -61,6 +63,7 @@ Thin lines or odd shapes on the wave, or a clean one that does not get through, 
 | A 0x00 nobody sent now and then, with a framing error | [UART: a stray 0x00 when the other board starts again](uart-break/) | [<img src="uart-break/picture.svg" width="360" alt="">](uart-break/) |
 | No answer to a request, though every byte sent is right (RS-485) | [RS-485: the last byte is cut off](rs485-early/) | [<img src="rs485-early/picture.svg" width="360" alt="">](rs485-early/) |
 | The device answers with an error, or with the value of something else | [Modbus: the register's number is one off](modbus-address/) | [<img src="modbus-address/picture.svg" width="360" alt="">](modbus-address/) |
+| A GPS module gives latitude and longitude 0, and the position never comes | [GPS: the position never comes](gps-no-fix/) | [<img src="gps-no-fix/picture.svg" width="360" alt="">](gps-no-fix/) |
 
 ## SPI
 

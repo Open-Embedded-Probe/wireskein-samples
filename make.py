@@ -9,6 +9,7 @@ goes wrong goes wrong for its real reason.
 
 Real (REAL): a part cut out of a recording of real hardware, kept as it is: only its pictures are made again.
 """
+import functools
 import json
 import os
 import subprocess
@@ -279,6 +280,25 @@ SAID = ["temp=25.5", "humi=48.2"]
 
 def uart_clean():
     return {"TX": driven(*uart(TEXT, gap=12))}, []
+
+
+def sentences(*said):
+    """A GPS module's sentences (NMEA 0183), each with its checksum."""
+    return "".join(f"${x}*{functools.reduce(lambda a, c: a ^ ord(c), x, 0):02X}\r\n" for x in said).encode()
+
+
+# a position in the sea off Tokyo; nobody's home
+GPS_NONE = ["GNGGA,031530.00,,,,,0,00,99.99,,,,,,", "GPGSV,1,1,02,05,,,18,13,,,21", "GNRMC,031530.00,V,,,,,,,281226,,,N"]
+GPS_FOUND = ["GNGGA,031630.00,3530.0000,N,13950.0000,E,1,08,1.01,3.2,M,36.7,M,,",
+             "GPGSV,2,1,08,05,41,055,38,13,63,310,42,15,28,190,35,18,12,040,29",
+             "GPGSV,2,2,08,20,35,275,37,24,71,120,44,28,18,320,31,30,09,230,27",
+             "GNRMC,031630.00,A,3530.0000,N,13950.0000,E,0.02,,281226,,,A"]
+
+
+def gps(said):
+    hz = RATE["gps-no-fix"]
+    steps, end = uart(sentences(*said), 9600)
+    return {"GPS TX": driven(steps, end + 60e-3, hz=hz)}, []         # (then nothing until the next second)
 
 
 def uart_baud():
@@ -974,6 +994,83 @@ def button_bounce():
     return {"BUTTON": volts(steps, t, 1e-6, HZ=RATE["button-bounce"])}, []
 
 
+def eeprom(name, does):
+    """A 24C32 (0x57, 32 bytes a page) written and read back at 100 kHz: while it writes, 3.6 ms after the stop, it
+    does not answer its address. `does(write, read, wait, asked)`: `write(place, data)`, `read(place, bytes)` (None: it
+    does not answer), `wait(seconds)` and `asked(seconds)`; a write waits for nothing itself."""
+    b, at = I2C(), 0x57
+
+    def called(byte, ack=True):
+        b.start()
+        b.byte(byte, nak=not ack)
+
+    def write(place, data):
+        called(at << 1)
+        for x in (place >> 8, place & 0xFF, *data):
+            b.byte(x)
+        b.stop()
+
+    def read(place, data):
+        if data is None:                             # (the place, then the bytes: refused both times)
+            for x in (at << 1, at << 1 | 1):
+                called(x, ack=False)
+                b.stop()
+            return
+        write(place, b"")
+        called(at << 1 | 1)
+        for k, x in enumerate(data):
+            b.byte(x, nak=k == len(data) - 1)
+        b.stop()
+
+    def asked(until):
+        """Asked every half millisecond whether it is done, for `until` seconds; it is the last time."""
+        end = b.t + until
+        while b.t < end:
+            b.t += 0.4e-3
+            called(at << 1, ack=b.t >= end)
+            b.stop()
+
+    def wait(s):
+        b.t += s
+
+    does(write, read, wait, asked)
+    b.t += 0.3e-3
+    hz = RATE[name]
+    return {k: volts(x, b.t, 0.33e-6, HZ=hz) for k, x in (("SCL", b.scl), ("SDA", b.sda))}, []
+
+
+KEPT, SETTINGS = b"level=42", b"ssid=home;pass=secret;"
+
+
+def eeprom_busy(write, read, wait, asked):
+    write(0x0010, KEPT)
+    wait(0.1e-3)
+    read(0x0010, None)
+    wait(8e-3)
+    read(0x0010, KEPT)
+
+
+def eeprom_waited(write, read, wait, asked):
+    write(0x0010, KEPT)
+    asked(3.6e-3)
+    read(0x0010, KEPT)
+
+
+def eeprom_page(write, read, wait, asked):
+    """The writing goes on to the end of the page, then from the page's start; the next page was never written."""
+    write(0x0018, SETTINGS)
+    wait(5e-3)
+    read(0x0018, SETTINGS[:8] + b"\xff" * 14)
+
+
+def eeprom_paged(write, read, wait, asked):
+    write(0x0018, SETTINGS[:8])
+    wait(5e-3)
+    write(0x0020, SETTINGS[8:])
+    wait(5e-3)
+    read(0x0018, SETTINGS)
+
+
 def button_floating(pulled):
     """A push button to ground, pressed once for 100 ms. With no pull-up nobody holds the pin while it is not pressed:
     the mains' field moves it; `pulled`: with the pin's own pull-up of 45 kOhm, which leaves a little of it."""
@@ -1339,6 +1436,8 @@ def said(protocol, r):
     if protocol == "uart":
         if "modbus_rtu" in r:
             return [m["text"] for m in r["modbus_rtu"]]
+        if "nmea" in r:                              # (its checksum right)
+            return [f"${m['sentence']}" for m in r["nmea"]]
         return r["lines"] if "lines" in r else r["bytes"]["hex"]
     if protocol == "rgb_led":
         return [x["data"] for x in r["frames"]]
@@ -1488,8 +1587,22 @@ SAMPLES["fast-enough"] = (lambda: sampled("fast-enough"), {"fast-enough": ("10us
 SAMPLES["just-enough"] = (lambda: sampled("just-enough"), {"just-enough": ("10us", "25us")}, "spi", READ)
 SAMPLES["i2c-scan"] = (i2c_scan, {"picture": None, "zoom": ("6.68ms", "7.08ms")}, "i2c", [
     ("write", a, "") for a in range(0x08, 0x78)])
+for _name, _does, _want in (
+        ("eeprom-busy", eeprom_busy, ["busy writing, asked 2 times", "read at 0x0010: 6c 65 76 65 6c 3d 34 32"]),
+        ("eeprom-waited", eeprom_waited, ["read at 0x0010: 6c 65 76 65 6c 3d 34 32"]),
+        ("eeprom-page", eeprom_page, [
+            "write at 0x0018: 73 73 69 64 3d 68 6f 6d ... (22 bytes), 14 past the end of its page of 32 bytes: they go "
+            "to 0x0000", "read at 0x0018: 73 73 69 64 3d 68 6f 6d ... (22 bytes)"]),
+        ("eeprom-paged", eeprom_paged, [
+            "write at 0x0018: 73 73 69 64 3d 68 6f 6d", "write at 0x0020: 65 3b 70 61 73 73 3d 73 ... (14 bytes)",
+            "read at 0x0018: 73 73 69 64 3d 68 6f 6d ... (22 bytes)"])):
+    SAMPLES[_name] = (lambda n=_name, d=_does: eeprom(n, d),
+                      {"picture" if _name in ("eeprom-busy", "eeprom-page") else _name: None}, "i2c", _want)
+SAMPLES["gps-no-fix"] = (lambda: gps(GPS_NONE), {"picture": None}, "uart", [f"${x}" for x in GPS_NONE])
+SAMPLES["gps-found"] = (lambda: gps(GPS_FOUND), {"gps-found": None}, "uart", [f"${x}" for x in GPS_FOUND])
+EEPROMS = ("eeprom-busy", "eeprom-waited", "eeprom-page", "eeprom-paged")
 # more recordings of a page
-DIR = {"button-pulled": "button-floating", "stepper-good": "stepper-dir", "fast-enough": "slow-sampling", "just-enough": "slow-sampling", "one-sensor": "i2c-same-address", "spi-shared-good": "spi-shared-miso", "rs485-answered": "rs485-early", "ds18b20-none": "ds18b20", "sd-answers": "sd-no-answer"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
+DIR = {"gps-found": "gps-no-fix", "eeprom-waited": "eeprom-busy", "eeprom-paged": "eeprom-page", "button-pulled": "button-floating", "stepper-good": "stepper-dir", "fast-enough": "slow-sampling", "just-enough": "slow-sampling", "one-sensor": "i2c-same-address", "spi-shared-good": "spi-shared-miso", "rs485-answered": "rs485-early", "ds18b20-none": "ds18b20", "sd-answers": "sd-no-answer"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -1498,7 +1611,7 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"button-floating": 100_000, "button-pulled": 100_000, "stepper-dir": 20_000_000, "stepper-good": 20_000_000, "slow-sampling": 5_000_000, "just-enough": 10_000_000, "fast-enough": 50_000_000, "uart-boot": 5_000_000, "rs485-early": 1_000_000, "rs485-answered": 1_000_000, "spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
+RATE = {"gps-no-fix": 500_000, "gps-found": 500_000, **dict.fromkeys(EEPROMS, 5_000_000), "button-floating": 100_000, "button-pulled": 100_000, "stepper-dir": 20_000_000, "stepper-good": 20_000_000, "slow-sampling": 5_000_000, "just-enough": 10_000_000, "fast-enough": 50_000_000, "uart-boot": 5_000_000, "rs485-early": 1_000_000, "rs485-answered": 1_000_000, "spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
 # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 RANGE = {"spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),
@@ -1563,7 +1676,7 @@ def check(name, f, protocol, want, verdicts):
         got = {c["roles"].get("cs") or c["roles"].get("data"): said(protocol, c["result"]) for c in claims}
     elif name == "i2c-switch":
         got = behind(f)
-    elif name in ("i2c-lcd", "i2c-parts"):
+    elif name in ("i2c-lcd", "i2c-parts", *EEPROMS):
         got = [x for x in shown(f) if x in want]
     else:
         got = said(protocol, claims[0]["result"]) if claims else None
