@@ -85,14 +85,14 @@
 | 起動のときだけ文字が化ける。その後は正しい（ESP8266） | [UART: 起動のときだけ文字が化ける](uart-boot/README.ja.md) | [<img src="uart-boot/picture.svg" width="360" alt="">](uart-boot/README.ja.md) |
 | 送っていない 0x00 がときどき届く。フレーミングエラーが 1 つ出る | [UART: 相手の再起動で 0x00 が届く](uart-break/README.ja.md) | [<img src="uart-break/picture.svg" width="360" alt="">](uart-break/README.ja.md) |
 | 要求を送っても答えがない。送ったバイトは全部正しい（RS-485） | [RS-485: 送信の最後の 1 バイトが欠ける](rs485-early/README.ja.md) | [<img src="rs485-early/picture.svg" width="360" alt="">](rs485-early/README.ja.md) |
-| 機器がエラーを返す。または、別の項目の値が返る | [Modbus: レジスタの番号が 1 つずれている](modbus-address/README.ja.md) | [<img src="modbus-address/picture.svg" width="360" alt="">](modbus-address/README.ja.md) |
+| 機器がエラーを返す。または、別の項目の値が返る | [Modbus: レジスターの番号が 1 つずれている](modbus-address/README.ja.md) | [<img src="modbus-address/picture.svg" width="360" alt="">](modbus-address/README.ja.md) |
 | GPS モジュールの緯度と経度が 0 のまま。いつまでも位置が出ない | [GPS: いつまでも位置が出ない](gps-no-fix/README.ja.md) | [<img src="gps-no-fix/picture.svg" width="360" alt="">](gps-no-fix/README.ja.md) |
 
 ## SPI
 
 | 症状 | サンプル | |
 |---|---|---|
-| （正常な見本） | [SPI: フラッシュメモリの読み書き](spi-clean/README.ja.md) | [<img src="spi-clean/picture.svg" width="360" alt="">](spi-clean/README.ja.md) |
+| （正常な見本） | [SPI: フラッシュメモリーの読み書き](spi-clean/README.ja.md) | [<img src="spi-clean/picture.svg" width="360" alt="">](spi-clean/README.ja.md) |
 | 部品が答えない。または答えが 1 ビットずれている | [SPI: モードが違う](spi-mode/README.ja.md) | [<img src="spi-mode/picture.svg" width="360" alt="">](spi-mode/README.ja.md) |
 | 送ったバイトは全部正しいのに、部品が答えない | [SPI: 1 バイトごとに CS を戻している](spi-cs/README.ja.md) | [<img src="spi-cs/picture.svg" width="360" alt="">](spi-cs/README.ja.md) |
 | 部品が答えない。クロックを遅くしても同じ。配線が長い | [SPI: 長い配線でクロックが振動している](spi-ringing/README.ja.md) | [<img src="spi-ringing/picture.svg" width="360" alt="">](spi-ringing/README.ja.md) |

@@ -52,7 +52,7 @@ Aim for **5 points a bit or more**. With 10 you are safe.
 | UART, 9600 bps | 104 µs | 20 µs or less | 300 or more |
 | UART, 115200 bps | 8.7 µs | 1.7 µs or less | 3,500 or more |
 | I2C, 100 kHz | 10 µs | 2 µs or less | 3,000 or more |
-| I2C, 400 kHz | 2.5 µs | 0.5 µs or less | 12,000 or more |
+| I2C, 400 kHz (its high is short, so finer) | 2.5 µs | 0.25 µs or less | 24,000 or more |
 | SPI, 1 MHz | 1 µs | 0.2 µs or less | 30,000 or more |
 
 Where there are too few, do one of these.

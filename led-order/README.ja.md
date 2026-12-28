@@ -1,10 +1,10 @@
 # RGB LED: 赤と緑が入れ替わる
 
-[サンプル一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md)
 
 [![RGB LED: 赤と緑が入れ替わる](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/led-order/led-order.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/led-order/led-order.wireskein) ・ [led-order.wireskein](led-order.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/led-order/led-order.wireskein) ・ [led-order.wireskein](led-order.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 テープ状の RGB LED（WS2812B、NeoPixel など）が光りはするものの、赤のつもりが緑に、緑のつもりが赤に光ります。青と白は合っています。プログラムは、4 個の LED に赤・緑・青・暗い白を送っています。
 

@@ -1,6 +1,6 @@
 # TM1637: I2C に似ているだけの表示器
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [I2C のしくみ](../i2c-clean/README.ja.md#はじめに-i2c-のしくみ)
 
 [![TM1637: I2C に似ているだけの表示器](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/tm1637/tm1637.wireskein)
 

@@ -6,14 +6,14 @@
 
 [**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-clean/uart-clean.wireskein) ・ [uart-clean.wireskein](uart-clean.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
-A board prints two lines of text at 115200 baud, 8 data bits, no parity, one stop bit (8N1). Compare the other UART samples with this one: they are the same text with one thing wrong.
+A board prints two lines of text at 115200 baud, 8 data bits, no parity, one stop bit (8N1). Most of the other UART samples are this same text with one thing wrong, so compare them with this one.
 
 ## First: how a UART works
 
 A UART sends one character after another, **in one direction over one wire**. It is often just called "serial".
 
 - The pin that sends is **TX**, the pin that receives is **RX**. TX goes to the other side's RX. To talk both ways, there is a second wire in the other direction. **The grounds of both sides must be connected too.**
-- **There is no clock wire.** Instead, both sides agree on how long a bit lasts. The number of bits in a second is the **baud rate**; 115200 and 9600 are common.
+- **There is no clock wire.** Instead, both sides agree on how long a bit lasts. The number of bits in a second is the **baud rate**; 115200 and 9600 are common. It is written as "baud" or as "bps"; on a UART the number is the same.
 - The receiver starts to count time when the line falls, and reads each bit in its middle. If the two sides are set differently, it reads the wrong thing.
 - `8N1` means 8 data bits, no parity (N) and 1 stop bit. A **parity** is one more bit, sent to find mistakes.
 

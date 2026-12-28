@@ -6,7 +6,7 @@
 
 [**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-clean/spi-clean.wireskein) ・ [spi-clean.wireskein](spi-clean.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
-A flash chip on SPI at 1 MHz, mode 0. The master asks for the chip's identity (`9F`), allows writing (`06`), writes 16 bytes (`02`), and reads them back (`03`). Compare the other SPI samples with this one: the same master and the same chip, with one thing wrong.
+A flash chip on SPI at 1 MHz, mode 0. The master asks for the chip's identity (`9F`), allows writing (`06`), writes 16 bytes (`02`), and reads them back (`03`). Most of the other SPI samples are this same master and chip with one thing wrong, so compare them with this one.
 
 ## First: how SPI works
 

@@ -1,10 +1,10 @@
 # HX711: 重さの値がときどき飛ぶ
 
-[サンプル一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md)
 
 [![HX711: 重さの値がときどき飛ぶ](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/hx711-jumps/hx711-jumps.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/hx711-jumps/hx711-jumps.wireskein) ・ [hx711-jumps.wireskein](hx711-jumps.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/hx711-jumps/hx711-jumps.wireskein) ・ [hx711-jumps.wireskein](hx711-jumps.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 ロードセルと HX711 で作ったはかりです。ロードセルは、重さでわずかに変わる電圧を出す部品で、HX711 は、それを数字に変える IC です。マイコンは SCK にパルスを送り、DT から 1 ビットずつ数字を受け取ります。
 
@@ -39,4 +39,4 @@
 
 ## 自分の線でつかまえるには
 
-値が飛ぶのは、何十回かに 1 回です。1 回分だけを取っても、たいてい正常な回が写ります。 [ときどきしか起きない失敗をつかまえる](../rare-fault/README.ja.md)で、長く取る方法と、トリガーで待つ方法を説明しています。
+値が飛ぶのは、何十回かに 1 回です。1 回分だけを取っても、たいてい正常な回が写ります。[ときどきしか起きない失敗をつかまえる](../rare-fault/README.ja.md)で、長く取る方法と、トリガーで待つ方法を説明しています。

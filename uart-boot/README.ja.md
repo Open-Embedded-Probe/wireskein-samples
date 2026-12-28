@@ -4,7 +4,7 @@
 
 [![UART: 起動のときだけ文字が化ける](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-boot/uart-boot.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-boot/uart-boot.wireskein) ・ [uart-boot.wireskein](uart-boot.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-boot/uart-boot.wireskein) ・ [uart-boot.wireskein](uart-boot.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 ESP8266 の基板（D1 mini、NodeMCU など）をリセットすると、シリアルモニターの最初に意味のない文字が出ます。その後は普通に読めます。
 

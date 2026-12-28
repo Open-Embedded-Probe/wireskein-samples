@@ -4,9 +4,9 @@
 
 [![UART: 立ち上がりが遅い](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-slow-rise/uart-slow-rise.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-slow-rise/uart-slow-rise.wireskein) ・ [uart-slow-rise.wireskein](uart-slow-rise.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-slow-rise/uart-slow-rise.wireskein) ・ [uart-slow-rise.wireskein](uart-slow-rise.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
-[正常な線](../uart-clean/README.ja.md)と同じテキストを、Low に引くだけの出力（フォトカプラや、簡単なレベル変換回路の出力）で送っています。フォトカプラは、信号を光で渡して、電気的に切り離す部品です。High に戻すのは抵抗です。ここでは 47 kΩ で、配線と入力の容量が 80 pF あります。速度は両方とも 115200 で、ずれはありません。
+[正常な線](../uart-clean/README.ja.md)と同じテキストを、Low に引くだけの出力（フォトカプラーや、簡単なレベル変換回路の出力）で送っています。フォトカプラーは、信号を光で渡して、電気的に切り離す部品です。High に戻すのは抵抗です。ここでは 47 kΩ で、配線と入力の容量が 80 pF あります。速度は両方とも 115200 で、ずれはありません。
 
 受け手が High と読むのに要る電圧（[しきい値](../signal/README.ja.md#しきい値-電圧を-high-と-low-に読み分ける)）は、部品によって違います。この同じ線を、ビットの真ん中で読む 2 つの受け手につなぐと、こうなります。
 
@@ -27,6 +27,6 @@
 
 ## よくある原因と対策
 
-- プルアップ抵抗が大きすぎるか、マイコンの内蔵プルアップ（20〜50 kΩ）しかない。1〜4.7 kΩ にします。ただし、フォトカプラが Low に引ける範囲にします。
-- フォトカプラ自体が遅い。PC817 のような汎用品は、戻るのに何 µs もかかり、抵抗が大きいほど遅くなります。6N137 のような高速品にするか、速度を下げます。
+- プルアップ抵抗が大きすぎるか、マイコンの内蔵プルアップ（20〜50 kΩ）しかない。1〜4.7 kΩ にします。ただし、フォトカプラーが Low に引ける範囲にします。
+- フォトカプラー自体が遅い。PC817 のような汎用品は、戻るのに何 µs もかかり、抵抗が大きいほど遅くなります。6N137 のような高速品にするか、速度を下げます。
 - 速度を下げるのが、いちばん早い対策です。立ち上がりの時間は同じで、1 ビットが長くなるためです。9600 なら、同じ線でも遅れは 1 ビットの 3 % ほどです。

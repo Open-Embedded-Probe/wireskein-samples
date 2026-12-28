@@ -1,6 +1,6 @@
 # TM1637: a display that only looks like I2C
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How I2C works](../i2c-clean/#first-how-i2c-works)
 
 [![TM1637: a display that only looks like I2C](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/tm1637/tm1637.wireskein)
 

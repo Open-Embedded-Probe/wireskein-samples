@@ -6,7 +6,7 @@
 
 [**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-clean/i2c-clean.wireskein) ・ [i2c-clean.wireskein](i2c-clean.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
-An LM75 temperature sensor (address 0x48) is asked for its temperature at 100 kHz. Compare the other I2C samples with this one: they are the same exchange with one thing wrong.
+An LM75 temperature sensor (address 0x48) is asked for its temperature at 100 kHz. Most of the other I2C samples are this same exchange with one thing wrong, so compare them with this one.
 
 ## First: how I2C works
 

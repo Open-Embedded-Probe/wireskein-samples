@@ -4,7 +4,7 @@
 
 [![押しボタン: 押していないのに、押されたことになる](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/button-floating/button-floating.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/button-floating/button-floating.wireskein) ・ [button-floating.wireskein](button-floating.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/button-floating/button-floating.wireskein) ・ [button-floating.wireskein](button-floating.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 押しボタンを 1 つつなぎました。押すと反応しますが、**触っていないのに、何度も押されたことになります**。手を近づけると増えることもあります。ボタンを替えても同じです。
 

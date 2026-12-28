@@ -4,7 +4,7 @@
 
 [![RGB LED: 3.3 V の信号を 5 V のテープに入れている](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/led-level/led-level.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/led-level/led-level.wireskein) ・ [led-level.wireskein](led-level.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/led-level/led-level.wireskein) ・ [led-level.wireskein](led-level.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 5 V で動かしているテープ状の RGB LED（WS2812B、NeoPixel など）がちらつきます。ときどきどれかの LED が違う色になり、場所は決まっていません。プログラムは、3.3 V のピンから、5 個の LED に同じオレンジ色を送っています。
 

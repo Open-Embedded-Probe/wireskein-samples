@@ -4,7 +4,7 @@
 
 [![RGB LED: 送信が途中で途切れる](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/led-pause/led-pause.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/led-pause/led-pause.wireskein) ・ [led-pause.wireskein](led-pause.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/led-pause/led-pause.wireskein) ・ [led-pause.wireskein](led-pause.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 4 個の RGB LED（WS2812B、NeoPixel など）に、赤・緑・青・暗い白を繰り返し送っています。色の指定は毎回同じなのに、1 個目がときどき青く、2 個目が白く、一瞬だけ光ります。3 個目と 4 個目は正常です。
 
@@ -29,11 +29,11 @@
 ## よくある原因と対策
 
 - **割り込み**。1 ビットずつプログラムで送っている間に、Wi-Fi、タイマー、シリアルの処理が入ります。送信は DMA か、専用の回路（ESP32 の RMT、RP2040 の PIO など）に任せます。
-- RMT でも、送るデータを割り込みで少しずつ補充する方式では、補充が遅れると途切れます。DMA を使うか、バッファを大きくします。
+- RMT でも、送るデータを割り込みで少しずつ補充する方式では、補充が遅れると途切れます。DMA を使うか、バッファーを大きくします。
 - 送信の間だけ割り込みを止める方法もあります。1 個で 30 µs なので、300 個なら 9 ms 止まります。その間、受信の取りこぼしや時計の遅れが起き、[サーボがピクッと動く](../servo-twitch/README.ja.md)こともあります。
 - どれだけ休むと「終わり」と見なすかは、LED の種類で違います。古い WS2812B のデータシートは 50 µs 以上ですが、10 µs ほどで見なすものもあります。新しいものは 280 µs 以上です。**テープを替えたら直った、または、おかしくなった**のは、このためかもしれません。
 - 色がおかしい LED の場所が決まっておらず、線に途切れもない: 電圧が原因です。[3.3 V の信号を 5 V のテープに入れている](../led-level/README.ja.md)を見てください。
 
 ## 自分の線でつかまえるには
 
-ちらつきは、いつ出るかわかりません。 [ときどきしか起きない失敗をつかまえる](../rare-fault/README.ja.md)で、長く取る方法と、トリガーで待つ方法を説明しています。
+ちらつきは、いつ出るかわかりません。[ときどきしか起きない失敗をつかまえる](../rare-fault/README.ja.md)で、長く取る方法と、トリガーで待つ方法を説明しています。

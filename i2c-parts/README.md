@@ -20,9 +20,9 @@ Three common parts share the two wires: a clock (DS3231), a temperature and humi
 
 ## When something is wrong
 
-- **The time is `2000-01-01`, or starts again at each power up.** The clock's battery is empty or missing.
+- **The time is `2000-01-01`, or starts again at each power up.** The clock's battery is empty or missing ([the clock goes back to 2000](../rtc-lost/)).
 - **The hour or the minute is a little too large** (`21` for 15 o'clock). The program does not turn the clock's decimal digits into a number.
-- **The sensor is asked and does not answer.** If it is asked within the gap, wait longer. If it never answers, look at its address: the SHT4x is made with `0x44`, `0x45` and `0x46`.
-- **The display stays dark, though it answers.** See whether `charge pump on` and `display on` are among the commands.
+- **The sensor is asked and does not answer.** If it is asked within the gap, wait longer. If it never answers ([nobody answers the address](../i2c-nak/)), look at its address: the SHT4x is made with `0x44`, `0x45` and `0x46`.
+- **The display stays dark, though it answers.** See whether `charge pump on` and `display on` are among the commands. WireSkein marks a display that is never turned on ([other parts that are dark until turned on](../max7219-dark/#other-parts-that-are-dark-until-turned-on)).
 - **The picture is two dots to the side, with a strip of noise at the edge.** The display is an SH1106 (common at 1.3 inch), not an SSD1306. Choose it in the library.
 - **A part is not named here.** WireSkein names a part by what it answers: its identity, a check, or a time. An address alone could be many parts.

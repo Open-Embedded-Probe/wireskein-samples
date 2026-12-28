@@ -6,7 +6,7 @@
 
 [**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/distance/distance.wireskein) ・ [distance.wireskein](distance.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
-A distance sensor of the HC-SR04 kind, asked four times. Three times it says 24.0, 31.5 and 47.2 cm, but the third time about 650 cm. This is what it looks like when no sound comes back.
+A distance sensor of the HC-SR04 kind, asked four times. The first, second and fourth say 24.0, 31.5 and 47.2 cm, but the third says about 650 cm. This is what it looks like when no sound comes back.
 
 ## What to look at
 

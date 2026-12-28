@@ -6,7 +6,7 @@
 
 [**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/distance/distance.wireskein) ・ [distance.wireskein](distance.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
-超音波の距離センサー（HC-SR04）で 4 回測りました。3 回は 24.0、31.5、47.2 cm なのに、3 回目だけ 650 cm ほどになります。音が戻ってこなかったときの形です。
+超音波の距離センサー（HC-SR04）で 4 回測りました。1、2、4 回目は 24.0、31.5、47.2 cm なのに、3 回目だけ 650 cm ほどになります。音が戻ってこなかったときの形です。
 
 ## 見るところ
 

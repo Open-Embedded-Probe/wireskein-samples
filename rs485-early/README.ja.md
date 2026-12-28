@@ -4,7 +4,7 @@
 
 [![RS-485: 送信の最後の 1 バイトが欠ける](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/rs485-early/rs485-early.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/rs485-early/rs485-early.wireskein) ・ [rs485-early.wireskein](rs485-early.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/rs485-early/rs485-early.wireskein) ・ [rs485-early.wireskein](rs485-early.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 マイコンから RS-485 のセンサーに要求を送っても、答えが返りません。送ったバイトをプログラムで表示すると、全部正しく見えます。それでもタイムアウトになります。
 

@@ -4,7 +4,7 @@
 
 [![UART: パリティの設定が合っていない](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-parity/uart-parity.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-parity/uart-parity.wireskein) ・ [uart-parity.wireskein](uart-parity.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-parity/uart-parity.wireskein) ・ [uart-parity.wireskein](uart-parity.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 送り側は、データ 7 ビット・偶数パリティ（**7E1**）です。はかり、計測器、古い機器によくある設定です。受け側は、一般的な 8 ビット・パリティなし（8N1）になっています。速度は両方とも 9600 で合っています。
 
@@ -25,7 +25,7 @@
 
 ## よくある原因と対策
 
-- 受け側を 7E1 に設定します。Arduino は `Serial1.begin(9600, SERIAL_7E1)`、pyserial は `bytesize=7, parity='E'`、ターミナルソフトはポートの設定にあります。7 ビットに対応していない USB 変換アダプタもあります。そのときは 8N1 で受けて、8 ビット目を捨てます（`c & 0x7F`）。
+- 受け側を 7E1 に設定します。Arduino は `Serial1.begin(9600, SERIAL_7E1)`、pyserial は `bytesize=7, parity='E'`、ターミナルソフトはポートの設定にあります。7 ビットに対応していない USB 変換アダプターもあります。そのときは 8N1 で受けて、8 ビット目を捨てます（`c & 0x7F`）。
 - 正しく読める文字から、パリティの種類が分かります。0・3・5・6・9 が正しければ偶数、1・2・4・7・8 が正しければ奇数です。
 - 送り側が **8E1**（Modbus RTU の機器、STM32 のブートローダーなど）で、受け側が 8N1 の場合: 1 文字が、受け側の想定より 1 ビット長くなります。やはり約半分は正しく読めますが、残りはフレーミングエラーになるか、次の文字が抜けます。
 - 数字は全部正しく、文字だけが化ける: パリティではなく、速度のずれです（[速度が少しずれている](../uart-baud/README.ja.md)）。

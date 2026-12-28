@@ -4,7 +4,7 @@
 
 [![ステッピングモーター: 往復させると、位置が少しずつずれる](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/stepper-dir/stepper-dir.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/stepper-dir/stepper-dir.wireskein) ・ [stepper-dir.wireskein](stepper-dir.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/stepper-dir/stepper-dir.wireskein) ・ [stepper-dir.wireskein](stepper-dir.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 ステッピングモーターで台を往復させています。10 ステップ進めて 10 ステップ戻せば、元の位置に戻るはずです。ところが、何十回も往復させると、止まる位置がずれています。一方向に回すだけなら、ずれません。
 

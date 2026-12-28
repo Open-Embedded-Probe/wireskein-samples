@@ -4,7 +4,7 @@
 
 [![UART: 相手の再起動で 0x00 が届く](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-break/uart-break.wireskein)
 
-[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-break/uart-break.wireskein) ・ [uart-break.wireskein](uart-break.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-break/uart-break.wireskein) ・ [uart-break.wireskein](uart-break.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 基板がテキストを 1 行送り、再起動して、もう 1 行送っています。受け側のターミナルには 2 行の間に、だれも送っていない文字が出ます。
 
