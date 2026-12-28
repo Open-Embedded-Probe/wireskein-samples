@@ -38,10 +38,12 @@
 | 通信はできているのに、余分なクロックが見える。ソフトが読み違える（実機） | [I2C: エッジがばたついて、余分なクロックが見える](i2c-bouncing-edges/README.ja.md) | [<img src="i2c-bouncing-edges/picture.svg" width="360" alt="">](i2c-bouncing-edges/README.ja.md) |
 | 部品が見つからない。呼ぶたびに NAK になる | [I2C: アドレスに誰も応えない](i2c-nak/README.ja.md) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/README.ja.md) |
 | 1 つなら読めるセンサーが、同じものを 2 つつなぐと、読めない、値がおかしい | [I2C: 同じセンサーを 2 つつないだら、値がおかしい](i2c-same-address/README.ja.md) | [<img src="i2c-same-address/picture.svg" width="360" alt="">](i2c-same-address/README.ja.md) |
+| 加速度とジャイロのセンサー（MPU-6050）の値が、ずっと 0 のまま | [MPU-6050: 値がずっと 0 のまま](mpu-asleep/README.ja.md) | [<img src="mpu-asleep/picture.svg" width="360" alt="">](mpu-asleep/README.ja.md) |
 | マイコンをリセットしてから全部失敗する。SDA が Low のまま | [I2C: SDA が Low のままで、バスが固まる](i2c-stuck/README.ja.md) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/README.ja.md) |
 | 読み出しだけタイムアウトする。SCL が長い間 Low になる（正常な動き） | [I2C: 部品がクロックを止めて待たせる](i2c-stretch/README.ja.md) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/README.ja.md) |
 | EEPROM に書いた直後に読むと 255 になる。後で読むと正しい | [EEPROM: 書いた直後に読むと 255 になる](eeprom-busy/README.ja.md) | [<img src="eeprom-busy/picture.svg" width="360" alt="">](eeprom-busy/README.ja.md) |
 | EEPROM に書いた長い文字列が、途中から先だけ違う。別の場所の内容が変わる | [EEPROM: 長いデータの途中から先が書けていない](eeprom-page/README.ja.md) | [<img src="eeprom-page/picture.svg" width="360" alt="">](eeprom-page/README.ja.md) |
+| 時計モジュールの時刻が、電源を入れ直すと 2000 年に戻る（DS3231、DS1307） | [時計モジュール: 電源を入れ直すと 2000 年に戻る](rtc-lost/README.ja.md) | [<img src="rtc-lost/picture.svg" width="360" alt="">](rtc-lost/README.ja.md) |
 | CLK と DIO のピンの時計形の表示器が、I2C のスキャンで見つからない | [TM1637: I2C に似ているだけの表示器](tm1637/README.ja.md) | [<img src="tm1637/picture.svg" width="360" alt="">](tm1637/README.ja.md) |
 | （正常な見本、I2C の基板が付いた文字の液晶） | [I2C: 文字の液晶に書く](i2c-lcd/README.ja.md) | [<img src="i2c-lcd/picture.svg" width="360" alt="">](i2c-lcd/README.ja.md) |
 | （正常な見本、時計とセンサーと OLED を 1 つのバスで） | [I2C: 時計、センサー、小さな OLED を 1 つのバスで使う](i2c-parts/README.ja.md) | [<img src="i2c-parts/picture.svg" width="360" alt="">](i2c-parts/README.ja.md) |
