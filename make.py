@@ -970,6 +970,22 @@ def dimmer(hz=60, delay_ms=(5.0, 8.8), n=16):
     return {**v, "LAMP": lamp[:len(v["ZERO"])]}, []
 
 
+def servo_twitch():
+    """A servo held in its middle, a pulse of 1.5 ms every 20 ms that a timer's interrupt ends, and 40 LEDs written to 40
+    times a second with the interrupts off, 1.2 ms each: a pulse whose end falls into it is ended after it."""
+    colours, rate = bytes([0x20, 0x30, 0x08] * 40), RATE["servo-twitch"]
+    bits, end = leds(colours, 1, 0)
+    lines, busy = [(0, 0)], []
+    for t in np.arange(8e-3, 110e-3, 25e-3):
+        lines += [(t + at - bits[1][0], v) for at, v in bits[1:]]
+        busy.append((t - 10e-6, t + end - bits[1][0] + 10e-6))
+    pulses = [(0, 0)]
+    for t in np.arange(2e-3, 110e-3, 20e-3):
+        off = t + 1.5e-3
+        pulses += [(t, 1), (next((b for a, b in busy if a < off < b), off), 0)]
+    return {"SERVO": driven(pulses, 113e-3, hz=rate), "LEDS": driven(lines, 113e-3, hz=rate)}, []
+
+
 SCREEN = 6e-3                        # what an oscilloscope's screen shows, in seconds
 SAVED = b"temp=25.5\r\nhumi=48.2\r\npres=1013\r\nlight=320\r\n"
 
@@ -1147,6 +1163,8 @@ SAMPLES["shift-register"] = (shift_register, None, "spi", [(f"{x:02x}", None) fo
 SAMPLES["shift-late"] = (shift_late, {"shift-late": None}, "spi", [(f"{x:02x}", None) for x in LIT])
 SAMPLES["dimmer"] = (dimmer, {"picture": None, "zoom": ("95ms", "146ms")}, None, {
     "ZERO": {"does": "dimmer", "mains_hz": 60}, "GATE": {"does": "dimmer"}, "LAMP": {"does": "voltage"}})
+SAMPLES["servo-twitch"] = (servo_twitch, {"picture": None, "zoom": ("81ms", "85.5ms")}, "rgb_led",
+                           {"LEDS": [("203008" * 40)] * 5})
 SAMPLES["signal"] = (signal, {"picture": ("5us", "55us"), "zoom": ("28us", "42us")}, None, {
     x: {"does": "clock"} for x in ("OUTPUT", "PULLUP 4.7k", "PULLUP 47k")})
 SAMPLES["floating"] = (floating, {"floating": ("205ms", "380ms")}, None, {"PIN": {"does": "moves"}})
@@ -1166,7 +1184,7 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"spi-ringing": 200_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
+RATE = {"spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
 # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 RANGE = {"spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),

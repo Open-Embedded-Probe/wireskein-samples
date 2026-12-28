@@ -120,6 +120,7 @@ Thin lines or odd shapes on the wave, or a clean one that does not get through, 
 | What you see | Sample | |
 |---|---|---|
 | Transistors get hot, or die now and then | [A half bridge: both transistors on at once](half-bridge/) | [<img src="half-bridge/picture.svg" width="360" alt="">](half-bridge/) |
+| A servo twitches now and then, since RGB LEDs were added | [Servo: it twitches now and then once RGB LEDs are lit](servo-twitch/) | [<img src="servo-twitch/picture.svg" width="360" alt="">](servo-twitch/) |
 | A lamp turned down suddenly flashes bright; it works in one country and not in another | [Dimmer: turned down, the lamp suddenly flashes bright](dimmer/) | [<img src="dimmer/picture.svg" width="360" alt="">](dimmer/) |
 
 ## About the samples

@@ -120,6 +120,7 @@
 | 症状 | サンプル | |
 |---|---|---|
 | トランジスターが熱い、ときどき壊れる | [ハーフブリッジ: 上と下のトランジスターが同時に ON](half-bridge/README.ja.md) | [<img src="half-bridge/picture.svg" width="360" alt="">](half-bridge/README.ja.md) |
+| サーボがときどきピクッと動く。RGB LED を足してから始まった | [サーボ: RGB LED を光らせると、ときどきピクッと動く](servo-twitch/README.ja.md) | [<img src="servo-twitch/picture.svg" width="360" alt="">](servo-twitch/README.ja.md) |
 | 電球を暗くしていくと、急に明るく光る。別の地域で使うとおかしい | [調光器: 暗くしていくと、急に明るく光る](dimmer/README.ja.md) | [<img src="dimmer/picture.svg" width="360" alt="">](dimmer/README.ja.md) |
 
 ## サンプルについて

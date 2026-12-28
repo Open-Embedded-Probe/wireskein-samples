@@ -30,6 +30,6 @@ The next sending puts the colours right, so all there is to see is a flash. With
 
 - **An interrupt.** The program sends bit by bit, and Wi-Fi, a timer or the serial port gets in between. Let DMA or a peripheral do the sending: the RMT of an ESP32, a PIO of an RP2040.
 - An RMT that is refilled by an interrupt, a piece at a time, pauses too when the refill comes late. Use DMA, or a larger buffer.
-- Turning interrupts off while sending works as well. It takes 30 µs per LED, so 9 ms for 300 of them, and in that time received data can be lost and clocks fall behind.
+- Turning interrupts off while sending works as well. It takes 30 µs per LED, so 9 ms for 300 of them, and in that time received data can be lost, clocks fall behind, and [a servo may twitch](../servo-twitch/).
 - How long a pause counts as the end depends on the LED. The older WS2812B data sheets say 50 µs or more, some parts take 10 µs or so, and newer ones ask for 280 µs. That can be why **another strip cured it, or brought it on**.
 - The wrong LEDs are all over the strip and the line never pauses: look at the voltage. [A 3.3 V signal into a 5 V strip](../led-level/README.md) is the usual case.
