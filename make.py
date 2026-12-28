@@ -908,6 +908,68 @@ def remote_433():
     return {"DATA": driven(steps, t + 0.2e-3, slew=8e-6, hz=RATE["remote-433"])}, []
 
 
+LIT = [0x01, 0x02, 0x04, 0x08, 0x10]            # one light of eight, a step on each time
+
+
+def shifted(after=True):
+    """A 74HC595: eight bits, the highest first, and a pulse on LATCH that puts them out, after them or (wrong) before;
+    Q1 is the chip's own output, the second light."""
+    spi, held, taken, q1 = SPI(khz=100), 0, 0, [(0, 0)]
+    spi.lines = {"CLK": [(0, 0)], "MOSI": [(0, 0)], "LATCH": [(0, 0)]}
+
+    def latch():
+        nonlocal taken
+        spi.t += 10e-6
+        spi._set("LATCH", 1)
+        taken = held
+        if q1[-1][1] != taken >> 1 & 1:
+            q1.append((spi.t + 30e-9, taken >> 1 & 1))
+        spi.t += 5e-6
+        spi._set("LATCH", 0)
+        spi.t += 10e-6
+    spi.t = 40e-6
+    for x in LIT:
+        if not after:
+            latch()
+        spi.byte(x)
+        held = x
+        if after:
+            latch()
+        spi.t += 60e-6
+    names = {"DATA": "MOSI", "CLK": "CLK", "LATCH": "LATCH"}
+    return {**{n: driven(spi.lines[k], spi.t, slew=15e-9) for n, k in names.items()}, "Q1": driven(q1, spi.t)}, []
+
+
+def shift_register():
+    return shifted()
+
+
+def shift_late():
+    return shifted(after=False)
+
+
+def dimmer(hz=60, delay_ms=(5.0, 8.8), n=16):
+    """The mains' zero crossings (from an isolated detector), the gate of a triac and the lamp's voltage (behind a small
+    transformer, some 2 V at its peak): a program made for 50 Hz, a half wave of 10 ms, on 60 Hz, one of 8.33 ms. Set
+    darker and darker, it waits past the next crossing in the end."""
+    half, rate = 1 / hz / 2, RATE["dimmer"]
+    zero, gate, lit = [(0, 0)], [(0, 0)], []
+    for k in range(n + 1):
+        t = 5e-3 + k * half
+        zero += [(t - 0.25e-3, 1), (t + 0.25e-3, 0)]
+        if k == n:
+            break
+        at = t + 1e-3 * (delay_ms[0] + (delay_ms[1] - delay_ms[0]) * k / (n - 1))
+        gate += [(at, 1), (at + 0.1e-3, 0)]
+        lit.append((at, 5e-3 + (np.floor((at - 5e-3) / half) + 1) * half))       # (on until the next crossing)
+    end = gate[-1][0] + 10e-3
+    x = np.arange(int(end * rate)) / rate
+    on = np.any([(x >= a) & (x < b) for a, b in lit], axis=0)
+    lamp = np.where(on, 2.0 * np.sin(np.pi * (x - 5e-3) / half), 0.0)
+    v = {"ZERO": driven(zero, end, slew=20e-6, hz=rate), "GATE": driven(gate, end, hz=rate)}
+    return {**v, "LAMP": lamp[:len(v["ZERO"])]}, []
+
+
 def signal():
     """One signal put out in three ways into the same 70 pF of wire and inputs: by an output that drives both ways, and by
     a transistor that only pulls down, the way up left to 4.7 kohm or to 47 kohm."""
@@ -990,7 +1052,7 @@ def said(protocol, r):
         return [(x["id"], x["data"], x["ack"]) for x in r["frames"]] + [(x["id"], x["error"]) for x in r.get("errors", [])]
     if "commands" in r:
         return [(x["command"], x["lines"], x.get("address"), x["data"]) for x in r["commands"]]
-    return [(x.get("MOSI"), x.get("MISO")) for x in r["transfers"]]
+    return [(x.get("MOSI", x.get("DATA")), x.get("MISO")) for x in r["transfers"]]
 
 
 GOOD = [("write", 0x48, "00"), ("read", 0x48, "1980")]
@@ -1066,6 +1128,10 @@ SAMPLES["half-bridge"] = (half_bridge, {"picture": ("830us", "1030us"), "zoom": 
                           {"HIGH": {"does": "bridge", "on": 1, "both_on": 3}, "LOW": {"does": "bridge", "with": "HIGH"}})
 SAMPLES["dht-no-answer"] = (dht_no_answer, {"picture": None, "zoom": ("190ms", "240ms")}, None,
                             {"DATA": {"does": "asked", "to": "dht", "count": 3}})
+SAMPLES["shift-register"] = (shift_register, None, "spi", [(f"{x:02x}", None) for x in LIT])
+SAMPLES["shift-late"] = (shift_late, {"shift-late": None}, "spi", [(f"{x:02x}", None) for x in LIT])
+SAMPLES["dimmer"] = (dimmer, {"picture": None, "zoom": ("95ms", "146ms")}, None, {
+    "ZERO": {"does": "dimmer", "mains_hz": 60}, "GATE": {"does": "dimmer"}, "LAMP": {"does": "voltage"}})
 SAMPLES["signal"] = (signal, {"picture": ("5us", "55us"), "zoom": ("28us", "42us")}, None, {
     x: {"does": "clock"} for x in ("OUTPUT", "PULLUP 4.7k", "PULLUP 47k")})
 SAMPLES["floating"] = (floating, {"floating": ("205ms", "380ms")}, None, {"PIN": {"does": "moves"}})
@@ -1076,7 +1142,7 @@ SAMPLES["level-short"] = (level_short, {"level-short": None}, None, {"3.3V OUTPU
 SAMPLES["level-over"] = (level_over, {"level-over": None}, None, {
     x: {"does": "moves"} for x in ("5V OUTPUT", "3.3V PIN", "WITH 1k + 2k")})
 # more recordings of a page
-DIR = {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")}
+DIR = {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -1085,11 +1151,11 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"spi-ringing": 200_000_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
+RATE = {"spi-ringing": 200_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
 # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 RANGE = {"spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),
-         "level-over": (0.5, 6.0)}
+         "level-over": (0.5, 6.0), "dimmer": (2.5, 6.5)}
 # The voltages drawn on one scale (in V; else each as high as its lane), and the lines as an input at the other end takes
 # them: (its name, of which voltage, low below, high above). WireSkein's own threshold suits the signal, whatever its
 # voltage, so by itself it shows a signal too low, or a low too high, as a good one. `own`: its own line too.
@@ -1102,11 +1168,12 @@ SHOWN = {
         ("WS2812B V5: 2.7V", "3.3V OUTPUT", 2.7, 2.7)]},
     "level-over": {"range": (-0.3, 5.3), "own": False, "inputs": [
         ("PIN OVER 3.6V", "3.3V PIN", 3.6, 3.6), ("1k + 2k OVER 3.6V", "WITH 1k + 2k", 3.6, 3.6)]},
+    "dimmer": {"range": (-2.3, 3.6), "inputs": [], "own": True},
     "too-strong": {"range": (-0.3, 3.6), "inputs": [("I2C INPUT", "SDA", 0.99, 2.31)], "own": False},
 }
 COLOURS_OF = [(0x4E, 0xA8, 0xDE), (0x6C, 0xC0, 0x4A), (0xE8, 0xA2, 0x3A), (0xD0, 0x5C, 0xC8)]      # (WireSkein's own)
-# read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte
-UNSURE = {"spi-ringing", "i2c-stuck"}
+# read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte; no select
+UNSURE = {"spi-ringing", "i2c-stuck", "shift-register", "shift-late"}
 
 
 def run(*a):

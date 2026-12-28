@@ -67,6 +67,7 @@
 | 途中までは正しく、ある所から先のバイトが全部おかしい | [SPI: クロックに余分なパルスが 1 つ乗っている](spi-glitch/README.ja.md) | [<img src="spi-glitch/picture.svg" width="360" alt="">](spi-glitch/README.ja.md) |
 | （正常な見本、データ線が 4 本） | [SPI: 4 本の線でのフラッシュの読み出し](spi-quad/README.ja.md) | [<img src="spi-quad/picture.svg" width="360" alt="">](spi-quad/README.ja.md) |
 | （正常な見本、D/C 線のある液晶） | [SPI: 液晶に描く](spi-display/README.ja.md) | [<img src="spi-display/picture.svg" width="360" alt="">](spi-display/README.ja.md) |
+| LED やリレーが 1 回前の形で動く、並びがずれる（74HC595） | [シフトレジスター（74HC595）: LED が 1 回前の形で光る](shift-register/README.ja.md) | [<img src="shift-register/picture.svg" width="360" alt="">](shift-register/README.ja.md) |
 
 ## I2S
 
@@ -117,6 +118,7 @@
 | 症状 | サンプル | |
 |---|---|---|
 | トランジスターが熱い、ときどき壊れる | [ハーフブリッジ: 上と下のトランジスターが同時に ON](half-bridge/README.ja.md) | [<img src="half-bridge/picture.svg" width="360" alt="">](half-bridge/README.ja.md) |
+| 電球を暗くしていくと、急に明るく光る。別の地域で使うとおかしい | [調光器: 暗くしていくと、急に明るく光る](dimmer/README.ja.md) | [<img src="dimmer/picture.svg" width="360" alt="">](dimmer/README.ja.md) |
 
 ## サンプルについて
 

@@ -67,6 +67,7 @@ Thin lines or odd shapes on the wave, or a clean one that does not get through, 
 | The data is right up to one place, and every byte after it is wrong | [SPI: one pulse too many on the clock](spi-glitch/) | [<img src="spi-glitch/picture.svg" width="360" alt="">](spi-glitch/) |
 | (normal: four data lines) | [SPI: a flash read over four lines](spi-quad/) | [<img src="spi-quad/picture.svg" width="360" alt="">](spi-quad/) |
 | (normal: a display, with its D/C line) | [SPI: drawing on a display](spi-display/) | [<img src="spi-display/picture.svg" width="360" alt="">](spi-display/) |
+| LEDs or relays show the pattern sent before, or are off by some places (74HC595) | [Shift register (74HC595): the LEDs show the pattern sent before](shift-register/) | [<img src="shift-register/picture.svg" width="360" alt="">](shift-register/) |
 
 ## I2S
 
@@ -117,6 +118,7 @@ Thin lines or odd shapes on the wave, or a clean one that does not get through, 
 | What you see | Sample | |
 |---|---|---|
 | Transistors get hot, or die now and then | [A half bridge: both transistors on at once](half-bridge/) | [<img src="half-bridge/picture.svg" width="360" alt="">](half-bridge/) |
+| A lamp turned down suddenly flashes bright; it works in one country and not in another | [Dimmer: turned down, the lamp suddenly flashes bright](dimmer/) | [<img src="dimmer/picture.svg" width="360" alt="">](dimmer/) |
 
 ## About the samples
 
