@@ -114,6 +114,7 @@ Thin lines or odd shapes on the wave, or a clean one that does not get through, 
 | A knob counts wrong, or backwards | [A rotary encoder: the count is wrong, or goes the other way](rotary-encoder/) | [<img src="rotary-encoder/picture.svg" width="360" alt="">](rotary-encoder/) |
 | The distance is far too large, or 0, now and then | [An ultrasonic sensor: the distance jumps now and then](distance/) | [<img src="distance/picture.svg" width="360" alt="">](distance/) |
 | "Failed to read from DHT sensor", or `nan` | [A DHT11 / DHT22: no answer from the sensor](dht-no-answer/) | [<img src="dht-no-answer/picture.svg" width="360" alt="">](dht-no-answer/) |
+| The temperature is 85 °C, or -127 °C (DS18B20) | [DS18B20: the temperature is 85 °C, or -127 °C](ds18b20/README.md) | [<img src="ds18b20/picture.svg" width="360" alt="">](ds18b20/README.md) |
 
 ## Motors and power
 

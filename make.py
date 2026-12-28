@@ -885,6 +885,67 @@ def dht_no_answer():
     return {"DATA": volts(steps, t - 1.6, 1e-6, HZ=RATE["dht-no-answer"])}, []
 
 
+class OneWire:
+    """A 1-Wire line of a master and a thermometer that both only pull low."""
+
+    def __init__(self, there=True):
+        self.t, self.steps, self.there = 5e-3, [(0, 1)], there
+
+    def low(self, wide, slot):
+        self.steps += [(self.t, 0), (self.t + wide, 1)]
+        self.t += slot
+
+    def reset(self):
+        """480 us low; a device that hears it pulls low in its turn, 30 us after."""
+        self.low(480e-6, 510e-6)
+        if self.there:
+            self.low(110e-6, 450e-6)
+        else:
+            self.t += 450e-6
+
+    def send(self, data):
+        """A 1: 6 us low; a 0: 60 us (the same for an answer: 6 us of the master's, held on by the device)."""
+        for b in data:
+            for k in range(8):
+                self.low(6e-6 if b >> k & 1 else 60e-6, 70e-6)
+            self.t += 20e-6
+
+
+def scratchpad(sixteenths):
+    """A DS18B20's nine bytes: the temperature, its settings (12 bits), the check of them."""
+    b, crc = [sixteenths & 255, sixteenths >> 8, 0x4B, 0x46, 0x7F, 0xFF, 16 - (sixteenths & 15), 0x10], 0
+    if sixteenths == 85 * 16:                        # (at power-on)
+        b[6] = 0x0C
+    for x in b:
+        for k in range(8):
+            crc = crc >> 1 ^ (0x8C if (crc ^ x >> k) & 1 else 0)
+    return bytes([*b, crc])
+
+
+def ds18b20():
+    """One conversion asked for, its result read twice: 10 ms after it (still what the chip has at power-on) and after
+    the 750 ms it takes."""
+    w = OneWire()
+    w.reset()
+    w.send(b"\xcc\x44")
+    begun = w.t
+    for late, value in ((10e-3, 85 * 16), (760e-3, 345)):
+        w.t = begun + late
+        w.reset()
+        w.send(b"\xcc\xbe" + scratchpad(value))
+    return {"DATA": volts(w.steps, w.t + 5e-3, 0.5e-6, HZ=RATE["ds18b20"])}, []
+
+
+def ds18b20_none():
+    """The same asked where no thermometer is on the line."""
+    w = OneWire(there=False)
+    for _ in range(3):
+        w.reset()
+        w.send(b"\xcc\x44")
+        w.t += 3e-3
+    return {"DATA": volts(w.steps, w.t, 0.5e-6, HZ=RATE["ds18b20-none"])}, []
+
+
 CODE = 0xA5C3F1                      # a remote's own number (20 bits) and the button pressed (4)
 
 
@@ -1110,6 +1171,8 @@ def said(protocol, r):
         return [(x["left"], x["right"]) for x in r["frames"] if "right" in x]
     if protocol == "can":
         return [(x["id"], x["data"], x["ack"]) for x in r["frames"]] + [(x["id"], x["error"]) for x in r.get("errors", [])]
+    if protocol == "onewire":
+        return [x.get("text", x["presence"]) for x in r["resets"]]
     if "commands" in r:
         return [(x["command"], x["lines"], x.get("address"), x["data"]) for x in r["commands"]]
     return [(x.get("MOSI", x.get("DATA")), x.get("MISO")) for x in r["transfers"]]
@@ -1206,8 +1269,12 @@ SAMPLES["too-strong"] = (too_strong, {"too-strong": None}, None, {"SDA": {"does"
 SAMPLES["level-short"] = (level_short, {"level-short": None}, None, {"3.3V OUTPUT": {"does": "moves"}})
 SAMPLES["level-over"] = (level_over, {"level-over": None}, None, {
     x: {"does": "moves"} for x in ("5V OUTPUT", "3.3V PIN", "WITH 1k + 2k")})
+SAMPLES["ds18b20"] = (ds18b20, {"picture": None, "zoom": ("14ms", "27ms"), "reset": ("16.8ms", "18.8ms")}, "onewire", [
+    "skip ROM, convert temperature", "skip ROM, read scratchpad: 85 °C", "skip ROM, read scratchpad: 21.5625 °C"])
+SAMPLES["ds18b20-none"] = (ds18b20_none, {"ds18b20-none": None}, "onewire",
+                           ["skip ROM, convert temperature, no device"] * 3)
 # more recordings of a page
-DIR = {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
+DIR = {"ds18b20-none": "ds18b20"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -1216,7 +1283,7 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
+RATE = {"spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
 # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 RANGE = {"spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),
@@ -1243,7 +1310,7 @@ TABLES = {
 }
 COLOURS_OF = [(0x4E, 0xA8, 0xDE), (0x6C, 0xC0, 0x4A), (0xE8, 0xA2, 0x3A), (0xD0, 0x5C, 0xC8)]      # (WireSkein's own)
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte; no select
-UNSURE = {"spi-ringing", "i2c-stuck", "shift-register", "shift-late"}
+UNSURE = {"ds18b20-none", "spi-ringing", "i2c-stuck", "shift-register", "shift-late"}
 
 
 def run(*a):

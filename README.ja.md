@@ -114,6 +114,7 @@
 | つまみの数が合わない、逆に進む | [ロータリーエンコーダー: 数が合わない、逆に進む](rotary-encoder/README.ja.md) | [<img src="rotary-encoder/picture.svg" width="360" alt="">](rotary-encoder/README.ja.md) |
 | 距離の値がときどき大きく飛ぶ、または 0 になる | [超音波センサー: 距離がときどき大きく飛ぶ](distance/README.ja.md) | [<img src="distance/picture.svg" width="360" alt="">](distance/README.ja.md) |
 | 「Failed to read from DHT sensor」と出る、`nan` になる | [DHT11 / DHT22: センサーから応答がない](dht-no-answer/README.ja.md) | [<img src="dht-no-answer/picture.svg" width="360" alt="">](dht-no-answer/README.ja.md) |
+| 温度が 85 ℃ や -127 ℃ になる（DS18B20） | [DS18B20: 温度が 85 ℃ や -127 ℃ になる](ds18b20/README.ja.md) | [<img src="ds18b20/picture.svg" width="360" alt="">](ds18b20/README.ja.md) |
 
 ## モーターと電源
 
