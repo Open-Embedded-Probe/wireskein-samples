@@ -63,7 +63,7 @@ void waitWritten() {
 
 ## Easily confused with
 
-- **255 every time and everywhere**: an EEPROM that was never written holds `0xFF` in every place. If your writes do not stick, check the `WP` (write protect) pin: while it is high, nothing is written.
+- **255 every time and everywhere**: an EEPROM that was never written holds `0xFF` in every place. If you did write to it, suspect [the write protect pin (`WP`)](../eeprom-protected/).
 - **Of several writes, the later ones are lost**: the second was sent while the chip was storing the first, and its address was refused. The cure is the same.
 - **Wrong only from some byte on**: suspect [the end of a page](../eeprom-page/).
 - **FRAM** (FM24C and others) is used just like an EEPROM but needs no time to store. It can be read at once.

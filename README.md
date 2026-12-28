@@ -54,10 +54,12 @@ Start here for thin lines and odd shapes, or for a clean wave that does not get 
 | The device is not found; every call ends in NAK | [I2C: nobody answers the address](i2c-nak/) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/) |
 | One sensor reads fine; with a second one of the same kind the values are wrong, or reading fails | [I2C: two of the same sensor, and the values are wrong](i2c-same-address/) | [<img src="i2c-same-address/picture.svg" width="360" alt="">](i2c-same-address/) |
 | An accelerometer and gyroscope (MPU-6050) gives 0 all the time | [MPU-6050: every value stays 0](mpu-asleep/) | [<img src="mpu-asleep/picture.svg" width="360" alt="">](mpu-asleep/) |
+| An ADS1115 gives the values of two inputs swapped, or always the one before | [ADS1115: two inputs swapped, or always the value before](ads-early/) | [<img src="ads-early/picture.svg" width="360" alt="">](ads-early/) |
 | Every call fails after the microcontroller was reset; SDA stays low | [I2C: SDA stays low and the bus is stuck](i2c-stuck/) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/) |
 | A read times out; SCL is low for a long time (a working bus) | [I2C: the chip holds the clock](i2c-stretch/) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/) |
 | An EEPROM gives 255 straight after a write; read later, it is right | [EEPROM: read straight after a write, it gives 255](eeprom-busy/) | [<img src="eeprom-busy/picture.svg" width="360" alt="">](eeprom-busy/) |
 | A long text written to an EEPROM is wrong from some byte on, and another place has changed | [EEPROM: a long text is wrong from some byte on](eeprom-page/) | [<img src="eeprom-page/picture.svg" width="360" alt="">](eeprom-page/) |
+| An EEPROM takes a write without an error, but the value is not there, however often you read | [EEPROM: what you wrote is not there](eeprom-protected/) | [<img src="eeprom-protected/picture.svg" width="360" alt="">](eeprom-protected/) |
 | A clock module goes back to the year 2000 after a power cut (DS3231, DS1307) | [A clock module: back to the year 2000 after a power cut](rtc-lost/) | [<img src="rtc-lost/picture.svg" width="360" alt="">](rtc-lost/) |
 | A clock display with CLK and DIO pins is not found by an I2C scan | [TM1637: a display that only looks like I2C](tm1637/) | [<img src="tm1637/picture.svg" width="360" alt="">](tm1637/) |
 | (normal: a character display with an I2C board) | [I2C: writing on a character display](i2c-lcd/) | [<img src="i2c-lcd/picture.svg" width="360" alt="">](i2c-lcd/) |

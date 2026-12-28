@@ -1135,6 +1135,60 @@ def eeprom_paged(write, read, wait, asked):
     read(0x0018, SETTINGS)
 
 
+PLACE, SETTING = 0x0020, b"ssid=home;ch=06;"
+
+
+def eeprom_wp(name, back):
+    """A setting written and read back at once, with the memory's WP pin beside it. High: it answers every byte and
+    writes nothing, so it is not busy either. Low: it is asked until it is done."""
+    def does(write, read, wait, asked):
+        write(PLACE, SETTING)
+        if back == SETTING:
+            asked(3.7e-3)
+        wait(0.2e-3 if back == SETTING else 1.5e-3)
+        read(PLACE, back)
+    lines, marks = eeprom(name, does)
+    return lines | {"WP": np.full(len(lines["SCL"]), 0.0 if back == SETTING else VDD)}, marks
+
+
+ADS = ((0xC3, 0x672C), (0xD3, 0x19A3))       # AIN0 and AIN1 of a range of 4.096 V: 3.3015 V and 0.8204 V
+
+
+def ads1115(waits):
+    """An ADS1115 (0x48, 128 measurements a second) asked for AIN0 and AIN1 in turn, 10 ms between. `waits`: until it
+    says it is ready; else 1 ms, and what is read is the measurement before."""
+    b, was = I2C(khz=400), ADS[1][1]
+
+    def write(*data):
+        b.start()
+        for x in (0x48 << 1, *data):
+            b.byte(x)
+        b.stop()
+
+    def read(v):
+        b.start()
+        b.byte(0x48 << 1 | 1)
+        b.byte(v >> 8)
+        b.byte(v & 255, nak=True)
+        b.stop()
+
+    for conf, now in ADS * 2:
+        write(1, conf, 0x83)
+        done = b.t + 1 / 128
+        if waits:
+            write(1)
+            while b.t < done:
+                b.t += 2e-3
+                read(((conf & 0x7F) | (0x80 if b.t >= done else 0)) << 8 | 0x83)
+        else:
+            b.t += 1e-3
+        write(0)
+        read(now if b.t >= done else was)
+        was = now
+        b.t = max(b.t, done) + 10e-3
+    return {k: volts(x, b.t, 0.2e-6, HZ=RATE["ads-early"]) for k, x in (("SCL", b.scl), ("SDA", b.sda))}, []
+
+
 def rtc(lost):
     """A DS3231 asked by RTClib whether it had stopped (its status, 0x0F) and what time it is; `lost`: after its battery
     ran out and the power came back; else: set, the mark cleared, and asked again."""
@@ -1748,9 +1802,17 @@ SAMPLES["mpu-awake"] = (lambda: motion(True), {"mpu-awake": None}, "i2c", ["read
     f"read ACCEL_XOUT: {x.hex(' ')} (temperature 25.31 \u00b0C)" for x in FLAT)])
 SAMPLES["gps-no-fix"] = (lambda: gps(GPS_NONE), {"picture": None}, "uart", [f"${x}" for x in GPS_NONE])
 SAMPLES["gps-found"] = (lambda: gps(GPS_FOUND), {"gps-found": None}, "uart", [f"${x}" for x in GPS_FOUND])
-EEPROMS = ("eeprom-busy", "eeprom-waited", "eeprom-page", "eeprom-paged")
+SAMPLES["eeprom-protected"] = (lambda: eeprom_wp("eeprom-protected", b"\xff" * 16), {"picture": None}, "i2c", [
+    "write at 0x0020: 73 73 69 64 3d 68 6f 6d ... (16 bytes), not kept: read back as before",
+    "read at 0x0020: ff ff ff ff ff ff ff ff ... (16 bytes)"])
+SAMPLES["eeprom-writable"] = (lambda: eeprom_wp("eeprom-writable", SETTING), {"eeprom-writable": None}, "i2c", [
+    f"{x} at 0x0020: 73 73 69 64 3d 68 6f 6d ... (16 bytes)" for x in ("write", "read")])
+SAMPLES["ads-early"] = (lambda: ads1115(False), {"picture": ("17.8ms", "19.6ms"), "read": ("19.17ms", "19.37ms")}, "i2c", [
+    "AIN0 0.82037 V", "AIN1 3.30150 V"] * 2)
+SAMPLES["ads-waited"] = (lambda: ads1115(True), {"ads-waited": ("18.6ms", "28.6ms")}, "i2c", ["AIN0 3.30150 V", "AIN1 0.82037 V"] * 2)
+EEPROMS = ("eeprom-busy", "eeprom-waited", "eeprom-page", "eeprom-paged", "eeprom-protected", "eeprom-writable")
 # more recordings of a page
-DIR = {"shape-speed": "sampling-speed", "spike-speed": "sampling-speed", "threshold": "choosing", "loose-wires": "choosing", "mpu-awake": "mpu-asleep", "rtc-set": "rtc-lost", "gps-found": "gps-no-fix", "eeprom-waited": "eeprom-busy", "eeprom-paged": "eeprom-page", "button-pulled": "button-floating", "stepper-good": "stepper-dir", "fast-enough": "slow-sampling", "just-enough": "slow-sampling", "one-sensor": "i2c-same-address", "spi-shared-good": "spi-shared-miso", "rs485-answered": "rs485-early", "ds18b20-none": "ds18b20", "sd-answers": "sd-no-answer"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
+DIR = {"eeprom-writable": "eeprom-protected", "ads-waited": "ads-early", "shape-speed": "sampling-speed", "spike-speed": "sampling-speed", "threshold": "choosing", "loose-wires": "choosing", "mpu-awake": "mpu-asleep", "rtc-set": "rtc-lost", "gps-found": "gps-no-fix", "eeprom-waited": "eeprom-busy", "eeprom-paged": "eeprom-page", "button-pulled": "button-floating", "stepper-good": "stepper-dir", "fast-enough": "slow-sampling", "just-enough": "slow-sampling", "one-sensor": "i2c-same-address", "spi-shared-good": "spi-shared-miso", "rs485-answered": "rs485-early", "ds18b20-none": "ds18b20", "sd-answers": "sd-no-answer"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -1759,7 +1821,7 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"shape-speed": 500_000_000, "sampling-speed": 200_000_000, "spike-speed": 200_000_000, "loose-wires": 200_000_000, "mpu-asleep": 10_000_000, "mpu-awake": 10_000_000, "rtc-lost": 5_000_000, "rtc-set": 5_000_000, "gps-no-fix": 500_000, "gps-found": 500_000, **dict.fromkeys(EEPROMS, 5_000_000), "button-floating": 100_000, "button-pulled": 100_000, "stepper-dir": 20_000_000, "stepper-good": 20_000_000, "slow-sampling": 5_000_000, "just-enough": 10_000_000, "fast-enough": 50_000_000, "uart-boot": 5_000_000, "rs485-early": 1_000_000, "rs485-answered": 1_000_000, "spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
+RATE = {"ads-early": 5_000_000, "ads-waited": 5_000_000, "shape-speed": 500_000_000, "sampling-speed": 200_000_000, "spike-speed": 200_000_000, "loose-wires": 200_000_000, "mpu-asleep": 10_000_000, "mpu-awake": 10_000_000, "rtc-lost": 5_000_000, "rtc-set": 5_000_000, "gps-no-fix": 500_000, "gps-found": 500_000, **dict.fromkeys(EEPROMS, 5_000_000), "button-floating": 100_000, "button-pulled": 100_000, "stepper-dir": 20_000_000, "stepper-good": 20_000_000, "slow-sampling": 5_000_000, "just-enough": 10_000_000, "fast-enough": 50_000_000, "uart-boot": 5_000_000, "rs485-early": 1_000_000, "rs485-answered": 1_000_000, "spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
 # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 RANGE = {"shape-speed": (0.7, 4.8), "loose-wires": (0.7, 4.8), "spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),
@@ -1833,7 +1895,7 @@ def check(name, f, protocol, want, verdicts):
         got = {c["roles"].get("cs") or c["roles"].get("data"): said(protocol, c["result"]) for c in claims}
     elif name == "i2c-switch":
         got = behind(f)
-    elif name in ("i2c-lcd", "i2c-parts", "rtc-lost", "rtc-set", "mpu-asleep", "mpu-awake", *EEPROMS):
+    elif name in ("i2c-lcd", "i2c-parts", "rtc-lost", "rtc-set", "mpu-asleep", "mpu-awake", "ads-early", "ads-waited", *EEPROMS):
         got = [x for x in shown(f) if x in want]
     else:
         got = said(protocol, claims[0]["result"]) if claims else None
