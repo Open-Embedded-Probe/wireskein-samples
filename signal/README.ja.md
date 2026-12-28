@@ -15,6 +15,42 @@
 
 受け取る側は、電圧が**しきい値**より上なら High、下なら Low と読みます。信号が「変わった」と読まれるのは、出力が切り替わった時ではなく、電圧がしきい値をまたいだ時です。
 
+## 3.3 V と 5 V: 届く電圧、壊れる電圧
+
+しきい値は、**受け取る部品と、その電源の電圧**で決まります。だから、電源の違う部品をつなぐと、信号の形は正しいのに、電圧が足りなかったり、高すぎたりします。
+
+### 足りないと、届かない
+
+[![3.3 V の信号は、3.3 V の入力には届くが、3.5 V が要る入力には届かない](level-short.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/level-short.wireskein)
+
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/level-short.wireskein) ・ [level-short.wireskein](level-short.wireskein) ・ [SVG](level-short.svg)
+
+3.3 V で動くマイコンの出力です。破線は、下に並べた 3 つの入力の、それぞれのしきい値です。
+
+- **`3.3V INPUT`**: 3.3 V のロジックは、2.0 V 以上なら High と読みます。余裕で届きます。
+- **`WS2812B: 3.5V`**: 5 V で光らせる LED です。電源の 0.7 倍、つまり 5 × 0.7 ＝ 3.5 V が要ります。3.3 V では届かず、**線はずっと Low のまま**です。
+- **`WS2812B V5: 2.7V`**: 同じ LED の、新しい版の例です。2.7 V でよいので届きます。
+
+**同じ名前の部品でも、型番の細かい違いや改訂で、しきい値が変わります。** 使う部品そのもののデータシートで、「V<sub>IH</sub>」（必ず High と読む電圧）を確かめてください。分からなければ、いちばん厳しい 3.5 V に合わせて、レベル変換の IC を入れます。
+
+データシートの値は保証の値で、実際の境目はもう少し低いのが普通です。そのため、足りない電圧でも**たまたま動く**ことがあり、暑い日や、電源を替えたときに失敗します。
+
+### 高すぎると、壊れる
+
+[![5 V の出力を直接つなぐと、3.3 V のピンは定格の 3.6 V を超える](level-over.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/level-over.wireskein)
+
+[**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/level-over.wireskein) ・ [level-over.wireskein](level-over.wireskein) ・ [SVG](level-over.svg)
+
+5 V の出力を、3.3 V の部品につなぎました。破線の 3.6 V は、この部品のピンにかけてよい電圧の上限（**絶対最大定格**）です。下のデジタルの線は、上限を超えている間だけ High になります。
+
+- **`3.3V PIN`**: 直接つなぐと 4.1 V になり、High のたびに上限を超えます。5 V まで上がらないのは、ピンの中の保護ダイオードが開いて、電流（ここでは約 22 mA）が部品の電源へ流れ込んでいるからです。続けると、ピンが焼けたり、部品全体が熱くなって壊れたりします。すぐには壊れず、後で故障することもあります。
+- **`WITH 1k + 2k`**: 1 kΩ と 2 kΩ で分けると 3.3 V になり、上限を超えません。
+
+**動いていても、安全とは限りません。** 高すぎる電圧も、画面ではきれいな High に見えます。つなぐ前に、出力の電圧をテスターで測ってください。
+
+- くわしい説明と直し方: [電圧が足りない](../noise/README.ja.md#電圧が足りない)、[電圧が高すぎる](../noise/README.ja.md#電圧が高すぎる)
+- サンプル: [RGB LED: 3.3 V の信号を 5 V のテープに入れている](../led-level/README.ja.md)、[UART: 電圧が入力に足りない](../uart-low-voltage/README.ja.md)
+
 ## 速さは、電荷を流す側の強さで決まる
 
 [![同じ信号を、強い出力と 2 種類のプルアップで出したもの](zoom.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/signal.wireskein)
@@ -140,10 +176,10 @@ I2C の規格は、立ち上がり（電圧の 30 % から 70 % まで）を 100
 | 4.7 kΩ | 0.09 V | 0.7 mA | 問題なし |
 | 1 kΩ | 0.38 V | 2.9 mA | 規格の上限（0.4 V）のすぐ下 |
 | 470 Ω | 0.72 V | 5.5 mA | 規格の外。読めても、ノイズへの余裕がない |
-| 220 Ω | 1.2 V | 9.4 mA | I2C の入力が Low と読む上限（電源の 30 %、約 1.0 V）を超える |
-| 100 Ω | 1.9 V | 14 mA | Low に見えない。図のデジタルの線からも Low が消えている |
+| 220 Ω | 1.2 V | 9.4 mA | I2C の入力が Low と読む上限（電源の 30 %、約 1.0 V）を超える。図の `I2C INPUT` から Low が消えている |
+| 100 Ω | 1.9 V | 14 mA | High に近い。やはり Low と読まれない |
 
-- **デジタルの線がきれいでも安心できません**。220 Ω の所は、図では Low と読まれていますが、これは WireSkein がこの波形に合わせてしきい値を高めに選んだためです。実際の部品は Low と読まないことがあります。オシロスコープなどで、Low の電圧を見てください。
+- **図の `I2C INPUT` は、I2C の部品のしきい値で読んだ結果です**（破線。1.0 V 以下で Low、2.3 V 以上で High）。しきい値が 1.5 V のロジックアナライザーでは、220 Ω の所もきれいな Low に見えますが、部品は読めていません。オシロスコープなどで、Low の電圧を見てください。
 - **モジュールをたくさんつないだときに起こりがちです**。1 つずつのプルアップは適切でも、並列になって小さくなります。
 - Low が高いのは、プルアップが小さいときだけではありません。2 つの出力がぶつかっているときも、Low が途中で止まります: [UART: TX どうしをつないでいる](../uart-tx-tx/README.ja.md)
 
@@ -178,4 +214,4 @@ High にも Low にもつながっていない線を、**フローティング**
 
 波形に細い線や変な形が見えたら、[どのノイズ？](../noise/README.ja.md)で形から原因を探せます。
 
-このページの 4 つの記録は、回路から計算した**合成の波形**です。
+このページの 6 つの記録は、回路から計算した**合成の波形**です。

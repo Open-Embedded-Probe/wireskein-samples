@@ -297,8 +297,8 @@ def uart_parity():
 
 
 def uart_low_voltage():
-    """A 1.8 V part's output at an input of 3.3 V logic (high from 2.0 V on)."""
-    return {"TX": driven(*uart(TEXT, gap=12), top=1.8)}, []
+    """A 3.3 V part's output at an input of 5 V CMOS logic (high from 3.5 V on)."""
+    return {"TX": driven(*uart(TEXT, gap=12))}, []
 
 
 def uart_tx_tx():
@@ -917,6 +917,23 @@ def signal():
             **{f"PULLUP {r}k": volts(steps, end, r * 1e3 * wire, low=0.02) for r in (4.7, 47)}}, []
 
 
+PULSES = [(0, 0), *((t * 1e-6, 1 - k % 2) for k, t in enumerate((10, 20, 30, 50, 60, 70, 90, 100, 110, 130, 140, 150)))]
+
+
+def level_short():
+    """A 3.3 V output, as an input of 3.3 V logic takes it, and an LED on 5 V by two of its data sheets (SHOWN):
+    0.7 of its supply, and 2.7 V in the later one of the V5."""
+    return {"3.3V OUTPUT": driven(PULSES, 170e-6)}, []
+
+
+def level_over():
+    """A 5 V output: with nothing on it, wired straight to a pin of a 3.3 V part, and through 1 kohm with 2 kohm to
+    ground. The pin's protection diode lets it 0.6 V above the supply, and lets the rest of the current in there:
+    (5 - 3.9 V) / (40 ohm of the output + 10 ohm of the diode) = 22 mA, which leaves 4.1 V at the pin."""
+    return {"5V OUTPUT": driven(PULSES, 170e-6, top=5.0), "3.3V PIN": driven(PULSES, 170e-6, top=4.1),
+            "WITH 1k + 2k": driven(PULSES, 170e-6, top=5 * 2 / 3, slew=2e3 / 3 * 70e-12)}, []
+
+
 def too_strong():
     """One part that pulls a line low, twice with each pull-up, smaller and smaller. It pulls as an I2C part must at the
     least (3 mA at 0.4 V: some 130 ohm), and with the pull-up that divides the supply: the low rises."""
@@ -1055,7 +1072,11 @@ SAMPLES["floating"] = (floating, {"floating": ("205ms", "380ms")}, None, {"PIN":
 SAMPLES["crossing"] = (crossing, {"crossing": ("1.7us", "5.3us"), "crossing-zoom": ("1.9us", "2.7us")}, None, {
     "NO RESISTOR": {"does": "moves", "changes": 48}, "WITH 33 OHM": {"does": "clock"}})
 SAMPLES["too-strong"] = (too_strong, {"too-strong": None}, None, {"SDA": {"does": "clock"}})
-DIR = {"floating": "signal", "crossing": "signal", "too-strong": "signal"}         # more recordings of a page
+SAMPLES["level-short"] = (level_short, {"level-short": None}, None, {"3.3V OUTPUT": {"does": "moves"}})
+SAMPLES["level-over"] = (level_over, {"level-over": None}, None, {
+    x: {"does": "moves"} for x in ("5V OUTPUT", "3.3V PIN", "WITH 1k + 2k")})
+# more recordings of a page
+DIR = {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")}
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -1066,7 +1087,24 @@ SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
 RATE = {"spi-ringing": 200_000_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
-RANGE = {"spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0)}          # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
+# the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
+RANGE = {"spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),
+         "level-over": (0.5, 6.0)}
+# The voltages drawn on one scale (in V; else each as high as its lane), and the lines as an input at the other end takes
+# them: (its name, of which voltage, low below, high above). WireSkein's own threshold suits the signal, whatever its
+# voltage, so by itself it shows a signal too low, or a low too high, as a good one. `own`: its own line too.
+SHOWN = {
+    "uart-low-voltage": {"range": (-0.3, 5.3), "inputs": [("5V INPUT", "TX", 3.5, 3.5)], "own": True},
+    "uart-tx-tx": {"range": (-0.3, 3.6), "inputs": [("3.3V INPUT", "TX", 0.8, 2.0)], "own": True},
+    "led-level": {"range": (-0.3, 5.3), "inputs": [], "own": True},
+    "level-short": {"range": (-0.3, 5.3), "own": False, "inputs": [
+        ("3.3V INPUT", "3.3V OUTPUT", 2.0, 2.0), ("WS2812B: 3.5V", "3.3V OUTPUT", 3.5, 3.5),
+        ("WS2812B V5: 2.7V", "3.3V OUTPUT", 2.7, 2.7)]},
+    "level-over": {"range": (-0.3, 5.3), "own": False, "inputs": [
+        ("PIN OVER 3.6V", "3.3V PIN", 3.6, 3.6), ("1k + 2k OVER 3.6V", "WITH 1k + 2k", 3.6, 3.6)]},
+    "too-strong": {"range": (-0.3, 3.6), "inputs": [("I2C INPUT", "SDA", 0.99, 2.31)], "own": False},
+}
+COLOURS_OF = [(0x4E, 0xA8, 0xDE), (0x6C, 0xC0, 0x4A), (0xE8, 0xA2, 0x3A), (0xD0, 0x5C, 0xC8)]      # (WireSkein's own)
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte
 UNSURE = {"spi-ringing", "i2c-stuck"}
 
@@ -1132,6 +1170,20 @@ def keep(name):
     return f.stat().st_size
 
 
+def as_shown(f, names, shown):
+    """The recording's layout (docs/wireskein-format.md §5.5): its voltages' scale and the inputs' lines."""
+    found = json.loads(run("analyze", f))["parts"][0].get("thresholds_found", {}) if shown["own"] else {}
+    made = [{"name": f"{x}_d", "from": x, "low": a, "high": b, "auto": True} for x, (a, b) in found.items()]
+    made += [{"name": n, "from": x, "low": a, "high": b} for n, x, a, b in shown["inputs"]]
+    channels = [{"key": x, "label": None, "color": [*COLOURS_OF[i], 255], "height": 74.0, "hidden": False, "analog": True,
+                 "range": shown["range"]} for i, x in enumerate(names)]
+    # (WireSkein puts each line made of a voltage under it)
+    order, off = [{"Channel": x} for x in names], [x for x in names if x not in [d["from"] for d in made]]
+    ff.put(f, "view/layout.json", {"format": "wireskein-view-layout/1", "layout": {
+        "channels": channels, "order": order, "groups": [], "buses": [], "hidden_claims": [], "ann_layers": 3,
+        "radix": "Hex", "derived": made, "digital_off": off, "next_id": 1}})
+
+
 def held(f):
     """A recording's entries and what is in them (not the dates its zip was made on)."""
     with zipfile.ZipFile(f) as z:
@@ -1154,6 +1206,8 @@ def make(name):
     if marks:
         ff.set_markers(new, [{"t": a, "end": e, "label": label, "by": "samples", "line": line}
                              for a, e, label, line in marks])
+    if name in SHOWN:
+        as_shown(new, list(lines), SHOWN[name])
     if f.exists() and held(f) == held(new):
         new.unlink()
     else:

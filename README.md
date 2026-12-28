@@ -6,9 +6,9 @@ What a bus looks like when it works, and when it does not. Each sample has a pic
 
 The frames on the waves, with a few words beside each (*Clock stretch 608 µs*, *Thin pulse*), are what WireSkein finds by itself: red did not work, orange is close to not working, blue is good to know. Names on the ruler above the waves are markers put there by hand.
 
-New to waveforms? Read [what a signal is](signal/) first: the voltage behind high and low, and why edges get slow, ring, pick up noise or float.
+New to waveforms? Read [what a signal is](signal/) first: the voltage behind high and low, what happens between 3.3 V and 5 V, and why edges get slow, ring, pick up noise or float.
 
-Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise is it?](noise/)
+Thin lines or odd shapes on the wave, or a clean one that does not get through, whatever the bus? Start with [which noise is it?](noise/). It explains why each happens and how to cure it.
 
 ## I2C
 
@@ -35,7 +35,7 @@ Thin lines or odd shapes on the wave, whatever the bus? Start with [which noise 
 | Some of the letters are wrong, the digits are right | [UART: the speed is a little off](uart-baud/) | [<img src="uart-baud/picture.svg" width="360" alt="">](uart-baud/) |
 | About half of the characters are wrong, always the same ones | [UART: the parity is not what the receiver expects](uart-parity/) | [<img src="uart-parity/picture.svg" width="360" alt="">](uart-parity/) |
 | Nothing but rubbish at any speed; the line rests low | [UART: upside down](uart-inverted/) | [<img src="uart-inverted/picture.svg" width="360" alt="">](uart-inverted/) |
-| Nothing arrives; a logic analyzer shows a flat line | [UART: the voltage is too low for the input](uart-low-voltage/) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/) |
+| Nothing arrives; a logic analyzer reads it correctly (3.3 V into 5 V) | [UART: the voltage is too low for the input](uart-low-voltage/) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/) |
 | Nothing arrives; the low stops at half the voltage | [UART: TX wired to TX](uart-tx-tx/) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/) |
 | One board reads it, another gets rubbish. The rises are slow | [UART: the line rises too slowly](uart-slow-rise/) | [<img src="uart-slow-rise/picture.svg" width="360" alt="">](uart-slow-rise/) |
 | A 0x00 nobody sent now and then, with a framing error | [UART: a stray 0x00 when the other board starts again](uart-break/) | [<img src="uart-break/picture.svg" width="360" alt="">](uart-break/) |

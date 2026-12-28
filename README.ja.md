@@ -6,9 +6,9 @@
 
 波形を囲む枠と短い言葉（*Clock stretch 608 µs*、*Thin pulse* など）は、WireSkein が自分で見つけたものです。赤はうまくいかなかった所、橙は余裕の少ない所、青は知っておくとよい所です。波形の上の目盛りに出ている名前は、手で付けたマーカーです。
 
-波形を見るのが初めてなら、[信号とは](signal/README.ja.md)から読んでください。High と Low の中身が電圧であることと、遅いエッジ、揺れ、ノイズ、フローティングがなぜ起こるかを説明しています。
+波形を見るのが初めてなら、[信号とは](signal/README.ja.md)から読んでください。High と Low の中身が電圧であることと、3.3 V と 5 V をつないだとき、遅いエッジ、揺れ、ノイズ、フローティングで何が起こるかを説明しています。
 
-どのバスでも、波形に細い線や変な形が見えるときは、[どのノイズ？](noise/README.ja.md)から見てください。
+どのバスでも、波形に細い線や変な形が見えるとき、形はきれいなのに届かないときは、[どのノイズ？](noise/README.ja.md)から見てください。原因ごとに、なぜ起こるのかと直し方を説明しています。
 
 ## I2C
 
@@ -35,7 +35,7 @@
 | 文字の一部だけ化ける。数字は正しい | [UART: 速度が少しずれている](uart-baud/README.ja.md) | [<img src="uart-baud/picture.svg" width="360" alt="">](uart-baud/README.ja.md) |
 | 文字の約半分が化ける。化ける文字はいつも同じ | [UART: パリティの設定が合っていない](uart-parity/README.ja.md) | [<img src="uart-parity/picture.svg" width="360" alt="">](uart-parity/README.ja.md) |
 | どの速度でも意味のない文字になる。休みのとき Low | [UART: 上下が逆](uart-inverted/README.ja.md) | [<img src="uart-inverted/picture.svg" width="360" alt="">](uart-inverted/README.ja.md) |
-| 何も届かない。ロジックアナライザーでは線が動かない | [UART: 電圧が入力に足りない](uart-low-voltage/README.ja.md) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/README.ja.md) |
+| 何も届かない。ロジックアナライザーでは正しく読める（3.3 V から 5 V へ） | [UART: 電圧が入力に足りない](uart-low-voltage/README.ja.md) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/README.ja.md) |
 | 何も届かない。Low が半分の電圧までしか下がらない | [UART: TX どうしをつないでいる](uart-tx-tx/README.ja.md) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/README.ja.md) |
 | ある基板では読めるのに、別の基板では全部化ける。立ち上がりがゆっくり | [UART: 立ち上がりが遅い](uart-slow-rise/README.ja.md) | [<img src="uart-slow-rise/picture.svg" width="360" alt="">](uart-slow-rise/README.ja.md) |
 | 送っていない 0x00 がときどき届く。フレーミングエラーが 1 つ出る | [UART: 相手の再起動で 0x00 が届く](uart-break/README.ja.md) | [<img src="uart-break/picture.svg" width="360" alt="">](uart-break/README.ja.md) |

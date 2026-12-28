@@ -15,6 +15,42 @@ Wires and input pins act as small capacitors (their **capacitance**). To drive a
 
 The receiver reads a voltage above its **threshold** as high and one below it as low. So a signal changes for the receiver when the voltage crosses the threshold, not when the output switches.
 
+## 3.3 V and 5 V: a voltage that gets there, one that destroys
+
+The threshold depends on **the part that receives and on its supply voltage**. So when two parts have different supplies, a signal of the right shape may be too low, or too high.
+
+### Too low, and it does not get there
+
+[![A 3.3 V signal reaches a 3.3 V input, but not one that needs 3.5 V](level-short.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/level-short.wireskein)
+
+[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/level-short.wireskein) ・ [level-short.wireskein](level-short.wireskein) ・ [SVG](level-short.svg)
+
+This is the output of a 3.3 V microcontroller. The dashed lines are the thresholds of the three inputs below.
+
+- **`3.3V INPUT`**: 3.3 V logic reads high from 2.0 V. The signal gets there easily.
+- **`WS2812B: 3.5V`**: an LED on 5 V. It needs 0.7 times its supply, 5 × 0.7 = 3.5 V. The signal does not get there, and **the line stays low**.
+- **`WS2812B V5: 2.7V`**: a later version of the same LED. It needs only 2.7 V, so the signal gets there.
+
+**Parts of the same name may have different thresholds, by the exact part number and by the revision.** Look for V<sub>IH</sub> (the voltage that always reads high) in the data sheet of the very part you use. If you cannot find out, design for the strictest, 3.5 V, and add a level-shifter chip.
+
+The number in a data sheet is a promise; the real limit is usually a little lower. A voltage that is too low may therefore **happen to work**, and then fail on a hot day or with another power supply.
+
+### Too high, and it destroys the part
+
+[![Wired directly to a 5 V output, a 3.3 V pin goes above its limit of 3.6 V](level-over.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/level-over.wireskein)
+
+[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/level-over.wireskein) ・ [level-over.wireskein](level-over.wireskein) ・ [SVG](level-over.svg)
+
+A 5 V output is wired to a 3.3 V part. The dashed 3.6 V is the most that may be put on a pin of this part (its **absolute maximum rating**). The digital lines below are high only while the voltage is above it.
+
+- **`3.3V PIN`**: wired directly, the pin is at 4.1 V, above the limit at each high. It does not reach 5 V because a protection diode inside the pin opens and lets current (about 22 mA here) into the part's supply. In time the pin burns out, or the whole part gets hot and dies. It may also fail much later.
+- **`WITH 1k + 2k`**: divided by 1 kΩ and 2 kΩ, it is 3.3 V and stays below the limit.
+
+**If it works, that does not mean it is safe.** A voltage that is too high looks like a clean high on the screen too. Measure the output with a multimeter before you connect it.
+
+- More on both, and the cures: [the voltage is too low](../noise/#the-voltage-is-too-low), [the voltage is too high](../noise/#the-voltage-is-too-high)
+- The samples: [RGB LED: a 3.3 V signal into a 5 V strip](../led-level/), [UART: the voltage is too low for the input](../uart-low-voltage/)
+
 ## What moves the charge sets the speed
 
 [![One signal from a strong output and through two pull-ups](zoom.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/signal.wireskein)
@@ -140,10 +176,10 @@ The same part pulls the line low in the same way each time. Only the pull-up get
 | 4.7 kΩ | 0.09 V | 0.7 mA | Fine |
 | 1 kΩ | 0.38 V | 2.9 mA | Just under the standard's limit (0.4 V) |
 | 470 Ω | 0.72 V | 5.5 mA | Outside the standard. It may be read, but with no margin for noise |
-| 220 Ω | 1.2 V | 9.4 mA | Above what an I2C input must read as low (30 % of the supply, about 1.0 V) |
-| 100 Ω | 1.9 V | 14 mA | No longer looks low. It is gone from the digital line in the picture too |
+| 220 Ω | 1.2 V | 9.4 mA | Above what an I2C input must read as low (30 % of the supply, about 1.0 V). The low is gone from `I2C INPUT` in the picture |
+| 100 Ω | 1.9 V | 14 mA | Nearer to a high. It is not read as low either |
 
-- **A clean digital line proves nothing here.** At 220 Ω the picture still shows a low, because WireSkein chose a higher threshold to suit this waveform. A real part may not read it as low. Look at the voltage of the low, with an oscilloscope for instance.
+- **`I2C INPUT` in the picture is the line as an I2C part takes it** (low below 1.0 V, high above 2.3 V; the dashed lines). A logic analyzer with a threshold of 1.5 V still shows a clean low at 220 Ω, although the part does not read it. Look at the voltage of the low, with an oscilloscope for instance.
 - **It tends to happen with many modules on one bus.** Each pull-up is right by itself, but in parallel they get too small.
 - A small pull-up is not the only cause of a high low. When two outputs fight over a line, the low stops halfway too: [UART: TX wired to TX](../uart-tx-tx/).
 
@@ -178,4 +214,4 @@ Take care when you measure, too. There is so little charge that touching the wir
 
 If you see thin lines or odd shapes in a waveform, [Which noise is it?](../noise/) finds the cause from the shape.
 
-The four recordings on this page are **synthetic**, worked out from the circuit.
+The six recordings on this page are **synthetic**, worked out from the circuit.
