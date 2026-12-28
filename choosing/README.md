@@ -267,7 +267,7 @@ A memory is fast, but **there are not many uses for it**.
 - **Good for** things whose moment you know: just after power-on, or one exchange after CS goes low. A trigger starts the recording there.
 - **Bad for** things that may happen at any time. A fault that comes about once a minute is hard to catch in 0.25 seconds. And as long as you do not know what the fault looks like, you cannot set a trigger for it.
 
-In hobby projects the trouble is mostly of the second kind. **When in doubt, take an instrument that streams.**
+In hobby projects the trouble is mostly of the second kind. **When in doubt, take an instrument that streams.** [Catching a fault that happens only now and then](../rare-fault/README.md) shows this on a real case.
 
 ## What does a more expensive one do better?
 
@@ -407,6 +407,8 @@ sigrok-cli is a command-line program that records from many instruments. Some ma
 ## Where to go next
 
 - [Sample rate: one signal, recorded at different speeds](../sampling-speed/README.md)
+- [Connecting the instrument](../connecting/README.md): once you have it
+- [Catching a fault that happens only now and then](../rare-fault/README.md): long recordings and triggers
 - [What a signal is](../signal/README.md): thresholds, voltages, edges
 - [Which noise is it?](../noise/README.md): where odd waveforms come from
 

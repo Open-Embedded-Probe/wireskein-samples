@@ -15,6 +15,7 @@ If you are new to waveforms, go from top to bottom.
 | How the voltage on a wire moves, and how a part reads it: slow edges, ringing, noise, thresholds, 3.3 V and 5 V, data sheets | [**What a signal is**](signal/) | [<img src="signal/picture.svg" width="360" alt="">](signal/) |
 | How fast to record: one signal compared at different rates. Aim for 5 to 10 times the signal you want to see | [**Sample rate**](sampling-speed/) | [<img src="sampling-speed/picture.svg" width="360" alt="">](sampling-speed/) |
 | What to use: logic analyzer or oscilloscope, how many lines, USB and memory, on a screen or left to CI and AI | [**Choosing an instrument**](choosing/) | [<img src="choosing/picture.svg" width="360" alt="">](choosing/) |
+| How to connect it: the ground, bringing 5 V down, how the probe changes the signal, the order of steps, dangerous connections | [**Connecting the instrument**](connecting/) | [<img src="connecting/picture.svg" width="360" alt="">](connecting/) |
 | From the shape of an odd waveform to its cause and its cure | [**Which noise is it?**](noise/) | [<img src="signal/crossing.svg" width="360" alt="">](noise/) |
 
 Next, the normal sample of the bus you use. Each begins with what the lines do and what the words mean: [I2C](i2c-clean/), [UART](uart-clean/), [SPI](spi-clean/), [I2S](i2s-clean/), [CAN](can-clean/), [RGB LEDs](led-order/).
@@ -40,6 +41,7 @@ Start here for thin lines and odd shapes, or for a clean wave that does not get 
 | What you see | Sample | |
 |---|---|---|
 | The clock's pulses are of all widths, and no bus is found | [Recorded too slowly: the signal looks like something else](slow-sampling/) | [<img src="slow-sampling/picture.svg" width="360" alt="">](slow-sampling/) |
+| It fails only now and then, and never while you are watching | [Catching a fault that happens only now and then: long recordings and triggers](rare-fault/) | [<img src="rare-fault/picture.svg" width="360" alt="">](rare-fault/) |
 | You want to read what is in a CSV saved by an oscilloscope | [Oscilloscope: open a saved CSV and read what is in it](scope-csv/) | [<img src="scope-csv/picture.svg" width="360" alt="">](scope-csv/) |
 
 ## I2C

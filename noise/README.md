@@ -530,7 +530,7 @@ A ground wire has a little resistance. When the large current of a motor or of L
 
 An odd waveform does not always mean a bad circuit. The way you measure may cause it. Check this before you start to repair.
 
-- **Thin lines on many channels at once**: suspect the analyzer's ground. Connect it by a short wire to a ground near the signals, and capture again.
+- **Thin lines on many channels at once**: suspect the analyzer's ground. Connect it by a short wire to a ground near the signals, and capture again ([good and bad ways to connect](../connecting/README.md)).
 - **Pulses of one sample**: they may really be thinner still, and there are probably others that were missed. Capture faster ([what the rate changes](../sampling-speed/README.md)).
 - **The fault changes when you connect it**: the analyzer's wire and input add about 10 pF. That may slow a rise, or calm a swing so that the fault seems cured.
 - **The bus may not mind**: the inputs of 400 kHz I2C parts have to ignore pulses up to 50 ns. The clock input of an SPI part ignores almost none. The same thin line means nothing on I2C and is fatal on SPI.

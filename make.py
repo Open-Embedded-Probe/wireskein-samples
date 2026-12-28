@@ -736,6 +736,73 @@ def loose_wires():
             "LONG WIRES": np.clip(good + picked, -0.7, 4.0)}, []
 
 
+def grounds():
+    """One slow line measured with the analyzer's ground beside it, at the far end of the board, and not connected. Far:
+    each edge's current comes back through a long loop, and the ground itself rings. None: what the analyzer calls 0 V
+    is what its inputs' leakage makes of the lines."""
+    hz, end = RATE["connecting"], 24e-6
+    clock = [(0, 0), *((2e-6 + 1e-6 * k, 1 - k % 2) for k in range(20))]
+    line = [(0, 1), (6.5e-6, 0), (16.5e-6, 1)]
+    t = np.arange(round(end * hz)) / hz
+    bounce = np.zeros(len(t))
+    for at, level in clock[1:] + line[1:]:
+        x = np.maximum(t - at, 0)
+        bounce += (t >= at) * (1 if level else -1) * 3.6 * np.exp(-x / 60e-9) * np.sin(2 * np.pi * 8e6 * x)
+    c, good = driven(clock, end, slew=8e-9, hz=hz), driven(line, end, slew=8e-9, hz=hz)
+    lost = 0.45 * c + 0.45 * good - 0.7                       # (where the analyzer's ground goes, from the board's)
+    return {"CLOCK": c, "GND NEAR": good + 0.04 * bounce, "GND FAR": np.clip(good - bounce, -0.7, 4.0),
+            "NO GND": np.clip(good - lost, -0.7, 4.0)}, []
+
+
+def dividers():
+    """A signal of 5 V taken down to 3.3 V by two pairs of resistors, against the 30 pF of a wire and an input."""
+    hz, half = RATE["divider"], 125e-9
+    steps = [(0, 0), *((0.6e-6 + half * k, 1 - k % 2) for k in range(8)), *((2.6e-6 + half * k, 1 - k % 2) for k in range(8)),
+             (4.6e-6, 1), (6e-6, 0)]
+    c = 30e-12
+    return {"5V SIGNAL": driven(steps, 7.5e-6, 5.0, 3e-9, hz),
+            "1k + 2k": driven(steps, 7.5e-6, 5 * 2 / 3, 1e3 * 2 / 3 * c, hz),
+            "10k + 20k": driven(steps, 7.5e-6, 5 * 2 / 3, 10e3 * 2 / 3 * c, hz)}, []
+
+
+def probe_loads():
+    """An I2C clock of 400 kHz with a pull-up of 4.7 kOhm, on its own (50 pF), with a x10 probe's 12 pF on it and with a
+    x1 probe's 100 pF."""
+    hz, end = RATE["probe-load"], 24e-6
+    steps = [(0, 1), *((2e-6 + 2.5e-6 * (k // 2) + (1.3e-6 if k % 2 else 0), k % 2) for k in range(16))]
+    return {n: volts(steps, end, 4.7e3 * (50e-12 + c), HZ=hz)
+            for n, c in (("NO PROBE", 0), ("x10 PROBE", 12e-12), ("x1 PROBE", 100e-12))}, []
+
+
+def rare(cut=False):
+    """A sensor board's line of text a second for 24 s, 4800 baud. A motor beside it starts four times, and its spikes
+    get into the wire; only once does that fall into the text. The receiver raises FAIL when a line makes no sense.
+    `cut`: what a trigger on FAIL keeps, 1.1 s before it (the line before, a good one) and 0.1 s after."""
+    hz, rng, end = RATE["rare-fault"], np.random.default_rng(12), 24.0
+    v, hit = np.full(round(end * hz), VDD), 14.504
+    for k in range(24):
+        steps, long = uart(b"temp=25.%d\r\n" % (3 + k % 4), 4800)
+        a = round((k + 0.5) * hz)
+        one = driven(steps, long, slew=1e-6, hz=hz)
+        v[a:a + len(one)] = one
+    motor, failed = np.zeros(len(v)), np.zeros(len(v))
+    for at in (3.2, 8.75, hit, 19.9):
+        motor[round(at * hz):round((at + 1.6) * hz)] = VDD
+        t = at
+        while t < at + 9e-3:
+            a = round(t * hz)
+            b = a + rng.integers(1, 5)
+            v[a:b] = VDD - v[a:b] + rng.normal(0, 0.2)
+            t += rng.uniform(0.15e-3, 0.8e-3)
+    bad = round((14.5 + 28e-3) * hz)
+    failed[bad:bad + round(0.3 * hz)] = VDD
+    lines = {"TXD": np.clip(v, -0.3, 3.6), "MOTOR": motor, "FAIL": failed}
+    if not cut:
+        return lines, []
+    a, b = bad - round(1.1 * hz), bad + round(0.1 * hz)
+    return {k: x[a:b] for k, x in lines.items()}, [(bad - a, None, "trigger", "FAIL")]
+
+
 def spi_ringing():
     """The clock over a long wire with no resistor: each edge crosses the input's threshold again on its way back."""
     spi = SPI()
@@ -1810,9 +1877,18 @@ SAMPLES["eeprom-writable"] = (lambda: eeprom_wp("eeprom-writable", SETTING), {"e
 SAMPLES["ads-early"] = (lambda: ads1115(False), {"picture": ("17.8ms", "19.6ms"), "read": ("19.17ms", "19.37ms")}, "i2c", [
     "AIN0 0.82037 V", "AIN1 3.30150 V"] * 2)
 SAMPLES["ads-waited"] = (lambda: ads1115(True), {"ads-waited": ("18.6ms", "28.6ms")}, "i2c", ["AIN0 3.30150 V", "AIN1 0.82037 V"] * 2)
+SAMPLES["connecting"] = (grounds, {"picture": None}, None, {
+    "CLOCK": {"does": "clock"}, "GND NEAR": {"changes": 2}, "GND FAR": {"changes": 22}, "NO GND": {"does": "voltage"}})
+SAMPLES["divider"] = (dividers, {"divider": None}, None, {
+    "5V SIGNAL": {"does": "bursts"}, "1k + 2k": {"does": "bursts"}, "10k + 20k": {"does": "voltage"}})
+SAMPLES["probe-load"] = (probe_loads, {"probe-load": None}, None, {
+    x: {"does": "clock", "freq_hz": 400_000.0} for x in ("NO PROBE", "x10 PROBE", "x1 PROBE")})
+SAMPLES["rare-fault"] = (rare, {"picture": None, "zoom": ("14.49s", "14.54s"), "harmless": ("8.745s", "8.765s")}, "uart", [
+    *(f"temp=25.{3 + k % 4}" for k in range(14)), "tem\x92\xfftemp=25.6", *(f"temp=25.{3 + k % 4}" for k in range(16, 24))])
+SAMPLES["rare-trigger"] = (lambda: rare(True), {"rare-trigger": None}, "uart", ["temp=25.4", "temp<25.5"])
 EEPROMS = ("eeprom-busy", "eeprom-waited", "eeprom-page", "eeprom-paged", "eeprom-protected", "eeprom-writable")
 # more recordings of a page
-DIR = {"eeprom-writable": "eeprom-protected", "ads-waited": "ads-early", "shape-speed": "sampling-speed", "spike-speed": "sampling-speed", "threshold": "choosing", "loose-wires": "choosing", "mpu-awake": "mpu-asleep", "rtc-set": "rtc-lost", "gps-found": "gps-no-fix", "eeprom-waited": "eeprom-busy", "eeprom-paged": "eeprom-page", "button-pulled": "button-floating", "stepper-good": "stepper-dir", "fast-enough": "slow-sampling", "just-enough": "slow-sampling", "one-sensor": "i2c-same-address", "spi-shared-good": "spi-shared-miso", "rs485-answered": "rs485-early", "ds18b20-none": "ds18b20", "sd-answers": "sd-no-answer"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
+DIR = {"divider": "connecting", "probe-load": "connecting", "rare-trigger": "rare-fault", "eeprom-writable": "eeprom-protected", "ads-waited": "ads-early", "shape-speed": "sampling-speed", "spike-speed": "sampling-speed", "threshold": "choosing", "loose-wires": "choosing", "mpu-awake": "mpu-asleep", "rtc-set": "rtc-lost", "gps-found": "gps-no-fix", "eeprom-waited": "eeprom-busy", "eeprom-paged": "eeprom-page", "button-pulled": "button-floating", "stepper-good": "stepper-dir", "fast-enough": "slow-sampling", "just-enough": "slow-sampling", "one-sensor": "i2c-same-address", "spi-shared-good": "spi-shared-miso", "rs485-answered": "rs485-early", "ds18b20-none": "ds18b20", "sd-answers": "sd-no-answer"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -1821,10 +1897,10 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"ads-early": 5_000_000, "ads-waited": 5_000_000, "shape-speed": 500_000_000, "sampling-speed": 200_000_000, "spike-speed": 200_000_000, "loose-wires": 200_000_000, "mpu-asleep": 10_000_000, "mpu-awake": 10_000_000, "rtc-lost": 5_000_000, "rtc-set": 5_000_000, "gps-no-fix": 500_000, "gps-found": 500_000, **dict.fromkeys(EEPROMS, 5_000_000), "button-floating": 100_000, "button-pulled": 100_000, "stepper-dir": 20_000_000, "stepper-good": 20_000_000, "slow-sampling": 5_000_000, "just-enough": 10_000_000, "fast-enough": 50_000_000, "uart-boot": 5_000_000, "rs485-early": 1_000_000, "rs485-answered": 1_000_000, "spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
+RATE = {"connecting": 200_000_000, "divider": 400_000_000, "probe-load": 50_000_000, "rare-fault": 50_000, "rare-trigger": 50_000, "ads-early": 5_000_000, "ads-waited": 5_000_000, "shape-speed": 500_000_000, "sampling-speed": 200_000_000, "spike-speed": 200_000_000, "loose-wires": 200_000_000, "mpu-asleep": 10_000_000, "mpu-awake": 10_000_000, "rtc-lost": 5_000_000, "rtc-set": 5_000_000, "gps-no-fix": 500_000, "gps-found": 500_000, **dict.fromkeys(EEPROMS, 5_000_000), "button-floating": 100_000, "button-pulled": 100_000, "stepper-dir": 20_000_000, "stepper-good": 20_000_000, "slow-sampling": 5_000_000, "just-enough": 10_000_000, "fast-enough": 50_000_000, "uart-boot": 5_000_000, "rs485-early": 1_000_000, "rs485-answered": 1_000_000, "spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
 # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
-RANGE = {"shape-speed": (0.7, 4.8), "loose-wires": (0.7, 4.8), "spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),
+RANGE = {"shape-speed": (0.7, 4.8), "connecting": (0.7, 4.8), "divider": (0.5, 6.0), "loose-wires": (0.7, 4.8), "spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),
          "level-over": (0.5, 6.0), "dimmer": (2.5, 6.5)}
 # The voltages drawn on one scale (in V; else each as high as its lane), and the lines as an input at the other end takes
 # them: (its name, of which voltage, low below, high above). WireSkein's own threshold suits the signal, whatever its
@@ -1839,6 +1915,13 @@ SHOWN = {
         ("THRESHOLD 1.5V", "1.8V SIGNAL", 1.5, 1.5), ("THRESHOLD 0.9V", "1.8V SIGNAL", 0.9, 0.9)]},
     "loose-wires": {"range": (-0.7, 4.0), "own": False, "inputs": [
         ("SHORT: LOGIC", "SHORT WIRES", 1.5, 1.5), ("LONG: LOGIC", "LONG WIRES", 1.5, 1.5)]},
+    "connecting": {"range": (-0.7, 4.0), "own": False, "inputs": [
+        ("NEAR: LOGIC", "GND NEAR", 1.5, 1.5), ("FAR: LOGIC", "GND FAR", 1.5, 1.5), ("NONE: LOGIC", "NO GND", 1.5, 1.5)]},
+    "divider": {"range": (-0.3, 5.3), "own": False, "inputs": [
+        ("1k + 2k: LOGIC", "1k + 2k", 0.8, 2.0), ("10k + 20k: LOGIC", "10k + 20k", 0.8, 2.0)]},
+    "probe-load": {"range": (-0.3, 3.6), "own": False, "inputs": [
+        ("NONE: LOGIC", "NO PROBE", 0.99, 2.31), ("x10: LOGIC", "x10 PROBE", 0.99, 2.31),
+        ("x1: LOGIC", "x1 PROBE", 0.99, 2.31)]},
     "uart-low-voltage": {"range": (-0.3, 5.3), "inputs": [("5V INPUT", "TX", 3.5, 3.5)], "own": True},
     "uart-tx-tx": {"range": (-0.3, 3.6), "inputs": [("3.3V INPUT", "TX", 0.8, 2.0)], "own": True},
     "led-level": {"range": (-0.3, 5.3), "inputs": [], "own": True},
