@@ -11,7 +11,7 @@ Instruments for looking at waveforms come in many kinds and at many prices. This
 If you are in a hurry:
 
 - **Your first instrument**, for a microcontroller and its sensors: a logic analyzer. We suggest an **ESP32-P4** board with the OEP firmware.
-- **More than 8 lines, or signals above 10 MHz**: a USB 3 instrument, such as **WeAct's CH32H417 board** or a **Sipeed SLogic**.
+- **More than 8 lines, or signals above 10 MHz**: a USB 3 instrument, such as **WeAct Studio's Logic Analyzer V2** or a **Sipeed SLogic**.
 - **The voltage or the shape is wrong**: you need an oscilloscope. A logic analyzer cannot stand in for it.
 - **One instrument for both**: an oscilloscope with digital inputs (MSO), or a USB instrument with many functions. For up to 4 lines, an ordinary 4-channel oscilloscope can read the data too.
 - **Nobody looks at a screen** (tests in CI, or an AI does the work): before anything else, ask **whether a program can control it**.
@@ -215,7 +215,7 @@ Aim for 10 times the signal, as the page on the [sample rate](../sampling-speed/
 | Streaming instrument | 4 lines (one SPI bus) | 8 lines |
 |---|---|---|
 | USB 2.0 (40 MB/s) | 80 MS/s: up to 8 MHz | 40 MS/s: up to 4 MHz |
-| CH32H417 (5 Gbps, 200 MS/s at most) | 200 MS/s: up to 20 MHz | 200 MS/s: up to 20 MHz |
+| WeAct Logic Analyzer V2 (5 Gbps, 200 MS/s at most) | 200 MS/s: up to 20 MHz | 200 MS/s: up to 20 MHz |
 | SLogic32U3 (10 Gbps, 1400 MS/s on 4 lines) | 1400 MS/s: up to 140 MHz | 800 MS/s: up to 80 MHz |
 
 For I2C, UART, CAN, and SPI up to a few MHz, USB 2.0 is enough.
@@ -289,11 +289,11 @@ The reverse holds too: with long wires in a bundle, an expensive instrument pick
 
 ### What voltage may you connect?
 
-Some instruments use the pins of a microcontroller directly as inputs: ESP32-P4, CH32H417, Raspberry Pi Pico. **They take 3.3 V at most, and a 5 V signal connected directly may destroy them.** Bring a 5 V line down with [two resistors](../signal/README.md#too-high-and-it-destroys-the-part), or put a level shifter in between.
+Some instruments use the pins of a microcontroller directly as inputs: ESP32-P4, WeAct Logic Analyzer V2, Raspberry Pi Pico. **They take 3.3 V at most, and a 5 V signal connected directly may destroy them.** Bring a 5 V line down with [two resistors](../signal/README.md#too-high-and-it-destroys-the-part), or put a level shifter in between.
 
 ## Choosing for real
 
-These are instruments that record logic, with the figures the makers publish, as of December 2026; every rate is a maximum. Those of the ESP32-P4 and the CH32H417 were measured with the OEP firmware. The others were not measured for this page.
+These are instruments that record logic, with the figures the makers publish, as of December 2026; every rate is a maximum. Those of the ESP32-P4 and the WeAct Logic Analyzer V2 were measured with the OEP firmware. The others were not measured for this page.
 
 | Instrument | Connection | Streams | Memory | Threshold | Good for |
 |---|---|---|---|---|---|
@@ -302,7 +302,7 @@ These are instruments that record logic, with the figures the makers publish, as
 | **ESP32-P4 (OEP)** | USB 2.0 | 8 lines at 40, 4 at 80, 2 at 160 MS/s | short recordings of 16 lines at 160 MS/s | fixed | **a first instrument** |
 | Kingst LA1010 | USB 2.0 | 16 lines at 16, 6 at 50, 3 at 100 MS/s | none | -4 to +4 V | 1.8 V signals; less noise |
 | Kingst LA2016 | USB 2.0 | — | 16 lines at 200 MS/s, 50 million measurements a line | -4 to +4 V | short recordings of fast signals |
-| **WeAct CH32H417 (OEP)** | USB 3, 5 Gbps | 8 lines at 200, 16 at 160 MS/s | none | depends on the board's supply setting | **16 lines for long, at a low price** |
+| **WeAct Logic Analyzer V2 (OEP)**<br>its chip is a CH32H417 | USB 3, 5 Gbps | 8 lines at 200, 16 at 160 MS/s | none | depends on the board's supply setting | **16 lines for long, at a low price** |
 | Sipeed SLogic16U3 | USB 3, 5 Gbps | 16 lines at 200, 8 at 400, 4 at 800 MS/s | — | 0 to 6 V | fast signals; 5 V directly |
 | Sipeed SLogic32U3 | USB 3.2, 10 Gbps | 32 lines at 200, 16 at 400, 8 at 800 MS/s | — | 0 to 6 V | many lines, and fast |
 | Digilent Analog Discovery 3 | USB 2.0 | about 10 MS/s in total | 16 lines at 125 MS/s, 32,768 points a line | fixed (for 3.3 V, accepts 5 V) | everything in one; learning and trying out circuits |
@@ -320,7 +320,9 @@ With the firmware of [OEP (Open Embedded Probe)](https://github.com/Open-Embedde
 - Choose **a board that brings out the High Speed USB port**. Through a USB-to-serial chip alone it is very slow.
 - Its inputs take 3.3 V at most, and the threshold is fixed.
 
-### WeAct's CH32H417: for 16 lines, or faster signals
+### WeAct Logic Analyzer V2: for 16 lines, or faster signals
+
+This is a small board that WeAct Studio sells under the name **Logic Analyzer V2**. The chip on it is WCH's **CH32H417**, but shops may not mention that, so search for the product name. Where the OEP documents say CH32H417, they mean the chip on this board.
 
 For a USB 3 board it is very cheap. It takes the OEP firmware too.
 
@@ -333,7 +335,7 @@ For a USB 3 board it is very cheap. It takes the OEP firmware too.
 
 ### SLogic32U3: when you want room to spare
 
-Its USB runs at 10 Gbps, so it carries twice as much as the CH32H417. With 16 lines at 400 MS/s, it records even SPI at 40 MHz at 10 times. You can set the threshold too. But the computer also needs a 10 Gbps port. On a 5 Gbps port you get half the rate or less.
+Its USB runs at 10 Gbps, so it carries twice as much as the WeAct Logic Analyzer V2. With 16 lines at 400 MS/s, it records even SPI at 40 MHz at 10 times. You can set the threshold too. But the computer also needs a 10 Gbps port. On a 5 Gbps port you get half the rate or less.
 
 ### Kingst and other USB 2.0 instruments
 
@@ -357,12 +359,12 @@ The OEP firmware makes it a logic analyzer with 8 lines. But its USB runs at onl
 
 | Instrument | How |
 |---|---|
-| OEP probes (ESP32-P4, CH32H417, Pico and others) | connect it by USB, and it is in the list of devices |
+| OEP probes (ESP32-P4, WeAct Logic Analyzer V2, Pico and others) | connect it by USB, and it is in the list of devices |
 | FX2 boards, Kingst LA2016, DSLogic and others | with `sigrok-cli` of [sigrok](https://sigrok.org/) installed, it is in the list of devices |
 | Instruments whose maker offers its own sigrok-cli | tell WireSkein where that program is |
 | Anything else (Saleae, oscilloscopes) | record and save with the maker's software, then open the file |
 
-sigrok-cli is a command-line program that records from many instruments. Some makers offer a version of it with their own instrument added. For a WeAct board with the firmware it came with, that is `u3logicanalyzer-cli`. The name does not matter: if it is used in the same way as sigrok-cli, add its path in WireSkein under Settings, Devices. Section 5 of [WireSkein's page on devices](https://github.com/open-embedded-probe/wireskein/blob/main/docs/devices.md) has the details.
+sigrok-cli is a command-line program that records from many instruments. Some makers offer a version of it with their own instrument added. For a WeAct Logic Analyzer V2 with the firmware it came with, that is `u3logicanalyzer-cli`. The name does not matter: if it is used in the same way as sigrok-cli, add its path in WireSkein under Settings, Devices. Section 5 of [WireSkein's page on devices](https://github.com/open-embedded-probe/wireskein/blob/main/docs/devices.md) has the details.
 
 - Through sigrok-cli you make **one recording of a set length**. You cannot watch it as it runs.
 - Which instruments work depends on sigrok-cli and the versions made from it. Before you buy, check that the maker mentions sigrok or PulseView.
@@ -372,7 +374,7 @@ sigrok-cli is a command-line program that records from many instruments. Some ma
 
 1. **Is it the voltage, or the data?** Voltage: an oscilloscope. Data: a logic analyzer. Both in one: an MSO, or a USB instrument with many functions.
 2. **Who operates it, and where?** With your hands on the circuit: one with a screen and knobs. At the computer: a USB one. By CI or an AI: one that runs from commands.
-3. **How many lines?** Up to 8: an ESP32-P4. More: a CH32H417 or an SLogic.
+3. **How many lines?** Up to 8: an ESP32-P4. More: a WeAct Logic Analyzer V2 or an SLogic.
 4. **How many MHz is the fastest signal?** Check that you get 5 to 10 times that with your number of lines.
 5. **Do you know when it happens?** If not, take an instrument that streams.
 6. **How many volts?** At 1.8 V or less, one with a threshold you can set. At 5 V, one that accepts 5 V, or something to bring it down.
@@ -385,4 +387,4 @@ sigrok-cli is a command-line program that records from many instruments. Some ma
 
 ### Where the figures come from
 
-[Kingst's products](http://www.qdkingst.com/en/products) ・ [Sipeed SLogic16U3](https://wiki.sipeed.com/hardware/en/logic_analyzer/slogic16u3/Introduction) (with a table that compares it to the SLogic32U3) ・ [Saleae's comparison](https://saleae.com/compare-logic) ・ [Analog Discovery 3 specifications](https://studica.com/images/uploaded/Resources/Digilent/Analog_Discovery_3_specifications.pdf) ・ [PicoScope 2000](https://www.picotech.com/oscilloscope/2000/picoscope-2000-overview) ・ [RIGOL DHO900](https://www.rigol.com/intl/products/oscilloscope/DHO900.html) ・ [Saleae's API](https://docs.saleae.com/) ・ [the WeAct board at CNX Software](https://www.cnx-software.com/2026/11/12/weact-logic-analyzer-v2-a-10-usb-3-0-logic-analyzer-board-compatible-with-sigrok-pulseview/) ・ [capturing with OEP probes](https://github.com/Open-Embedded-Probe/oep-probe-arduino/blob/main/docs/guide/capture.md)
+[Kingst's products](http://www.qdkingst.com/en/products) ・ [Sipeed SLogic16U3](https://wiki.sipeed.com/hardware/en/logic_analyzer/slogic16u3/Introduction) (with a table that compares it to the SLogic32U3) ・ [Saleae's comparison](https://saleae.com/compare-logic) ・ [Analog Discovery 3 specifications](https://studica.com/images/uploaded/Resources/Digilent/Analog_Discovery_3_specifications.pdf) ・ [PicoScope 2000](https://www.picotech.com/oscilloscope/2000/picoscope-2000-overview) ・ [RIGOL DHO900](https://www.rigol.com/intl/products/oscilloscope/DHO900.html) ・ [Saleae's API](https://docs.saleae.com/) ・ [the WeAct Logic Analyzer V2 at CNX Software](https://www.cnx-software.com/2026/11/12/weact-logic-analyzer-v2-a-10-usb-3-0-logic-analyzer-board-compatible-with-sigrok-pulseview/) ・ [capturing with OEP probes](https://github.com/Open-Embedded-Probe/oep-probe-arduino/blob/main/docs/guide/capture.md)

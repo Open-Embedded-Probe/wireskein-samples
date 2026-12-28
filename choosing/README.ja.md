@@ -11,7 +11,7 @@
 急いでいる人のための結論です。
 
 - **最初の 1 台**: マイコンとセンサーの通信を見るなら、ロジックアナライザーです。**ESP32-P4** のボードに OEP のファームウェアを書いたものをおすすめします。
-- **線が 9 本以上ある、または 10 MHz を超える信号を見たい**: USB 3 の機材（**WeAct の CH32H417**、**Sipeed の SLogic** など）にします。
+- **線が 9 本以上ある、または 10 MHz を超える信号を見たい**: USB 3 の機材（**WeAct Studio の Logic Analyzer V2**、**Sipeed の SLogic** など）にします。
 - **電圧がおかしい、形がおかしい**: オシロスコープが要ります。ロジックアナライザーでは代わりになりません。
 - **1 台だけで両方やりたい**: デジタル入力の付いたオシロスコープ（MSO）か、USB の多機能測定器にします。見る線が 4 本までなら、ふつうの 4ch のオシロスコープでも中身を読めます。
 - **人が画面を見ない使い方**（CI のテスト、AI に任せる）: 性能より先に、**プログラムから動かせるか**で選びます。
@@ -215,7 +215,7 @@ WireSkein は、据え置きのオシロスコープを直接は操作しませ�
 | 流し続ける機材 | 4 本（SPI が 1 つ） | 8 本 |
 |---|---|---|
 | USB 2.0（40 MB/s） | 80 MS/s → 8 MHz まで | 40 MS/s → 4 MHz まで |
-| CH32H417（5 Gbps、最大 200 MS/s） | 200 MS/s → 20 MHz まで | 200 MS/s → 20 MHz まで |
+| WeAct Logic Analyzer V2（5 Gbps、最大 200 MS/s） | 200 MS/s → 20 MHz まで | 200 MS/s → 20 MHz まで |
 | SLogic32U3（10 Gbps、4 本なら 1400 MS/s） | 1400 MS/s → 140 MHz まで | 800 MS/s → 80 MHz まで |
 
 I2C、UART、CAN、数 MHz までの SPI なら、USB 2.0 で足ります。
@@ -289,11 +289,11 @@ I2C、UART、CAN、数 MHz までの SPI なら、USB 2.0 で足ります。
 
 ### 受けられる電圧
 
-マイコンのピンをそのまま入力に使う機材（ESP32-P4、CH32H417、Raspberry Pi Pico）は、**3.3 V までです。5 V の信号を直接つなぐと壊れることがあります**。5 V の線は、[抵抗 2 本で分けて](../signal/README.ja.md#高すぎると壊れる)下げるか、間に電圧を変換する部品を入れます。
+マイコンのピンをそのまま入力に使う機材（ESP32-P4、WeAct Logic Analyzer V2、Raspberry Pi Pico）は、**3.3 V までです。5 V の信号を直接つなぐと壊れることがあります**。5 V の線は、[抵抗 2 本で分けて](../signal/README.ja.md#高すぎると壊れる)下げるか、間に電圧を変換する部品を入れます。
 
 ## 実際に選ぶ
 
-ロジックを取る機材を並べました。2026 年 12 月に、各社が公表している数字です。速さは「最大で」です。ESP32-P4 と CH32H417 は、OEP のファームウェアで実際に測って決めた値です。ほかの機材は、このページのために測ったものではありません。
+ロジックを取る機材を並べました。2026 年 12 月に、各社が公表している数字です。速さは「最大で」です。ESP32-P4 と WeAct Logic Analyzer V2 は、OEP のファームウェアで実際に測って決めた値です。ほかの機材は、このページのために測ったものではありません。
 
 | 機材 | つなぎ方 | 流し続ける速さ | メモリー | しきい値 | 向いている使い方 |
 |---|---|---|---|---|---|
@@ -302,7 +302,7 @@ I2C、UART、CAN、数 MHz までの SPI なら、USB 2.0 で足ります。
 | **ESP32-P4（OEP）** | USB 2.0 | 8 本 40、4 本 80、2 本 160 MS/s | 短い記録なら 16 本 160 MS/s | 固定 | **最初の 1 台** |
 | Kingst LA1010 | USB 2.0 | 16 本 16、6 本 50、3 本 100 MS/s | なし | -4〜+4 V | 1.8 V の信号。ノイズを減らしたいとき |
 | Kingst LA2016 | USB 2.0 | — | 16 本 200 MS/s、線 1 本に 5000 万回 | -4〜+4 V | 速い信号の、短い記録 |
-| **WeAct CH32H417（OEP）** | USB 3、5 Gbps | 8 本 200、16 本 160 MS/s | なし | ボードの電源の設定で変わる | **安く、16 本を長く** |
+| **WeAct Logic Analyzer V2（OEP）**<br>チップは CH32H417 | USB 3、5 Gbps | 8 本 200、16 本 160 MS/s | なし | ボードの電源の設定で変わる | **安く、16 本を長く** |
 | Sipeed SLogic16U3 | USB 3、5 Gbps | 16 本 200、8 本 400、4 本 800 MS/s | — | 0〜6 V | 速い信号。5 V も直接 |
 | Sipeed SLogic32U3 | USB 3.2、10 Gbps | 32 本 200、16 本 400、8 本 800 MS/s | — | 0〜6 V | 線が多く、しかも速いとき |
 | Digilent Analog Discovery 3 | USB 2.0 | 合計で約 10 MS/s | 16 本 125 MS/s、線 1 本に 32,768 点 | 固定（3.3 V 用、5 V も可） | 1 台で何でも。学習や試作 |
@@ -320,7 +320,9 @@ I2C、UART、CAN、数 MHz までの SPI なら、USB 2.0 で足ります。
 - **High Speed の USB の口が出ているボード**を選びます。USB とシリアルの変換チップの口しか使えないと、とても遅くなります。
 - 入力は 3.3 V までで、しきい値は固定です。
 
-### WeAct の CH32H417: 16 本、または速い信号に
+### WeAct Logic Analyzer V2: 16 本、または速い信号に
+
+WeAct Studio が「**Logic Analyzer V2**」という製品名で売っている、小さなボードです。中のチップは WCH の **CH32H417** ですが、商品名には書かれていないことがあるので、探すときは製品名を使います。OEP の説明に「CH32H417」とあれば、このボードのチップのことです。
 
 USB 3 のボードとしては、とても安いものです。これにも OEP のファームウェアを書けます。
 
@@ -333,7 +335,7 @@ USB 3 のボードとしては、とても安いものです。これにも OEP 
 
 ### SLogic32U3: 余裕がほしいとき
 
-USB が 10 Gbps なので、CH32H417 の 2 倍運べます。16 本で 400 MS/s なら、40 MHz の SPI も 10 倍で取れます。しきい値も変えられます。ただし、パソコンの側にも 10 Gbps の口が要ります。5 Gbps の口につなぐと、速さは半分以下になります。
+USB が 10 Gbps なので、WeAct Logic Analyzer V2 の 2 倍運べます。16 本で 400 MS/s なら、40 MHz の SPI も 10 倍で取れます。しきい値も変えられます。ただし、パソコンの側にも 10 Gbps の口が要ります。5 Gbps の口につなぐと、速さは半分以下になります。
 
 ### Kingst などの USB 2.0 の機材
 
@@ -357,12 +359,12 @@ OEP のファームウェアで、8 本のロジックアナライザーにな�
 
 | 機材 | 使い方 |
 |---|---|
-| OEP のプローブ（ESP32-P4、CH32H417、Pico など） | USB でつなぐと、デバイスの一覧に出る |
+| OEP のプローブ（ESP32-P4、WeAct Logic Analyzer V2、Pico など） | USB でつなぐと、デバイスの一覧に出る |
 | FX2 のボード、Kingst LA2016、DSLogic など | [sigrok](https://sigrok.org/) の `sigrok-cli` を入れておくと、デバイスの一覧に出る |
 | メーカーが、独自の sigrok-cli を配っている機材 | そのプログラムの場所を、WireSkein に登録する |
 | それ以外（Saleae、オシロスコープなど） | メーカーのソフトで取って保存し、そのファイルを開く |
 
-sigrok-cli は、たくさんの機材に対応した、コマンドで動く取り込みのソフトです。メーカーが自社の機材を足した派生版を配っていることがあります。たとえば、WeAct のボードを買ったときのファームウェアのまま使うなら、`u3logicanalyzer-cli` です。名前が違っても、使い方が sigrok-cli と同じなら、WireSkein の「設定」→「デバイス」で場所を足すだけで使えます。くわしくは [WireSkein の説明](https://github.com/open-embedded-probe/wireskein/blob/main/docs/devices.ja.md)の §5 にあります。
+sigrok-cli は、たくさんの機材に対応した、コマンドで動く取り込みのソフトです。メーカーが自社の機材を足した派生版を配っていることがあります。たとえば、WeAct Logic Analyzer V2 を買ったときのファームウェアのまま使うなら、`u3logicanalyzer-cli` です。名前が違っても、使い方が sigrok-cli と同じなら、WireSkein の「設定」→「デバイス」で場所を足すだけで使えます。くわしくは [WireSkein の説明](https://github.com/open-embedded-probe/wireskein/blob/main/docs/devices.ja.md)の §5 にあります。
 
 - sigrok-cli を通した取り込みは、**決めた長さを 1 回取る**だけです。流しながら見ることはできません。
 - 対応しているかどうかは、sigrok-cli とその派生版しだいです。買う前に、メーカーの説明で「sigrok」や「PulseView」への対応を確かめてください。
@@ -372,7 +374,7 @@ sigrok-cli は、たくさんの機材に対応した、コマンドで動く取
 
 1. **電圧の問題か、中身の問題か**。電圧ならオシロスコープ、中身ならロジックアナライザーです。1 台で両方なら、MSO か USB の多機能型です。
 2. **誰が、どこで操作するか**。手で触りながらなら画面とノブのあるもの、パソコンで見るなら USB 型、CI や AI に任せるならコマンドで動くものです。
-3. **線は何本か**。8 本までなら ESP32-P4、それより多ければ CH32H417 や SLogic です。
+3. **線は何本か**。8 本までなら ESP32-P4、それより多ければ WeAct Logic Analyzer V2 や SLogic です。
 4. **いちばん速い信号は何 MHz か**。その 5〜10 倍の速さが、その本数で出るかを見ます。
 5. **いつ起こるか分かっているか**。分からないなら、流し続けられる機材にします。
 6. **信号は何 V か**。1.8 V 以下ならしきい値を変えられるもの、5 V なら 5 V を受けられるものか、電圧を下げる部品を用意します。
@@ -385,4 +387,4 @@ sigrok-cli は、たくさんの機材に対応した、コマンドで動く取
 
 ### 数字の出典
 
-[Kingst の製品一覧](http://www.qdkingst.com/en/products) ・ [Sipeed SLogic16U3](https://wiki.sipeed.com/hardware/en/logic_analyzer/slogic16u3/Introduction)（SLogic32U3 との比較の表も） ・ [Saleae の比較](https://saleae.com/compare-logic) ・ [Analog Discovery 3 の仕様書](https://studica.com/images/uploaded/Resources/Digilent/Analog_Discovery_3_specifications.pdf) ・ [PicoScope 2000](https://www.picotech.com/oscilloscope/2000/picoscope-2000-overview) ・ [RIGOL DHO900](https://www.rigol.com/intl/products/oscilloscope/DHO900.html) ・ [Saleae の API](https://docs.saleae.com/) ・ [WeAct のボードの紹介（CNX Software）](https://www.cnx-software.com/2026/11/12/weact-logic-analyzer-v2-a-10-usb-3-0-logic-analyzer-board-compatible-with-sigrok-pulseview/) ・ [OEP のプローブの取り込み](https://github.com/Open-Embedded-Probe/oep-probe-arduino/blob/main/docs/guide/capture.ja.md)
+[Kingst の製品一覧](http://www.qdkingst.com/en/products) ・ [Sipeed SLogic16U3](https://wiki.sipeed.com/hardware/en/logic_analyzer/slogic16u3/Introduction)（SLogic32U3 との比較の表も） ・ [Saleae の比較](https://saleae.com/compare-logic) ・ [Analog Discovery 3 の仕様書](https://studica.com/images/uploaded/Resources/Digilent/Analog_Discovery_3_specifications.pdf) ・ [PicoScope 2000](https://www.picotech.com/oscilloscope/2000/picoscope-2000-overview) ・ [RIGOL DHO900](https://www.rigol.com/intl/products/oscilloscope/DHO900.html) ・ [Saleae の API](https://docs.saleae.com/) ・ [WeAct Logic Analyzer V2 の紹介（CNX Software）](https://www.cnx-software.com/2026/11/12/weact-logic-analyzer-v2-a-10-usb-3-0-logic-analyzer-board-compatible-with-sigrok-pulseview/) ・ [OEP のプローブの取り込み](https://github.com/Open-Embedded-Probe/oep-probe-arduino/blob/main/docs/guide/capture.ja.md)
