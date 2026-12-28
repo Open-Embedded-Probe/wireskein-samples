@@ -16,6 +16,19 @@ If you are in a hurry:
 - **One instrument for both**: an oscilloscope with digital inputs (MSO), or a USB instrument with many functions. For up to 4 lines, an ordinary 4-channel oscilloscope can read the data too.
 - **Nobody looks at a screen** (tests in CI, or an AI does the work): before anything else, ask **whether a program can control it**.
 
+The rest of the page goes into detail. Start wherever you like.
+
+| You want to know | Read |
+|---|---|
+| How the two differ, and which suits your symptom | [Which one to use](#which-one-to-use), [Using both together](#using-both-together) |
+| Benchtop, tablet or USB | [Shapes of oscilloscopes](#shapes-of-oscilloscopes) |
+| How to use one from CI or with an AI | [Who operates it, and where?](#who-operates-it-and-where) |
+| Whether 8 lines are enough, and whether USB 2.0 is | [How many lines do you need?](#how-many-lines-do-you-need) |
+| How long you can record | [Streaming, or a memory of its own](#streaming-or-a-memory-of-its-own) |
+| What the extra money buys | [What does a more expensive one do better?](#what-does-a-more-expensive-one-do-better) |
+| How actual instruments compare | [Choosing for real](#choosing-for-real) |
+| Only the order to decide in | [In short](#in-short-the-order-to-decide-in) |
+
 ## First: the two keep different things
 
 What is on a line is a voltage.
@@ -314,7 +327,7 @@ The reverse holds too: with long wires in a bundle, an expensive instrument pick
 
 ### What voltage may you connect?
 
-Some instruments use the pins of a microcontroller directly as inputs: ESP32-P4, WeAct Logic Analyzer V2, Raspberry Pi Pico. **They take 3.3 V at most, and a 5 V signal connected directly may destroy them.** Bring a 5 V line down with [two resistors](../signal/README.md#too-high-and-it-destroys-the-part), or put a level shifter in between.
+Some instruments use the pins of a microcontroller directly as inputs: ESP32-P4, WeAct Logic Analyzer V2, Raspberry Pi Pico. **They take 3.3 V at most, and a 5 V signal connected directly may destroy them.** Bring a 5 V line down with [two resistors](../signal/README.md#too-high-and-it-destroys-the-part), or put a level shifter in between. [Connecting the instrument](../connecting/README.md#a-5-v-signal-on-a-33-v-input) shows which resistors to take.
 
 ## Choosing for real
 
