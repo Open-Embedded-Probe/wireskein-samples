@@ -20,7 +20,15 @@
     <div class="container-lg px-3 my-5 markdown-body">
 {{ content }}
       <hr>
-      <p><a href="https://github.com/open-embedded-probe/wireskein-samples">GitHub</a></p>
+      <p>
+{%- if page.path != 'README.md' and page.path != 'README.ja.md' -%}
+{%- if page.path contains '.ja.' -%}
+        <a href="{{ '/README.ja.html' | relative_url }}">サンプルの一覧</a> ・
+{%- else -%}
+        <a href="{{ '/' | relative_url }}">All samples</a> ・
+{%- endif -%}
+{%- endif %}
+        <a href="https://github.com/open-embedded-probe/wireskein-samples">GitHub</a></p>
     </div>
   </body>
 </html>
