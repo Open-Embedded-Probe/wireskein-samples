@@ -1,6 +1,6 @@
 # I2C: a real temperature and humidity sensor
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How I2C works](../i2c-clean/#first-how-i2c-works)
 
 [![I2C: a real temperature and humidity sensor](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-sensor/i2c-sensor.wireskein)
 

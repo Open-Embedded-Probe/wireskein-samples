@@ -1,6 +1,6 @@
 # SPI: 液晶に描く
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [SPI のしくみ](../spi-clean/README.ja.md#はじめに-spi-のしくみ)
 
 [![SPI: 液晶に描く](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-display/spi-display.wireskein)
 

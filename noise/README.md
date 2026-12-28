@@ -2,32 +2,26 @@
 
 [All samples](../README.md) ・ [日本語](README.ja.md)
 
-It fails now and then. There are thin lines. Nothing arrives. The cause usually shows in the shape of the waveform. This page starts from the shape, and explains for each case **why it happens, what it breaks and how to cure it**.
+It fails now and then. There are thin lines. Nothing arrives. The cause usually shows in the shape of the waveform. This page begins with the basics, finds the cause from the shape, and explains for each case **why it happens, what it breaks and how to cure it**.
 
-Each section can be read by itself. Some explanations therefore come more than once; read only the part you need. If you would rather read about voltage and charge from the beginning, start with [what a signal is](../signal/).
+Each section can be read by itself. Some explanations therefore come more than once; read only the part you need. In a hurry? Go to [the table of shapes](#start-from-the-shape). If you would rather read about voltage and charge from the beginning, start with [what a signal is](../signal/).
 
-## Start from the shape
-
-| What you see | What tends to go wrong | Cause |
-|---|---|---|
-| Thin lines anywhere, also where the line should be at rest | It fails now and then | [A neighbouring wire leaks in](#a-neighbouring-wire-leaks-in) |
-| Thin lines right after steep edges, always as far from the edge | It fails with a slower clock too | [The edge rings](#the-edge-rings) |
-| Thin lines in the middle of slow edges | There are clocks too many | [The line passes the threshold slowly](#the-line-passes-the-threshold-slowly) |
-| No thin lines, but the highs are shorter than they should be | It works slowly and fails fast | [The rise is too slow](#the-rise-is-too-slow) |
-| A clean shape whose high is too low for the receiver | Nothing arrives, LEDs flicker | [The voltage is too low](#the-voltage-is-too-low) |
-| A clean shape whose high is above the receiver's supply | It worked and then died, or gets hot | [The voltage is too high](#the-voltage-is-too-high) |
-| A low that stops before it reaches 0 V | Nothing arrives, or it fails with more parts | [The low does not get low](#the-low-does-not-get-low) |
-| A voltage that wanders around the middle and changes when touched | It reacts to nothing | [Nothing drives the line](#nothing-drives-the-line) |
-| Many lines that move together | It fails when a motor runs | [The ground moves or is missing](#the-ground-moves-or-is-missing) |
-| High and low many times within a few ms, from one press | One press counts as many | [A button bounces](#a-button-bounces) |
-
-## Three things to know first
+## What to know first
 
 ### What is on the line is a voltage
 
 A digital line carries a voltage. The part that receives it reads high above a certain level and low below it. That level is the **threshold**.
 
 Noise matters only **when the voltage crosses the threshold**. If the line shakes without crossing it, the part notices nothing. If it crosses, even for a moment, the part may take it for a change.
+
+### Two things that drive a line high
+
+The same noise looks different depending on what drives the line.
+
+- **An ordinary output pin**: a transistor pulls hard, both to high and to low (tens of ohms). The line changes fast, and recovers at once when something disturbs it. Lines of UART and SPI are like this.
+- **A pull-up resistor**: the output only pulls low. A resistor to the supply (kilohms to tens of kilohms) brings the line back to high. It rises slowly and is easily disturbed. SCL and SDA of I2C are like this, and so is the line of a button.
+
+A voltage needs time to change because wires and input pins act as **small capacitors** that hold charge. Their size is the **capacitance**, given in pF (picofarads). The longer the wire and the more parts on it, the larger it is.
 
 ### The receiving part sets the threshold
 
@@ -54,6 +48,109 @@ How far the signal's high is above V<sub>IH</sub>, and its low below V<sub>IL</s
 A logic analyzer uses its own threshold to show high and low. WireSkein, when it makes a digital line of a voltage, picks a threshold that suits the signal. Neither of them is **the threshold of the part at the other end**.
 
 So a signal that is too low, or too high, looks clean on the screen. Where voltage matters, the pictures on this page also show the line as the receiving part takes it.
+
+## Start from the shape
+
+| What you see | What tends to go wrong | Cause |
+|---|---|---|
+| No thin lines, but the highs are shorter than they should be | It works slowly and fails fast | [The rise is too slow](#the-rise-is-too-slow) |
+| Thin lines in the middle of slow edges | There are clocks too many | [The line passes the threshold slowly](#the-line-passes-the-threshold-slowly) |
+| Thin lines anywhere, also where the line should be at rest | It fails now and then | [A neighbouring wire leaks in](#a-neighbouring-wire-leaks-in) |
+| Thin lines right after steep edges, always as far from the edge | It fails with a slower clock too | [The edge rings](#the-edge-rings) |
+| High and low many times within a few ms, from one press | One press counts as many | [A button bounces](#a-button-bounces) |
+| A clean shape whose high is too low for the receiver | Nothing arrives, LEDs flicker | [The voltage is too low](#the-voltage-is-too-low) |
+| A clean shape whose high is above the receiver's supply | It worked and then died, or gets hot | [The voltage is too high](#the-voltage-is-too-high) |
+| A low that stops before it reaches 0 V | Nothing arrives, or it fails with more parts | [The low does not get low](#the-low-does-not-get-low) |
+| A voltage that wanders around the middle and changes when touched | It reacts to nothing | [Nothing drives the line](#nothing-drives-the-line) |
+| Many lines that move together | It fails when a motor runs | [The ground moves or is missing](#the-ground-moves-or-is-missing) |
+
+## The rise is too slow
+
+[![A rise like a shark's fin](../i2c-weak-pullup/picture.svg)](../i2c-weak-pullup/)
+
+The voltage rises in a curve like a shark's fin. Before it is all the way up, the next low has come.
+
+**Why it happens**
+
+A wire acts as a small capacitor, and so does the input of each part. Reckon with 5 to 10 pF for 10 cm of wire and 5 to 10 pF for each input pin. To make the line high, this capacitor has to be filled with charge.
+
+Think of filling a bucket with water. The size of the bucket is the **capacitance**, the narrowness of the tap is the **resistance**, and the height of the water is the **voltage**. A larger bucket or a narrower tap takes longer. The same is true here: the time grows with **resistance × capacitance**. To a threshold at half the supply it takes about 0.7 × resistance × capacitance.
+
+An ordinary output is a wide tap (tens of ohms) and fills the line at once. A line such as I2C leaves the high to a pull-up resistor of thousands of ohms, a tap a hundred times narrower.
+
+On a line of 100 pF, this is how long it takes to reach a threshold at half the supply:
+
+| What raises the line | Time |
+|---|---|
+| An ordinary output (about 40 Ω) | About 0.003 µs |
+| A 4.7 kΩ pull-up | About 0.33 µs |
+| A 45 kΩ pull-up (inside an ESP32) | About 3.1 µs |
+
+At 100 kHz, a high of I2C lasts only about 5 µs. If the rise takes 3 µs of it, 2 µs are left. At 400 kHz a high lasts about 1 µs, so **the next low comes before the line reads high, and the clock vanishes**.
+
+**How to recognize it**
+
+- On the voltage, the rounded rises are plain to see.
+- On a logic analyzer **the line looks perfectly square**. The only clue is that the highs are shorter than they should be, and the lows longer.
+- It works with a slow clock and fails with a fast one. It may also begin when you add a part or a longer wire.
+
+**The cure**
+
+1. **Add a pull-up resistor, or a smaller one.** A microcontroller's internal pull-ups are tens of kilohms, which is rarely enough for I2C. Add resistors outside. At 3.3 V, reckon with:
+
+   | Pull-up | Good for about | Current while low (each line) |
+   |---|---|---|
+   | 45 kΩ (internal) | Outside the standard even at 100 kHz | 0.07 mA |
+   | 10 kΩ | 100 kHz | 0.33 mA |
+   | 4.7 kΩ | 100 kHz; 400 kHz on short wires | 0.7 mA |
+   | 2.2 kΩ | 400 kHz | 1.5 mA |
+   | 1 kΩ | 1 MHz; do not go below this | 3.3 mA |
+
+   A smaller one is faster, but wastes current while the line is low. If it is too small, [the low does not get low](#the-low-does-not-get-low).
+2. **Shorten the wires and connect fewer parts.** That makes the bucket smaller.
+3. **Slow the clock down.** This always works when you cannot change the circuit at once.
+
+- The samples: [I2C: the pull-up is too weak](../i2c-weak-pullup/), [UART: a slow rise](../uart-slow-rise/)
+
+## The line passes the threshold slowly
+
+[![A slow rise that crosses the threshold several times](../i2c-bouncing-edges/zoom.svg)](../i2c-bouncing-edges/)
+
+Where the line should rise once, there are one to three very thin pulses. This one is a real recording from a logic analyzer.
+
+**Why it happens**
+
+It happens on the slow lines of the section before. Where only a pull-up resistor brings the line back to high, the voltage rises slowly, in a curve.
+
+There is always a little noise on a voltage. Usually it is too small to matter.
+
+But a voltage that rises slowly spends a long time **close to the threshold**. During that time, a little noise is enough to take it above the threshold and back below. One rise is then read as high, low, high, low, high.
+
+Compare the time spent within 0.1 V of the threshold (on a line of 100 pF):
+
+| What raises the line | Time spent near the threshold |
+|---|---|
+| An ordinary output | Less than 1 ns |
+| A 4.7 kΩ pull-up | About 0.06 µs |
+| A 47 kΩ pull-up | About 0.6 µs |
+
+**How to recognize it**
+
+- It is **on the rises only, not on the falls**. On a bus with pull-ups, a resistor makes the slow rise and a transistor makes the fast fall.
+- The pulses sit together in the middle of the edge. There are none after it is over.
+
+**What it breaks**
+
+Many inputs use two thresholds, one for going high and a lower one for going low again (a **Schmitt trigger**, or hysteresis). A little movement does not change them, so the bus often works although the analyzer shows thin lines. An input without this counts extra clocks.
+
+**The cure**
+
+1. **Make the rise faster** with a smaller pull-up resistor.
+2. **Shorten the wire and connect fewer parts.** Less capacitance means a faster rise.
+3. **Pass the line through a part with a Schmitt-trigger input** (74HC14, 74LVC1G17).
+4. If only the analyzer sees them and the parts work, capture more slowly, or use software that leaves out thin pulses, as WireSkein does.
+
+- The sample (a real recording): [I2C: bouncing edges make extra clocks](../i2c-bouncing-edges/)
 
 ## A neighbouring wire leaks in
 
@@ -141,91 +238,28 @@ The upper line has no resistor, the lower one has 33 Ω. Both are sent the same 
 
 - The sample: [SPI: the clock rings on a long wire](../spi-ringing/)
 
-## The line passes the threshold slowly
+## A button bounces
 
-[![A slow rise that crosses the threshold several times](../i2c-bouncing-edges/zoom.svg)](../i2c-bouncing-edges/)
-
-Where the line should rise once, there are one to three very thin pulses. This one is a real recording from a logic analyzer.
+[![One press goes back to high many times within about 3 ms](../button-bounce/zoom.svg)](../button-bounce/)
 
 **Why it happens**
 
-There is always a little noise on a voltage. Usually it is too small to matter.
+In a button or a switch, two pieces of metal hit each other to make contact. Like a ball dropped on the floor, they bounce a few times, open and close. This is **bounce** (or chatter). To you it is one press. A microcontroller is fast enough to see every one.
 
-But a voltage that rises slowly spends a long time **close to the threshold**. During that time, a little noise is enough to take it above the threshold and back below. One rise is then read as high, low, high, low, high.
+It looks a little like ringing, but it is something else:
 
-Compare the time spent within 0.1 V of the threshold (on a line of 100 pF):
-
-| What raises the line | Time spent near the threshold |
-|---|---|
-| An ordinary output | Less than 1 ns |
-| A 4.7 kΩ pull-up | About 0.06 µs |
-| A 47 kΩ pull-up | About 0.6 µs |
-
-**How to recognize it**
-
-- It is **on the rises only, not on the falls**. On a bus with pull-ups, a resistor makes the slow rise and a transistor makes the fast fall.
-- The pulses sit together in the middle of the edge. There are none after it is over.
-
-**What it breaks**
-
-Many inputs use two thresholds, one for going high and a lower one for going low again (a **Schmitt trigger**, or hysteresis). A little movement does not change them, so the bus often works although the analyzer shows thin lines. An input without this counts extra clocks.
+| | Ringing | Bounce |
+|---|---|---|
+| Cause | Reflection on the wire (electrical) | Contacts that bounce (mechanical) |
+| How long | Tens to hundreds of ns | 1 to 20 ms, over ten thousand times longer |
+| Shape | A swing that gets smaller | All the way from high to low and back |
 
 **The cure**
 
-1. **Make the rise faster** with a smaller pull-up resistor.
-2. **Shorten the wire and connect fewer parts.** Less capacitance means a faster rise.
-3. **Pass the line through a part with a Schmitt-trigger input** (74HC14, 74LVC1G17).
-4. If only the analyzer sees them and the parts work, capture more slowly, or use software that leaves out thin pulses, as WireSkein does.
+- **Wait in software.** When you see a change, wait 10 to 20 ms and read again. Nobody notices the delay.
+- **Smooth it with a capacitor.** A 10 kΩ pull-up and 0.1 µF smooth it over about 1 ms. The line then passes the threshold slowly, so use a Schmitt-trigger input.
 
-- The sample (a real recording): [I2C: bouncing edges make extra clocks](../i2c-bouncing-edges/)
-
-## The rise is too slow
-
-[![A rise like a shark's fin](../i2c-weak-pullup/picture.svg)](../i2c-weak-pullup/)
-
-The voltage rises in a curve like a shark's fin. Before it is all the way up, the next low has come.
-
-**Why it happens**
-
-A wire acts as a small capacitor, and so does the input of each part. Reckon with 5 to 10 pF for 10 cm of wire and 5 to 10 pF for each input pin. To make the line high, this capacitor has to be filled with charge.
-
-Think of filling a bucket with water. The size of the bucket is the **capacitance**, the narrowness of the tap is the **resistance**, and the height of the water is the **voltage**. A larger bucket or a narrower tap takes longer. The same is true here: the time grows with **resistance × capacitance**.
-
-An ordinary output is a wide tap (tens of ohms) and fills the line at once. A line such as I2C leaves the high to a pull-up resistor of thousands of ohms, a tap a hundred times narrower.
-
-On a line of 100 pF, this is how long it takes to reach a threshold at half the supply:
-
-| What raises the line | Time |
-|---|---|
-| An ordinary output (about 40 Ω) | About 0.003 µs |
-| A 4.7 kΩ pull-up | About 0.33 µs |
-| A 45 kΩ pull-up (inside an ESP32) | About 3.1 µs |
-
-At 100 kHz, a high of I2C lasts only about 5 µs. If the rise takes 3 µs of it, 2 µs are left. At 400 kHz a high lasts about 1 µs, so **the next low comes before the line reads high, and the clock vanishes**.
-
-**How to recognize it**
-
-- On the voltage, the rounded rises are plain to see.
-- On a logic analyzer **the line looks perfectly square**. The only clue is that the highs are shorter than they should be, and the lows longer.
-- It works with a slow clock and fails with a fast one. It may also begin when you add a part or a longer wire.
-
-**The cure**
-
-1. **Add a pull-up resistor, or a smaller one.** A microcontroller's internal pull-ups are tens of kilohms, which is rarely enough for I2C. Add resistors outside. At 3.3 V, reckon with:
-
-   | Pull-up | Good for about | Current while low (each line) |
-   |---|---|---|
-   | 45 kΩ (internal) | Outside the standard even at 100 kHz | 0.07 mA |
-   | 10 kΩ | 100 kHz | 0.33 mA |
-   | 4.7 kΩ | 100 kHz; 400 kHz on short wires | 0.7 mA |
-   | 2.2 kΩ | 400 kHz | 1.5 mA |
-   | 1 kΩ | 1 MHz; do not go below this | 3.3 mA |
-
-   A smaller one is faster, but wastes current while the line is low. If it is too small, [the low does not get low](#the-low-does-not-get-low).
-2. **Shorten the wires and connect fewer parts.** That makes the bucket smaller.
-3. **Slow the clock down.** This always works when you cannot change the circuit at once.
-
-- The samples: [I2C: the pull-up is too weak](../i2c-weak-pullup/), [UART: a slow rise](../uart-slow-rise/)
+- The samples: [A push button: one press counts as many](../button-bounce/), [A rotary encoder: it miscounts or goes backwards](../rotary-encoder/)
 
 ## The voltage is too low
 
@@ -324,9 +358,9 @@ A voltage that is too low only fails to work. **One that is too high destroys pa
 
 A data sheet has a table of **absolute maximum ratings**: voltages that must not be exceeded even for a moment. For an input pin it often says "supply + 0.3 V" or "supply + 0.5 V", which is 3.6 V or 3.8 V on a 3.3 V supply.
 
-Inside, each pin has **protection diodes** against static electricity. When the pin is about 0.6 V above the supply, one of them opens, and current flows from the pin into the part's supply. That is why `3.3V PIN` stops at 4.1 V in the picture and does not reach 5 V. **It does not stop there because it is safe. It stops because current keeps flowing**, about 22 mA in this example.
+Inside, an ordinary pin has a **protection diode** against static electricity, from the pin to the supply. A diode lets current through one way only. This one opens when the pin is about 0.6 V above the supply, and current flows from the pin into the part's supply. That is why `3.3V PIN` stops at 4.1 V in the picture and does not reach 5 V. **It does not stop there because it is safe. It stops because current keeps flowing**, about 22 mA in this example.
 
-The diodes are there to lead away a brief spark, not to carry current all the time. If they have to, this can happen:
+The diode is there to lead away a brief spark, not to carry current all the time. If it has to, this can happen:
 
 1. **The pin dies.** The diode or the input burns out, and that pin stays high or low for good.
 2. **The whole part dies.** The current can trigger a large one from supply to ground (**latch-up**). The part suddenly gets hot, and it does not stop until you cut the power. If you are late, it burns.
@@ -350,6 +384,31 @@ The diodes are there to lead away a brief spark, not to carry current all the ti
 - **Motors, relays and solenoids** give many times their supply voltage at the moment they are switched off. Always put a reversed diode across the coil.
 - **A signal into a part without power** is wrong as well. Its supply is 0 V, so the limit is 0.3 V, and a 3.3 V signal is far above it. Current flows through the protection diode into the part's supply. If a board that is switched off seems half alive, this is why.
 
+### Some pins do accept 5 V
+
+Even on a part that runs on 3.3 V, a pin that is called **5 V tolerant** may be connected directly to 5 V. It has no protection diode to the supply and is protected in another way, so no current flows in.
+
+This is an exception, and **it depends on the part and on the pin**. Some examples, from their data sheets:
+
+| Part (on 3.3 V) | May you connect 5 V? |
+|---|---|
+| ESP32 | No, to no pin. The limit is 3.6 V |
+| STM32F103C8 | Only to pins with `FT` in the pin table (PB6, PB7, PA9, PA10 and others). PA0 and PB0, for two, do not have it |
+| RP2040 (Raspberry Pi Pico) | No. The limit is 3.8 V. Its pins are of a type called `FT`, but that does not mean 5 V tolerant |
+| RP2350 (Raspberry Pi Pico 2) | Only to `FT` pins: up to 5.5 V with power, and 3.63 V without |
+
+**Where to look in the data sheet:**
+
+1. Search the PDF for `tolerant`. If it is not there, the answer is usually no.
+2. In the pin table (Pin definitions, Pin descriptions), look for a mark such as `FT` at **the very pin you use**.
+3. Read what the mark means in the notes below the table. As the RP2040 and the RP2350 show, the same `FT` can mean different things.
+4. In the table **Absolute Maximum Ratings**, find the Max of Input voltage for that kind of pin. If it is above 5 V, you may connect it.
+5. Read the notes to that row. Conditions such as "only with power" or "with the internal pull-up switched off" are there.
+
+A pin that accepts 5 V **still puts out 3.3 V**. In the direction towards the 5 V part, [the voltage is too low](#the-voltage-is-too-low) as before.
+
+### How to recognize and cure it
+
 **How to recognize it**
 
 - Measure the voltage. On a logic analyzer, 3.3 V and 5 V look the same.
@@ -364,7 +423,7 @@ The diodes are there to lead away a brief spark, not to carry current all the ti
 | **Divide it with two resistors**: 1 kΩ from the signal to the pin, 2 kΩ from the pin to ground. 5 × 2 ÷ (1 + 2) = 3.3 V | Signals in one direction: UART, ECHO, buttons. The easiest way. Above a few MHz, use smaller resistors or a chip |
 | A 3.3 V part that accepts 5 V on its inputs (74LVC245, 74LVC1G17) | Fast signals in one direction, such as SPI |
 | A two-way level-shifter module with MOSFETs | I2C |
-| A pin that accepts 5 V | Some pins of an STM32 (marked **FT** in the data sheet) and others. There are conditions, such as only with the power on, and not as an analog input |
+| A pin that accepts 5 V | Where the data sheet confirms it ([see above](#some-pins-do-accept-5-v)). It needs no extra parts, but keep to the conditions |
 
 A single resistor in series lowers the current, but the pin is still above its limit. Do not rely on it unless the data sheet says how much current the pin may take.
 
@@ -392,6 +451,8 @@ A 4.7 kΩ pull-up is by far the weaker side, and the line goes down to almost 0 
 
 Few people fit 220 Ω on purpose, but **many modules that each have a pull-up** come to the same thing, because the resistors are in parallel. Ten with 4.7 kΩ make 470 Ω.
 
+**The cure**: remove pull-ups from modules that do not need them, until the whole bus has about 2.2 to 4.7 kΩ.
+
 ### Two outputs against each other
 
 [![With TX wired to TX, the low stops at 1.3 V](../uart-tx-tx/picture.svg)](../uart-tx-tx/)
@@ -403,12 +464,11 @@ This does more than spoil the signal. **It harms the parts**, because current fl
 **How to recognize it**
 
 - Look at the voltage of the low. A good one is 0.4 V or less.
-- If every low is equally high, the pull-up is too small.
+- If every low is equally high, the pull-up is too small, or the other output is high all the time.
 - If only **some** are, two outputs fight at those times: two SPI parts are selected at once, or an I2C pin is driven as an ordinary (push-pull) output.
 
 **The cure**
 
-- Remove pull-ups from the modules until the whole bus has about 2.2 to 4.7 kΩ.
 - On a UART, connect TX to the other side's RX, and RX to its TX.
 - While you try out the wiring, put 1 kΩ in series with the outputs. A mistake then draws 3.3 mA and destroys nothing.
 
@@ -465,29 +525,6 @@ A ground wire has a little resistance. When the large current of a motor or of L
 1. **Always connect the grounds of the two boards with a thick, short wire**, even if each has its own supply. (Circuits that are isolated on purpose, or connected directly to the mains, are another matter.)
 2. **Keep the way back of large currents apart from the ground of the signals.** Take each back to the power supply by its own wire.
 3. Put a **0.1 µF capacitor** right between supply and ground of each part, and 10 to 1000 µF as well for those that need much current. They give a sudden current from close by, so supply and ground move less.
-
-## A button bounces
-
-[![One press goes back to high many times within about 3 ms](../button-bounce/zoom.svg)](../button-bounce/)
-
-**Why it happens**
-
-In a button or a switch, two pieces of metal hit each other to make contact. Like a ball dropped on the floor, they bounce a few times, open and close. This is **bounce** (or chatter). To you it is one press. A microcontroller is fast enough to see every one.
-
-It looks a little like ringing, but it is something else:
-
-| | Ringing | Bounce |
-|---|---|---|
-| Cause | Reflection on the wire (electrical) | Contacts that bounce (mechanical) |
-| How long | Tens to hundreds of ns | 1 to 20 ms, over ten thousand times longer |
-| Shape | A swing that gets smaller | All the way from high to low and back |
-
-**The cure**
-
-- **Wait in software.** When you see a change, wait 10 to 20 ms and read again. Nobody notices the delay.
-- **Smooth it with a capacitor.** A 10 kΩ pull-up and 0.1 µF smooth it over about 1 ms. The line then passes the threshold slowly, so use a Schmitt-trigger input.
-
-- The samples: [A push button: one press counts as many](../button-bounce/), [A rotary encoder: it miscounts or goes backwards](../rotary-encoder/)
 
 ## The circuit, or the analyzer?
 

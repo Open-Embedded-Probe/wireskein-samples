@@ -1,6 +1,6 @@
 # SPI: 1 バイトごとに CS を戻している
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [SPI のしくみ](../spi-clean/README.ja.md#はじめに-spi-のしくみ)
 
 [![SPI: 1 バイトごとに CS を戻している](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-cs/spi-cs.wireskein)
 

@@ -10,6 +10,18 @@ A player sends sound to a DAC over I2S: 48,000 frames a second, each with one sa
 
 WireSkein shows `I2S 48k` (the sample rate) and each frame's two samples, `L -18536 R -4634`.
 
+## First: how I2S works
+
+I2S carries **nothing but sound, without a pause**. Despite its name, it has nothing to do with I2C. The receiver is a chip that turns numbers into the voltage of a sound (a **DAC**) or an amplifier; the sender may also be a microphone.
+
+| Line | Other names | What it does |
+|---|---|---|
+| BCLK | SCK, BCK | The clock, one bit each |
+| WS | LRCK, LRC | Says whether this is the left or the right channel |
+| SD | DIN, DOUT, DATA | The sound |
+
+One number, the sound measured at one moment, is a **sample**. A left and a right sample together are a **frame**. The number of frames in a second is the **sample rate**.
+
 ## How to read it
 
 - **WS says whose sample it is**: low for the left channel, high for the right.

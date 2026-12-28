@@ -1,6 +1,6 @@
 # SPI: CS let go after every byte
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How SPI works](../spi-clean/#first-how-spi-works)
 
 [![SPI: CS let go after every byte](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-cs/spi-cs.wireskein)
 

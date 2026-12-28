@@ -1,6 +1,6 @@
 # I2C: SDA stays low and the bus is stuck
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How I2C works](../i2c-clean/#first-how-i2c-works)
 
 [![I2C: SDA stays low and the bus is stuck](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-stuck/i2c-stuck.wireskein)
 

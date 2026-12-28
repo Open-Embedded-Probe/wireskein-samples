@@ -1,12 +1,14 @@
 # I2C: the pull-up is too weak
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How I2C works](../i2c-clean/#first-how-i2c-works)
 
 [![I2C: the pull-up is too weak](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-weak-pullup/i2c-weak-pullup.wireskein)
 
 [**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-weak-pullup/i2c-weak-pullup.wireskein) ・ [i2c-weak-pullup.wireskein](i2c-weak-pullup.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
 The same exchange as [a normal read](../i2c-clean/), with 47 kΩ pull-ups where 4.7 kΩ would be right. It still works here, with little to spare.
+
+**Why it is slow**: an I2C part only pulls the line low. The pull-up resistor to the supply brings it back to high. The wires and inputs act as a small capacitor, and the voltage rises only as fast as the current through the resistor fills it. Ten times the resistance takes ten times as long. More in [the rise is too slow](../noise/#the-rise-is-too-slow).
 
 ## What to look at
 

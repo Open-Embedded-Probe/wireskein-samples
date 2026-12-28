@@ -1,12 +1,14 @@
 # UART: パリティの設定が合っていない
 
-[サンプル一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [UART のしくみ](../uart-clean/README.ja.md#はじめに-uart-のしくみ)
 
 [![UART: パリティの設定が合っていない](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-parity/uart-parity.wireskein)
 
 [**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-parity/uart-parity.wireskein) ・ [uart-parity.wireskein](uart-parity.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
 
 送り側は、データ 7 ビット・偶数パリティ（**7E1**）です。はかり、計測器、古い機器によくある設定です。受け側は、一般的な 8 ビット・パリティなし（8N1）になっています。速度は両方とも 9600 で合っています。
+
+**パリティ**は、間違いを見つけるために、文字ごとに足す 1 ビットです。偶数パリティなら、1 の数が全部で偶数になるように 0 か 1 を足します。受け側で数えて奇数なら、途中で化けたと分かります。
 
 | 送った内容 | 8N1 の受け手が表示する内容 |
 |---|---|

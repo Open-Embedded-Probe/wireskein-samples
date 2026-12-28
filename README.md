@@ -6,7 +6,22 @@ What a bus looks like when it works, and when it does not. Each sample has a pic
 
 The frames on the waves, with a few words beside each (*Clock stretch 608 µs*, *Thin pulse*), are what WireSkein finds by itself: red did not work, orange is close to not working, blue is good to know. Names on the ruler above the waves are markers put there by hand.
 
-New to waveforms? Read [what a signal is](signal/) first: the voltage behind high and low, what happens between 3.3 V and 5 V, and why edges get slow, ring, pick up noise or float.
+## Where to start
+
+If you are new to waveforms, go in this order:
+
+1. **[What a signal is](signal/)**: how the voltage on a wire moves, and how a part reads it. It goes step by step through slow edges, ringing, noise, thresholds, 3.3 V and 5 V, and what to look for in a data sheet.
+2. **The normal sample of the bus you use**: [I2C](i2c-clean/), [UART](uart-clean/), [SPI](spi-clean/), [I2S](i2s-clean/), [CAN](can-clean/), [RGB LEDs](led-order/). Each begins with what the lines do and what the words mean.
+3. **The sample closest to your trouble**: look in the left column of the tables below.
+
+There are two kinds of tools for looking at waveforms.
+
+- **A logic analyzer** records many lines for a long time. It keeps only high and low, not the voltage.
+- **An oscilloscope** shows the shape of the voltage itself, on fewer lines.
+
+For both, the **sample rate** says how often they measure: 1 MS/s is a million times a second. If it is too low, thin pulses are missed.
+
+## When you do not know which noise it is
 
 Thin lines or odd shapes on the wave, or a clean one that does not get through, whatever the bus? Start with [which noise is it?](noise/). It explains why each happens and how to cure it.
 

@@ -1,6 +1,6 @@
 # UART: TX どうしをつないでいる
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [UART のしくみ](../uart-clean/README.ja.md#はじめに-uart-のしくみ)
 
 [![UART: TX どうしをつないでいる](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-tx-tx/uart-tx-tx.wireskein)
 

@@ -1,12 +1,16 @@
 # UART: the parity is not what the receiver expects
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How a UART works](../uart-clean/#first-how-a-uart-works)
 
 [![UART: the parity is not what the receiver expects](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-parity/uart-parity.wireskein)
 
 [**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-parity/uart-parity.wireskein) ・ [uart-parity.wireskein](uart-parity.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
-The sender uses 7 data bits and an even parity (**7E1**), as many scales, meters and older instruments do. The receiver is set to the usual 8 bits without a parity (8N1). The speed is right on both sides, 9600:
+The sender uses 7 data bits and an even parity (**7E1**), as many scales, meters and older instruments do. The receiver is set to the usual 8 bits without a parity (8N1). The speed is right on both sides, 9600.
+
+A **parity** is one more bit in each character, sent to find mistakes. With an even parity it is chosen so that the number of ones is even. If the receiver counts an odd number, something changed on the way.
+
+Here the two sides disagree:
 
 | Sent | What an 8N1 receiver shows |
 |---|---|

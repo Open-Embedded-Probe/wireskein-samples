@@ -1,6 +1,6 @@
 # UART: the voltage is too low for the input
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How a UART works](../uart-clean/#first-how-a-uart-works)
 
 [![UART: the voltage is too low for the input](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-low-voltage/uart-low-voltage.wireskein)
 

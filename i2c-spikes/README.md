@@ -1,12 +1,14 @@
 # I2C: spikes from a neighbouring wire
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How I2C works](../i2c-clean/#first-how-i2c-works)
 
 [![I2C: spikes from a neighbouring wire](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-spikes/i2c-spikes.wireskein)
 
 [**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-spikes/i2c-spikes.wireskein) ・ [i2c-spikes.wireskein](i2c-spikes.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
 The same exchange as [a normal read](../i2c-clean/), beside a wire whose fast edges leak into SCL and SDA. 14 spikes of about 0.1 µs are on the lines.
+
+**Why they get in**: two wires side by side act as a small capacitor. When the voltage on one changes suddenly, part of the jump reaches the other. While SCL and SDA are high, only the pull-up resistors hold them, and those pull back weakly, so the spikes remain clear to see. More in [a neighbouring wire leaks in](../noise/#a-neighbouring-wire-leaks-in).
 
 ## What to look at
 
@@ -19,5 +21,5 @@ The same exchange as [a normal read](../i2c-clean/), beside a wire whose fast ed
 
 - SCL or SDA runs beside a fast wire (SPI clock, PWM, a motor's supply). Move them apart, or put a ground wire between them.
 - Long jumper wires with one ground at the far end. Shorten them, and add a ground wire beside the signals.
-- The logic analyser's own leads: check that its ground is connected near the signals before blaming the circuit.
+- The logic analyzer's own leads: check that its ground is connected near the signals before blaming the circuit.
 - A smaller pull-up (2.2 kΩ to 4.7 kΩ) also makes the high level harder to disturb.

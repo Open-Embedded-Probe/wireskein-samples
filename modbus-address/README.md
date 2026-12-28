@@ -1,12 +1,14 @@
 # Modbus: the register's number is one off
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How a UART works](../uart-clean/#first-how-a-uart-works)
 
 [![Modbus: the register's number is one off](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/modbus-address/modbus-address.wireskein)
 
 [**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/modbus-address/modbus-address.wireskein) ・ [modbus-address.wireskein](modbus-address.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
-A sensor with Modbus RTU, 9600 baud, recorded at the RX pin behind the RS-485 transceiver, where requests and answers are both seen. The sensor has ten holding registers. Its manual calls them **40001 to 40010**.
+Modbus is a set of rules that many devices in factories and buildings talk by. One side calls a device by its number (the unit), and the device answers. Its values are in numbered boxes, the **registers**. Underneath it is a [UART](../uart-clean/), sent over longer distances as **RS-485**: the difference between two wires. The chip that converts between them is the transceiver.
+
+This is a sensor with Modbus RTU, 9600 baud, recorded at the RX pin behind the RS-485 transceiver, where requests and answers are both seen. The sensor has ten holding registers. Its manual calls them **40001 to 40010**.
 
 | | What is on the line |
 |---|---|

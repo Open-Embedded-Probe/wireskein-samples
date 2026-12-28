@@ -1,6 +1,6 @@
 # UART: 上下が逆
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [UART のしくみ](../uart-clean/README.ja.md#はじめに-uart-のしくみ)
 
 [![UART: 上下が逆](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-inverted/uart-inverted.wireskein)
 
@@ -19,6 +19,6 @@
 
 ## よくある原因と対策
 
-- 信号が RS-232 である（D サブ 9 ピン、古い計測器、GPS マウスなど）。RS-232 では、1 が負の電圧、0 が正の電圧です。MAX3232 のような受信 IC を通すと、向きが戻り、ロジックレベルになります。**本物の RS-232 は ±5 V 以上、最大 ±15 V です。ロジック入力やロジックアナライザーに直接つながないでください**。
+- 信号が RS-232 である（D サブ 9 ピン、古い計測器、GPS マウスなど）。RS-232 では、1 が負の電圧、0 が正の電圧です。MAX3232 のような受信 IC を通すと、向きが戻り、ロジックレベルになります。**本物の RS-232 は ±5 V 以上、最大 ±15 V です。ロジック入力やロジックアナライザーに直接つながないでください**。電圧の上限を大きく超え、[ピンが壊れます](../noise/README.ja.md#電圧が高すぎる)。
 - 途中に反転が 1 つ余分に入っている。レベル変換に使ったトランジスタや、フォトカプラなど。
 - 部品が、もともと反転で出す仕様である（ラジコン受信機の S.BUS、「TTL 反転」の設定があるセンサーなど）。入力を反転する設定を持つ UART も多くあります。

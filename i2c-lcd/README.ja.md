@@ -1,6 +1,6 @@
 # I2C: 文字の液晶に書く
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [I2C のしくみ](../i2c-clean/README.ja.md#はじめに-i2c-のしくみ)
 
 [![I2C: 文字の液晶に書く](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-lcd/i2c-lcd.wireskein)
 
@@ -9,6 +9,8 @@
 16 文字 2 行の液晶（HD44780）の裏に、I2C の基板（PCF8574）が付いたものです。1 行目に `25.5°C`、2 行目に `48 %` を書いています。正常な見本です。
 
 PCF8574 は、受け取った 1 バイトを 8 本のピンにそのまま出すだけの部品です。液晶のピンがその先につながっているので、I2C のバイトをそのまま眺めても、文字は見えてきません。
+
+**液晶のピン**: データの線のほかに、3 本の制御の線があります。**RS** は文字か命令か、**RW** は読むか書くか、**E** は「いまのデータを受け取れ」という合図です。液晶は、E が High から Low に下がるときに受け取ります。
 
 ## 見るところ
 

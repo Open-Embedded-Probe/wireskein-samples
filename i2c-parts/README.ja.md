@@ -1,6 +1,6 @@
 # I2C: 時計、センサー、小さな OLED を 1 つのバスで使う
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [I2C のしくみ](../i2c-clean/README.ja.md#はじめに-i2c-のしくみ)
 
 [![I2C: 時計、センサー、小さな OLED を 1 つのバスで使う](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-parts/i2c-parts.wireskein)
 

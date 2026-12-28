@@ -1,6 +1,6 @@
 # UART: 相手の再起動で 0x00 が届く
 
-[サンプル一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [UART のしくみ](../uart-clean/README.ja.md#はじめに-uart-のしくみ)
 
 [![UART: 相手の再起動で 0x00 が届く](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-break/uart-break.wireskein)
 

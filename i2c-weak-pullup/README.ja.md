@@ -1,12 +1,14 @@
 # I2C: プルアップが弱い
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [I2C のしくみ](../i2c-clean/README.ja.md#はじめに-i2c-のしくみ)
 
 [![I2C: プルアップが弱い](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-weak-pullup/i2c-weak-pullup.wireskein)
 
 [**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-weak-pullup/i2c-weak-pullup.wireskein) ・ [i2c-weak-pullup.wireskein](i2c-weak-pullup.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 [正常な読み出し](../i2c-clean/README.ja.md)と同じやり取りですが、4.7 kΩ が適切な所に 47 kΩ のプルアップが付いています。ここではまだ動いていますが、余裕はほとんどありません。
+
+**なぜ遅くなるか**: I2C の部品は、線を Low に引くことしかしません。High に戻すのは、電源につないだプルアップ抵抗です。配線と部品の入力は小さなコンデンサーになっていて、抵抗を通ってくる電流で、そこに電荷がたまるまで電圧が上がりません。抵抗が 10 倍なら、時間も 10 倍です。くわしくは[立ち上がりが遅い](../noise/README.ja.md#立ち上がりが遅い)にあります。
 
 ## 見るところ
 

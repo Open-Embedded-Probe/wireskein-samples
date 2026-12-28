@@ -1,6 +1,6 @@
 # UART: TX wired to TX
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How a UART works](../uart-clean/#first-how-a-uart-works)
 
 [![UART: TX wired to TX](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-tx-tx/uart-tx-tx.wireskein)
 

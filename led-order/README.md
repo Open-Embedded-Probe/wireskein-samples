@@ -8,6 +8,15 @@
 
 A strip of addressable LEDs (WS2812B, "NeoPixel") lights up, but red comes out green and green comes out red. Blue and white are right. The program sends four LEDs: red, green, blue and a dim white.
 
+## First: how the signal of these LEDs works
+
+A strip such as WS2812B **gets the colours of all its LEDs over one wire**, passed on from one LED to the next.
+
+- Each bit is one pulse. **A short high is a 0, a long high is a 1.** The line goes high once for either.
+- Eight bits are the brightness of one colour (`00` to `FF`). Each LED takes three bytes, one for each colour.
+- The first LED uses the first three bytes and sends the rest on to the second, which does the same. The order alone decides who gets what; no LED needs a number.
+- When the line stays low for a while, the message is over, and the next one starts at the first LED again.
+
 ## What to look at
 
 Each LED takes three bytes. The order is the chip's own, and a WS2812B wants **green first**, then red, then blue:

@@ -1,14 +1,14 @@
 # UART: 立ち上がりが遅い
 
-[サンプル一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [UART のしくみ](../uart-clean/README.ja.md#はじめに-uart-のしくみ)
 
 [![UART: 立ち上がりが遅い](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-slow-rise/uart-slow-rise.wireskein)
 
 [**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-slow-rise/uart-slow-rise.wireskein) ・ [uart-slow-rise.wireskein](uart-slow-rise.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
 
-[正常な線](../uart-clean/README.ja.md)と同じテキストを、Low に引くだけの出力（フォトカプラや、簡単なレベル変換回路の出力）で送っています。High に戻すのは抵抗です。ここでは 47 kΩ で、配線と入力の容量が 80 pF あります。速度は両方とも 115200 で、ずれはありません。
+[正常な線](../uart-clean/README.ja.md)と同じテキストを、Low に引くだけの出力（フォトカプラや、簡単なレベル変換回路の出力）で送っています。フォトカプラは、信号を光で渡して、電気的に切り離す部品です。High に戻すのは抵抗です。ここでは 47 kΩ で、配線と入力の容量が 80 pF あります。速度は両方とも 115200 で、ずれはありません。
 
-この同じ線を、ビットの真ん中で読む 2 つの受け手につなぐと、こうなります。
+受け手が High と読むのに要る電圧（[しきい値](../signal/README.ja.md#しきい値-電圧を-high-と-low-に読み分ける)）は、部品によって違います。この同じ線を、ビットの真ん中で読む 2 つの受け手につなぐと、こうなります。
 
 | High と見なす電圧 | 受け取る内容 |
 |---|---|

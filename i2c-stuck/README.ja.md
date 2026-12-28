@@ -1,6 +1,6 @@
 # I2C: SDA が Low のままで、バスが固まる
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [I2C のしくみ](../i2c-clean/README.ja.md#はじめに-i2c-のしくみ)
 
 [![I2C: SDA が Low のままで、バスが固まる](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-stuck/i2c-stuck.wireskein)
 

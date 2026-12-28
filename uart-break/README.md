@@ -1,6 +1,6 @@
 # UART: a stray 0x00 when the other board starts again
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How a UART works](../uart-clean/#first-how-a-uart-works)
 
 [![UART: a stray 0x00 when the other board starts again](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-break/uart-break.wireskein)
 

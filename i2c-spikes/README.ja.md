@@ -1,12 +1,14 @@
 # I2C: 隣の線から入ったスパイク
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [I2C のしくみ](../i2c-clean/README.ja.md#はじめに-i2c-のしくみ)
 
 [![I2C: 隣の線から入ったスパイク](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-spikes/i2c-spikes.wireskein)
 
 [**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-spikes/i2c-spikes.wireskein) ・ [i2c-spikes.wireskein](i2c-spikes.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
 [正常な読み出し](../i2c-clean/README.ja.md)と同じやり取りですが、隣の線の速い変化が SCL と SDA に漏れています。約 0.1 µs のスパイクが 14 個あります。
+
+**なぜ入るか**: 並んだ 2 本の線の間は、小さなコンデンサーになります。隣の電圧が急に変わると、その勢いの一部がこちらへ伝わります。SCL と SDA は、High の間はプルアップ抵抗だけで保たれていて、戻す力が弱いので、はっきり残ります。くわしくは[隣の線から入っている](../noise/README.ja.md#隣の線から入っている)にあります。
 
 ## 見るところ
 

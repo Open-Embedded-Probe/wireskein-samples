@@ -1,14 +1,14 @@
 # UART: the line rises too slowly
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How a UART works](../uart-clean/#first-how-a-uart-works)
 
 [![UART: the line rises too slowly](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-slow-rise/uart-slow-rise.wireskein)
 
 [**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/uart-slow-rise/uart-slow-rise.wireskein) ・ [uart-slow-rise.wireskein](uart-slow-rise.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
-The text of [the normal line](../uart-clean/), sent by an output that only pulls low, as an opto-coupler's or a simple level shifter's does. A resistor pulls the line up again: here 47 kΩ, against 80 pF of wire and inputs. Both sides are set to 115200, and both are exact.
+The text of [the normal line](../uart-clean/), sent by an output that only pulls low, as an opto-coupler's or a simple level shifter's does. (An opto-coupler passes a signal on as light, which keeps the two sides electrically apart.) A resistor pulls the line up again: here 47 kΩ, against 80 pF of wire and inputs. Both sides are set to 115200, and both are exact.
 
-Two receivers on this same line, looking at the middle of each bit:
+How much voltage a receiver needs for a high (its [threshold](../signal/#the-threshold-how-a-voltage-becomes-high-or-low)) depends on the part. Two receivers on this same line, looking at the middle of each bit:
 
 | A receiver that takes a high from | gets |
 |---|---|

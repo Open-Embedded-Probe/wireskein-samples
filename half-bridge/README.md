@@ -10,6 +10,8 @@ The two gate signals of a motor driver or a power converter, at 20 kHz. The tran
 
 HIGH switches the upper transistor on, LOW the lower one. Both on at once join the supply to ground.
 
+**The words**: two transistors, one above the other between the supply and ground, with the motor or other load connected to the point between them, are a half bridge. With the upper one on, the output is at the supply's voltage; with the lower one on, at 0 V. The terminal that switches a transistor is its **gate**, and these are the signals of the two gates.
+
 ## What to look at
 
 [![LOW rises 0.6 µs before HIGH falls](zoom.svg)](zoom.svg)

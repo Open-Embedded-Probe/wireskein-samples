@@ -1,6 +1,6 @@
 # I2S: 形式が違う
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [I2S のしくみ](../i2s-clean/README.ja.md#はじめに-i2s-のしくみ)
 
 [![I2S: 形式が違う](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2s-format/i2s-format.wireskein)
 
@@ -15,7 +15,7 @@
 | 最初のビット | WS が変わってから 1 クロック後 | WS が変わると同時 |
 | 左チャンネル | WS が Low | WS が High |
 
-そのため DAC は、サンプルの最初のビット（符号）を読み落とし、残りの 15 ビットを 1 桁上にずらして受け取ります。
+サンプルの最初のビットは**符号**で、1 ならマイナスの数です。DAC は、この最初のビットを読み落とし、残りの 15 ビットを 1 桁上にずらして受け取ります。
 
 | | プレーヤーが送る値 | DAC が受け取る値 | |
 |---|---|---|---|

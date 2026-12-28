@@ -1,6 +1,6 @@
 # SPI: 長い配線でクロックが振動している
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [SPI のしくみ](../spi-clean/README.ja.md#はじめに-spi-のしくみ)
 
 [![SPI: 長い配線でクロックが振動している](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-ringing/spi-ringing.wireskein)
 
@@ -18,6 +18,8 @@
 [![クロック 1 つの拡大](zoom.svg)](zoom.svg)
 
 WireSkein は、近すぎるエッジを除いて読むので、マスターが送ったとおりのバイトと、クロックの本来の速さ（1 MHz）を出します。判定が「確定」ではなく「有力」なのは、この記録が短いためです（13 バイトで、ほとんどが 0）。
+
+**なぜ揺れるか**: 電圧の変化は、線の上を波のように進み、端で跳ね返ります（反射）。返ってきた波が元の電圧に重なるので、行き過ぎと戻りを繰り返します。エッジが急なほど、線が長いほど目立ちます。くわしくは[エッジが振動している](../noise/README.ja.md#エッジが振動している)にあります。
 
 ## 見るところ
 

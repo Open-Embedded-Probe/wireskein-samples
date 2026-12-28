@@ -8,6 +8,8 @@
 
 The program says "Failed to read from DHT sensor", or shows `nan`. The program asks correctly; the sensor does not answer.
 
+**How they talk**: a DHT11 or DHT22 uses one line (DATA) for both the question and the answer. Both sides only pull it low; a pull-up resistor brings it back to high. The microcontroller asks by holding the line low for a while. Then it lets go, and the sensor answers on the same line.
+
 ## What to look at
 
 [![The request: DATA low for 20 ms, then high and nothing more](zoom.svg)](zoom.svg)

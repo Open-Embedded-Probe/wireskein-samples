@@ -1,6 +1,6 @@
 # SPI: クロックに余分なパルスが 1 つ乗っている
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [SPI のしくみ](../spi-clean/README.ja.md#はじめに-spi-のしくみ)
 
 [![SPI: クロックに余分なパルスが 1 つ乗っている](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-glitch/spi-glitch.wireskein)
 

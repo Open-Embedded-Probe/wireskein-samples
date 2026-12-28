@@ -1,6 +1,6 @@
 # RGB LED: the data stops in the middle
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How the signal of RGB LEDs works](../led-order/#first-how-the-signal-of-these-leds-works)
 
 [![RGB LED: the data stops in the middle](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/led-pause/led-pause.wireskein)
 

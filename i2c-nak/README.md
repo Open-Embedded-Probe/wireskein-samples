@@ -1,6 +1,6 @@
 # I2C: nobody answers the address
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How I2C works](../i2c-clean/#first-how-i2c-works)
 
 [![I2C: nobody answers the address](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-nak/i2c-nak.wireskein)
 
@@ -12,7 +12,7 @@ The master calls 0x48 three times and nobody answers. This is the most common I2
 
 - In the ninth bit (marked *no ACK*) SDA stays high. A device that is there would pull it low.
 - The master gives up at once with a stop (P), then tries again.
-- The clock, the levels and the rises are all as in [a normal read](../i2c-clean/). So the wires reach the logic analyser, and the master and the pull-ups work.
+- The clock, the levels and the rises are all as in [a normal read](../i2c-clean/). So the wires reach the logic analyzer, and the master and the pull-ups work.
 - A NAK is not always a fault: compare the one after the *last byte* of a normal read.
 
 ## Usual causes and what to do

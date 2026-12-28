@@ -1,6 +1,6 @@
 # SPI: a flash read over four lines (quad SPI)
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How SPI works](../spi-clean/#first-how-spi-works)
 
 [![SPI: a flash read over four lines](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-quad/spi-quad.wireskein)
 

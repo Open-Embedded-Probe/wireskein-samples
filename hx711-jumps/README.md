@@ -6,7 +6,9 @@
 
 [**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/hx711-jumps/hx711-jumps.wireskein) ・ [hx711-jumps.wireskein](hx711-jumps.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
-A scale with a load cell and an HX711. The weight on it stays the same, yet one value now and then is far too large, then all is well again.
+A scale with a load cell and an HX711. A load cell gives a voltage that changes very slightly with the weight, and the HX711 turns it into a number. The microcontroller sends pulses on SCK and gets the number bit by bit on DT.
+
+ The weight on it stays the same, yet one value now and then is far too large, then all is well again.
 
 The recording holds three readings. The first and the last are right; the picture shows the second.
 

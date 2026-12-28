@@ -1,6 +1,6 @@
 # I2C: two sensors with the same address, behind a switch
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How I2C works](../i2c-clean/#first-how-i2c-works)
 
 [![I2C: two sensors with the same address, behind a switch](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-switch/i2c-switch.wireskein)
 

@@ -1,6 +1,6 @@
 # I2C: 同じアドレスのセンサーを、スイッチで 2 個使う
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [I2C のしくみ](../i2c-clean/README.ja.md#はじめに-i2c-のしくみ)
 
 [![I2C: 同じアドレスのセンサーを、スイッチで 2 個使う](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-switch/i2c-switch.wireskein)
 

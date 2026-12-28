@@ -1,6 +1,6 @@
 # RGB LED: 3.3 V の信号を 5 V のテープに入れている
 
-[サンプル一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [RGB LED の信号のしくみ](../led-order/README.ja.md#はじめに-rgb-led-の信号のしくみ)
 
 [![RGB LED: 3.3 V の信号を 5 V のテープに入れている](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/led-level/led-level.wireskein)
 
@@ -8,7 +8,7 @@
 
 5 V で動かしているテープ状の RGB LED（WS2812B、NeoPixel など）がちらつきます。ときどきどれかの LED が違う色になり、場所は決まっていません。プログラムは、3.3 V のピンから、5 個の LED に同じオレンジ色を送っています。
 
-`DIN` はマイコンから 1 個目の LED への線、`DOUT` は 1 個目から 2 個目の LED への線です。LED は最初の 3 バイトを自分で受け取り、残りを新しいパルスにして次へ送ります。つまり `DOUT` には、**1 個目の LED がどう読んだか**が出ます。
+`DIN` はマイコンから 1 個目の LED への線、`DOUT` は 1 個目から 2 個目の LED への線です。1 ビットは 1 つのパルスで、High が短いと 0、長いと 1 です（[信号のしくみ](../led-order/README.ja.md#はじめに-rgb-led-の信号のしくみ)）。LED は最初の 3 バイトを自分で受け取り、残りを新しいパルスにして次へ送ります。つまり `DOUT` には、**1 個目の LED がどう読んだか**が出ます。
 
 ## 見るところ
 

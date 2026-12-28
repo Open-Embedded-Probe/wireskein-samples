@@ -6,7 +6,9 @@
 
 [**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/hx711-jumps/hx711-jumps.wireskein) ・ [hx711-jumps.wireskein](hx711-jumps.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
 
-ロードセルと HX711 で作ったはかりです。載せている物は同じなのに、ときどき 1 回だけ、とても大きな値が出ます。次の値はもう正常です。
+ロードセルと HX711 で作ったはかりです。ロードセルは、重さでわずかに変わる電圧を出す部品で、HX711 は、それを数字に変える IC です。マイコンは SCK にパルスを送り、DT から 1 ビットずつ数字を受け取ります。
+
+載せている物は同じなのに、ときどき 1 回だけ、とても大きな値が出ます。次の値はもう正常です。
 
 記録には読み出しが 3 回あります。1 回目と 3 回目は正常で、図は 2 回目です。
 

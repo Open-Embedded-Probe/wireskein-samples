@@ -1,6 +1,6 @@
 # I2S: the wrong format
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How I2S works](../i2s-clean/#first-how-i2s-works)
 
 [![I2S: the wrong format](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2s-format/i2s-format.wireskein)
 

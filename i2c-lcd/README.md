@@ -1,6 +1,6 @@
 # I2C: writing on a character display
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How I2C works](../i2c-clean/#first-how-i2c-works)
 
 [![I2C: writing on a character display](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-lcd/i2c-lcd.wireskein)
 
@@ -9,6 +9,8 @@
 A display of two rows of 16 characters (HD44780) with an I2C board (PCF8574) on its back. `25.5°C` is written on the first row and `48 %` on the second. This is how it should look.
 
 A PCF8574 only puts each byte it receives out on its eight pins. The display's pins are behind them, so the text cannot be seen in the bytes on the I2C bus.
+
+**The display's pins**: besides the data lines there are three control lines. **RS** says whether it is a character or a command, **RW** whether to read or to write, and **E** tells the display to take the data. It takes it as E falls from high to low.
 
 ## What to look at
 

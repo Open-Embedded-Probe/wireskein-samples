@@ -1,12 +1,12 @@
 # SPI: the wrong mode
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How SPI works](../spi-clean/#first-how-spi-works)
 
 [![SPI: the wrong mode](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-mode/spi-mode.wireskein)
 
 [**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-mode/spi-mode.wireskein) ・ [spi-mode.wireskein](spi-mode.wireskein) ・ [SVG](picture.svg) ・ [SVG, for print](print.svg)
 
-The master of [the normal sample](../spi-clean/) set to mode 1, with the same chip, which knows modes 0 and 3. The chip never answers: MISO stays high.
+The master of [the normal sample](../spi-clean/) set to mode 1, with the same chip, which knows modes 0 and 3. The chip never answers: MISO stays high. The mode says at which edge of the clock a bit is read ([the four modes](../spi-clean/#first-how-spi-works)).
 
 In mode 1 the master changes its data at the rising edge and means it to be read at the falling one. The chip reads at the rising edge, just as the data changes, and gets the bit before:
 

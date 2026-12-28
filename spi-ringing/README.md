@@ -1,6 +1,6 @@
 # SPI: the clock rings on a long wire
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How SPI works](../spi-clean/#first-how-spi-works)
 
 [![SPI: the clock rings on a long wire](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-ringing/spi-ringing.wireskein)
 
@@ -18,6 +18,8 @@ The clock's edges are steep, and at the end of the wire they overshoot and swing
 [![One clock, larger](zoom.svg)](zoom.svg)
 
 WireSkein leaves out edges this close together. It shows the bytes as the master sent them, and the clock's own speed, 1 MHz. It calls the bus *likely*, not *confirmed*, only because this recording is short: 13 bytes, most of them zeros.
+
+**Why it swings**: a change of voltage travels along the wire like a wave and bounces back at its end (a reflection). The returning wave adds to the voltage there, which overshoots and falls back again and again. The steeper the edge and the longer the wire, the more you see of it. More in [the edge rings](../noise/#the-edge-rings).
 
 ## What to look at
 

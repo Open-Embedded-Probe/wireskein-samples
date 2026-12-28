@@ -1,6 +1,6 @@
 # RGB LED: 送信が途中で途切れる
 
-[サンプル一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [RGB LED の信号のしくみ](../led-order/README.ja.md#はじめに-rgb-led-の信号のしくみ)
 
 [![RGB LED: 送信が途中で途切れる](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/led-pause/led-pause.wireskein)
 

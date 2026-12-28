@@ -1,12 +1,14 @@
 # Modbus: レジスタの番号が 1 つずれている
 
-[サンプル一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [UART のしくみ](../uart-clean/README.ja.md#はじめに-uart-のしくみ)
 
 [![Modbus: レジスタの番号が 1 つずれている](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/modbus-address/modbus-address.wireskein)
 
 [**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/modbus-address/modbus-address.wireskein) ・ [modbus-address.wireskein](modbus-address.wireskein) ・ [SVG](picture.svg) ・ [SVG（印刷用）](print.svg)
 
-Modbus RTU のセンサーです（9600 baud）。RS-485 のトランシーバーを通した後の RX ピンで測っているので、要求と応答の両方が見えます。センサーには保持レジスタが 10 個あり、説明書では **40001〜40010** と書かれています。
+Modbus RTU のセンサーです（9600 baud）。Modbus は、工場や設備の機器で広く使われる通信の決まりです。マイコンなどの親が番号（ユニット番号）で機器を呼び、機器が答えます。値は、番号の付いた入れ物（**レジスタ**）に入っています。中身は [UART](../uart-clean/README.ja.md) で、遠くまで送るために、**RS-485** という 2 本の線の差で送る方式に変えて流します。変換する IC がトランシーバーです。
+
+RS-485 のトランシーバーを通した後の RX ピンで測っているので、要求と応答の両方が見えます。センサーには保持レジスタが 10 個あり、説明書では **40001〜40010** と書かれています。
 
 | | 線を流れた内容 |
 |---|---|

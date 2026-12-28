@@ -1,6 +1,6 @@
 # RGB LED: a 3.3 V signal into a 5 V strip
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How the signal of RGB LEDs works](../led-order/#first-how-the-signal-of-these-leds-works)
 
 [![RGB LED: a 3.3 V signal into a 5 V strip](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/led-level/led-level.wireskein)
 
@@ -8,7 +8,7 @@
 
 A strip of addressable LEDs (WS2812B, "NeoPixel") on 5 V flickers: now and then an LED shows a wrong colour, never the same one. The program sends all five LEDs the same orange, from a 3.3 V pin.
 
-`DIN` is the wire from the microcontroller to the first LED. `DOUT` is the wire from the first LED to the second. An LED keeps the first three bytes and sends the rest on as new pulses, so `DOUT` shows **what the first LED understood**.
+`DIN` is the wire from the microcontroller to the first LED. `DOUT` is the wire from the first LED to the second. Each bit is one pulse, short for a 0 and long for a 1 ([how the signal works](../led-order/#first-how-the-signal-of-these-leds-works)). An LED keeps the first three bytes and sends the rest on as new pulses, so `DOUT` shows **what the first LED understood**.
 
 ## What to look at
 

@@ -1,12 +1,12 @@
 # SPI: モードが違う
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [SPI のしくみ](../spi-clean/README.ja.md#はじめに-spi-のしくみ)
 
 [![SPI: モードが違う](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-mode/spi-mode.wireskein)
 
 [**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-mode/spi-mode.wireskein) ・ [spi-mode.wireskein](spi-mode.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
-[正常なサンプル](../spi-clean/README.ja.md)のマスターを、モード 1 に設定したものです。部品は同じで、モード 0 と 3 だけに対応しています。部品は何も答えず、MISO は High のままです。
+[正常なサンプル](../spi-clean/README.ja.md)のマスターを、モード 1 に設定したものです。部品は同じで、モード 0 と 3 だけに対応しています。部品は何も答えず、MISO は High のままです。モードは、クロックのどちらのエッジで読むかの決まりです（[4 つのモード](../spi-clean/README.ja.md#はじめに-spi-のしくみ)）。
 
 モード 1 のマスターは、立ち上がりでデータを変え、立ち下がりで読まれるつもりでいます。部品は立ち上がりで読むので、ちょうど変わる瞬間に当たり、1 つ前のビットを受け取ります。
 

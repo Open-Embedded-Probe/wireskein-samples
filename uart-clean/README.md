@@ -8,6 +8,15 @@
 
 A board prints two lines of text at 115200 baud, 8 data bits, no parity, one stop bit (8N1). Compare the other UART samples with this one: they are the same text with one thing wrong.
 
+## First: how a UART works
+
+A UART sends one character after another, **in one direction over one wire**. It is often just called "serial".
+
+- The pin that sends is **TX**, the pin that receives is **RX**. TX goes to the other side's RX. To talk both ways, there is a second wire in the other direction. **The grounds of both sides must be connected too.**
+- **There is no clock wire.** Instead, both sides agree on how long a bit lasts. The number of bits in a second is the **baud rate**; 115200 and 9600 are common.
+- The receiver starts to count time when the line falls, and reads each bit in its middle. If the two sides are set differently, it reads the wrong thing.
+- `8N1` means 8 data bits, no parity (N) and 1 stop bit. A **parity** is one more bit, sent to find mistakes.
+
 ## What to look at
 
 - The line rests **high**. A byte begins with a low bit (the start bit), then come its eight bits, **the lowest first**, then a high bit (the stop bit).

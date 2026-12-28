@@ -1,6 +1,6 @@
 # I2C: a clock, a sensor and a small OLED display on one bus
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How I2C works](../i2c-clean/#first-how-i2c-works)
 
 [![I2C: a clock, a sensor and a small OLED display on one bus](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-parts/i2c-parts.wireskein)
 

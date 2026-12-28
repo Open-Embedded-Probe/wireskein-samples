@@ -1,6 +1,6 @@
 # SPI: one pulse too many on the clock
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [How SPI works](../spi-clean/#first-how-spi-works)
 
 [![SPI: one pulse too many on the clock](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/spi-glitch/spi-glitch.wireskein)
 

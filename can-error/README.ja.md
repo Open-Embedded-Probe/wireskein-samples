@@ -1,6 +1,6 @@
 # CAN: エラーフレームと送り直し
 
-[サンプルの一覧](../README.ja.md) ・ [English](README.md)
+[サンプルの一覧](../README.ja.md) ・ [English](README.md) ・ [CAN のしくみ](../can-clean/README.ja.md#はじめに-can-のしくみ)
 
 [![CAN: エラーフレームと送り直し](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/can-error/can-error.wireskein)
 
