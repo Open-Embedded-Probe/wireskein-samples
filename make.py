@@ -917,6 +917,14 @@ def signal():
             **{f"PULLUP {r}k": volts(steps, end, r * 1e3 * wire, low=0.02) for r in (4.7, 47)}}, []
 
 
+def crossing():
+    """Eight pulses of a clock at the far end of a long wire, with no resistor and with one that suits it: without, the
+    swing after each edge is so wide that it crosses the threshold and comes back."""
+    hz, half = RATE["crossing"], 0.5e-6
+    steps, end = [(0, 0), *((2e-6 + half * k, 1 - k % 2) for k in range(16))], 12e-6
+    return {"NO RESISTOR": rings(steps, end, hz, damping=0.05), "WITH 33 OHM": rings(steps, end, hz, damping=0.5)}, []
+
+
 def floating():
     """A pin that is an output, then let go with nothing else on its wire: the charge leaks away in some milliseconds,
     and the mains' field (50 Hz, and a little of its third harmonic) moves what is left up and down."""
@@ -1028,7 +1036,9 @@ SAMPLES["dht-no-answer"] = (dht_no_answer, {"picture": None, "zoom": ("190ms", "
 SAMPLES["signal"] = (signal, {"picture": ("5us", "55us"), "zoom": ("28us", "42us")}, None, {
     x: {"does": "clock"} for x in ("OUTPUT", "PULLUP 4.7k", "PULLUP 47k")})
 SAMPLES["floating"] = (floating, {"floating": ("205ms", "380ms")}, None, {"PIN": {"does": "moves"}})
-DIR = {"floating": "signal"}           # a second recording of a page
+SAMPLES["crossing"] = (crossing, {"crossing": ("1.7us", "5.3us"), "crossing-zoom": ("1.9us", "2.7us")}, None, {
+    "NO RESISTOR": {"does": "moves", "changes": 48}, "WITH 33 OHM": {"does": "clock"}})
+DIR = {"floating": "signal", "crossing": "signal"}         # more recordings of a page
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -1037,9 +1047,9 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"spi-ringing": 200_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
+RATE = {"spi-ringing": 200_000_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
-RANGE = {"spi-ringing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0)}          # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
+RANGE = {"spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0)}          # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte
 UNSURE = {"spi-ringing", "i2c-stuck"}
 

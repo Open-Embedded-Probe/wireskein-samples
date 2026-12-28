@@ -1,8 +1,8 @@
-# I2C: 縁がばたついて、余分なクロックが見える
+# I2C: エッジがばたついて、余分なクロックが見える
 
 [サンプルの一覧](../README.ja.md) ・ [English](README.md)
 
-[![I2C: 縁がばたついて、余分なクロックが見える](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-bouncing-edges/i2c-bouncing-edges.wireskein)
+[![I2C: エッジがばたついて、余分なクロックが見える](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-bouncing-edges/i2c-bouncing-edges.wireskein)
 
 [**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/i2c-bouncing-edges/i2c-bouncing-edges.wireskein) ・ [i2c-bouncing-edges.wireskein](i2c-bouncing-edges.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
@@ -15,7 +15,7 @@
 ## 見るところ
 
 - 0.05 µs ほどの間に、**10〜20 ns の細いパルスが 2 つ**あります。立ち上がりがゆっくりなので、線がロジアナのしきい値の近くに長くとどまり、わずかな雑音で High と Low を行き来しています。
-- 9 個のはずのクロックが、縁を数えるだけだと 11 個になります。余分なクロックでビットがずれ、**アドレスや ACK を読み違えるソフトがあります**。
+- 9 個のはずのクロックが、エッジを数えるだけだと 11 個になります。余分なクロックでビットがずれ、**アドレスや ACK を読み違えるソフトがあります**。
 - 最後の P（ストップ）の立ち上がり（131.6 µs の所）にも、同じ細いパルスがあります。
 - WireSkein は、I2C の部品の入力と同じように短すぎるパルスを無視して読むので、`W 0x42 NAK` と正しく出ます。部品の側の通信も正常です。
 

@@ -44,11 +44,55 @@ With a faster signal, the line is pulled low again before it reaches the thresho
 
 [![A clock that swings after each edge](../spi-ringing/zoom.svg)](../spi-ringing/)
 
-A change of voltage travels along the wire like a wave. At the far end, part of it bounces back (a **reflection**). While it runs back and forth, the voltage overshoots and falls back again and again (**ringing**). Where a swing crosses the threshold, it is read as an extra pulse.
+A change of voltage travels along the wire like a wave. At the far end, part of it bounces back (a **reflection**). While it runs back and forth, the voltage overshoots and falls back again and again (**ringing**).
 
 What matters is **how steep the edge is and how long the wire is**, not the signal's frequency. An output that rises in a few nanoseconds can ring on 20 to 30 cm of wire. A slower clock does not help while its edges are as steep as before.
 
+### The worst case: a swing crosses the threshold
+
+Small swings do no harm as long as they stay away from the threshold. **The trouble starts when a swing crosses it**: a single edge is then read as several highs and lows.
+
+[![Without a resistor, every edge puts an extra pulse on the digital line](crossing.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/crossing.wireskein)
+
+[**Open it in the browser**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/crossing.wireskein) ・ [crossing.wireskein](crossing.wireskein) ・ [SVG](crossing.svg) ・ [SVG, one edge](crossing-zoom.svg)
+
+The same clock goes down the same long wire, once with no resistor and once with 33 Ω.
+
+- **After a rise**, the voltage overshoots 3.3 V, then drops to about 1 V, and is read as low for a moment.
+- **After a fall**, it undershoots 0 V, then jumps to more than 2 V, and is read as high for a moment.
+- Eight clocks were sent, but the digital line rises **24 times**.
+- With 33 Ω the line still swings a little, but never as far as the threshold, so eight stay eight.
+
+What goes wrong depends on the signal:
+
+| Signal | What happens |
+|---|---|
+| A clock (SPI's CLK, I2S's BCLK) | Extra bits, and everything after them is shifted |
+| An interrupt or a counter's input | One event is counted several times |
+| CS, reset | A transfer is cut short, or the part resets by itself |
+| A data line read by a clock | No harm, if it has settled by the time it is read |
+
+The extra pulses last only some 10 to 20 ns, so a logic analyzer that samples slowly may not show them. If **the waveform looks clean and only the part misreads it**, suspect this.
+
 - The sample: [SPI: the clock rings on a long wire](../spi-ringing/).
+
+### A look-alike: a button that bounces
+
+[![One press goes back to high several times within 3 ms](../button-bounce/zoom.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/button-bounce/button-bounce.wireskein)
+
+When you press a button or a switch, its metal contacts bounce for some milliseconds, closing and opening again (**bounce**, or chatter). As in the worst case of ringing, one change is read as several. But the cause and the time scale are different, and so is the cure.
+
+| | Ringing | Bounce |
+|---|---|---|
+| Cause | Reflections on the wire (electrical) | Contacts that spring back (mechanical) |
+| How long | Tens to hundreds of nanoseconds | 1 to 20 ms, more than 10,000 times as long |
+| The voltage | Swings that die away | All the way between high and low |
+| Where | Steep edges on long wires | Buttons, switches, relays, rotary encoders |
+| The cure | A damping resistor, a shorter wire, a ground wire beside it | Wait 10 to 20 ms and read again, or smooth it with a resistor and a capacitor |
+
+A damping resistor does not cure bounce. And waiting in software is no use for a fast signal such as an SPI clock.
+
+- The samples: [A push button: one press is counted several times](../button-bounce/), [A rotary encoder: the count is wrong, or goes the other way](../rotary-encoder/).
 
 ## Setting the speed
 
@@ -114,4 +158,4 @@ Take care when you measure, too. There is so little charge that touching the wir
 
 If you see thin lines or odd shapes in a waveform, [Which noise is it?](../noise/) finds the cause from the shape.
 
-Both recordings on this page are **synthetic**, worked out from the circuit.
+The three recordings on this page are **synthetic**, worked out from the circuit.

@@ -6,7 +6,7 @@
 
 波形を囲む枠と短い言葉（*Clock stretch 608 µs*、*Thin pulse* など）は、WireSkein が自分で見つけたものです。赤はうまくいかなかった所、橙は余裕の少ない所、青は知っておくとよい所です。波形の上の目盛りに出ている名前は、手で付けたマーカーです。
 
-波形を見るのが初めてなら、[信号とは](signal/README.ja.md)から読んでください。High と Low の中身が電圧であることと、遅い縁、揺れ、ノイズ、フローティングがなぜ起こるかを説明しています。
+波形を見るのが初めてなら、[信号とは](signal/README.ja.md)から読んでください。High と Low の中身が電圧であることと、遅いエッジ、揺れ、ノイズ、フローティングがなぜ起こるかを説明しています。
 
 どのバスでも、波形に細い線や変な形が見えるときは、[どのノイズ？](noise/README.ja.md)から見てください。
 
@@ -18,7 +18,7 @@
 | （正常な見本・実機） | [I2C: 本物の温湿度センサーの読み出し](i2c-sensor/README.ja.md) | [<img src="i2c-sensor/picture.svg" width="360" alt="">](i2c-sensor/README.ja.md) |
 | 100 kHz では動くが 400 kHz で失敗する。立ち上がりがゆっくり | [I2C: プルアップが弱い](i2c-weak-pullup/README.ja.md) | [<img src="i2c-weak-pullup/picture.svg" width="360" alt="">](i2c-weak-pullup/README.ja.md) |
 | ときどき失敗する。変わらないはずの所に細い線が出る | [I2C: 隣の線から入ったスパイク](i2c-spikes/README.ja.md) | [<img src="i2c-spikes/picture.svg" width="360" alt="">](i2c-spikes/README.ja.md) |
-| 通信はできているのに、余分なクロックが見える。ソフトが読み違える（実機） | [I2C: 縁がばたついて、余分なクロックが見える](i2c-bouncing-edges/README.ja.md) | [<img src="i2c-bouncing-edges/picture.svg" width="360" alt="">](i2c-bouncing-edges/README.ja.md) |
+| 通信はできているのに、余分なクロックが見える。ソフトが読み違える（実機） | [I2C: エッジがばたついて、余分なクロックが見える](i2c-bouncing-edges/README.ja.md) | [<img src="i2c-bouncing-edges/picture.svg" width="360" alt="">](i2c-bouncing-edges/README.ja.md) |
 | 部品が見つからない。呼ぶたびに NAK になる | [I2C: アドレスに誰も応えない](i2c-nak/README.ja.md) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/README.ja.md) |
 | マイコンをリセットしてから全部失敗する。SDA が Low のまま | [I2C: SDA が Low のままで、バスが固まる](i2c-stuck/README.ja.md) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/README.ja.md) |
 | 読み出しだけタイムアウトする。SCL が長い間 Low になる（正常な動き） | [I2C: 部品がクロックを止めて待たせる](i2c-stretch/README.ja.md) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/README.ja.md) |
