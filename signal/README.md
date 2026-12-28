@@ -55,7 +55,33 @@ What matters is **how steep the edge is and how long the wire is**, not the sign
 | What you want | How | Watch out for |
 |---|---|---|
 | Gentler edges (less ringing) | A **damping resistor** (22 to 47 Ω) in series, close to the output. Or a lower drive strength in the microcontroller's settings | Too large, and the edge becomes too slow |
-| A faster rise | A **smaller pull-up resistor**. A shorter wire and fewer parts, for less capacitance | Too small, and the parts cannot pull the line low |
+| A faster rise | A **smaller pull-up resistor**. A shorter wire and fewer parts, for less capacitance | The smaller the resistor, the more current flows while the line is low. Too small, and the parts cannot pull it low ([how to choose](#choosing-a-pull-up-resistor-i2c)) |
+
+## Choosing a pull-up resistor (I2C)
+
+A pull-up resistor is a **trade-off** between speed and current.
+
+- **A large one is slow.** The line takes long to rise, and with a fast clock the next low comes before it is high.
+- **A small one costs current.** While the line is low, current flows from the supply through the resistor to ground. It does nothing for the signal, and it counts on a battery. While the line rests high, next to none flows.
+
+The I2C standard allows a rise (from 30 % to 70 % of the voltage) of 1 µs at 100 kHz, 0.3 µs at 400 kHz and 0.12 µs at 1 MHz. At 3.3 V, that gives these rough figures:
+
+| Pull-up | Current while low (each line) | Rise at 50 pF | Rise at 100 pF | Good for about |
+|---|---|---|---|---|
+| 1 kΩ | 3.3 mA | 0.04 µs | 0.08 µs | 1 MHz (near the limit of what parts can pull low) |
+| 2.2 kΩ | 1.5 mA | 0.09 µs | 0.19 µs | 400 kHz; 1 MHz on short wires |
+| 4.7 kΩ | 0.7 mA | 0.20 µs | 0.40 µs | 100 kHz; 400 kHz on short wires |
+| 10 kΩ | 0.33 mA | 0.42 µs | 0.85 µs | 100 kHz |
+| 45 kΩ (inside an ESP32) | 0.07 mA | 1.9 µs | 3.8 µs | Outside the standard even at 100 kHz |
+
+Reckon with 50 pF for one or two parts on a board or on short wires, and 100 pF for a few parts on 20 to 30 cm of wire. Long wires with many parts may reach 200 pF, and the rise then takes twice as long as at 100 pF.
+
+- **The internal pull-ups are often not enough.** A microcontroller's own are tens of kilohms (about 45 kΩ in an ESP32, some 20 to 80 kΩ in others). That is fine for a button or against floating, but too much for I2C. At 100 kHz on short wires it may seem to work, with no margin, and it fails with a faster clock or one more part. Add resistors outside.
+- **When in doubt, take 4.7 kΩ**, or start from 2.2 kΩ for 400 kHz. Looking at the rise on the waveform settles it.
+- **About 1 kΩ is the lower limit** at 3.3 V. Ordinary I2C parts are only guaranteed to pull 3 mA, so with less resistance the low does not get low enough.
+- **Resistors on modules are in parallel.** Many sensor modules carry pull-ups of their own. Three with 4.7 kΩ each make about 1.6 kΩ. If you connect many, remove some so that the total does not get too small.
+
+- The sample: [I2C: the pull-up is too weak](../i2c-weak-pullup/) (47 kΩ: it just works at 100 kHz, and not at 400 kHz).
 
 ## Noise from the surroundings
 
