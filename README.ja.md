@@ -6,33 +6,41 @@
 
 波形を囲む枠と短い言葉（*Clock stretch 608 µs*、*Thin pulse* など）は、WireSkein が自分で見つけたものです。赤はうまくいかなかった所、橙は余裕の少ない所、青は知っておくとよい所です。波形の上の目盛りに出ている名前は、手で付けたマーカーです。
 
-## 読む順番
+## 最初に読むページ
 
-波形を見るのが初めてなら、この順がおすすめです。
+波形を見るのが初めてなら、上から順に読むのがおすすめです。
 
-1. **[信号とは](signal/README.ja.md)**: 線の電圧がどう動き、部品がそれをどう読むか。遅いエッジ、揺れ、ノイズ、しきい値、3.3 V と 5 V、データシートの見方まで、順に説明しています。
-2. **使っているバスの「正常な見本」**: [I2C](i2c-clean/README.ja.md)、[UART](uart-clean/README.ja.md)、[SPI](spi-clean/README.ja.md)、[I2S](i2s-clean/README.ja.md)、[CAN](can-clean/README.ja.md)、[RGB LED](led-order/README.ja.md)。どのページも、線の役割と言葉の説明から始まります。
-3. **自分の症状に近いサンプル**: 下の表の左の列から探します。
-
-## 波形を見る道具と、速さ
-
-波形を見る道具は 2 種類あります。
-
-- **ロジックアナライザー**: たくさんの線を長い時間取れます。記録するのは High と Low だけで、電圧は分かりません。
-- **オシロスコープ**: 電圧の形がそのまま見えます。見られる線の数は少なめです。
-
-どちらも、1 秒に何回測るかを**サンプリング速度**（MS/s。1 MS/s は 1 秒に 100 万回）で表します。**見たい信号の 5〜10 倍**が目安です。
-
-| 知りたいこと | ページ | |
+| 分かること | ページ | |
 |---|---|---|
-| 何を買えばよいか。線の数、速さ、しきい値、安い機材と高い機材の違い、2 つの道具の組み合わせ方 | [測る道具の選び方](choosing/README.ja.md) | [<img src="choosing/picture.svg" width="360" alt="">](choosing/README.ja.md) |
-| どのくらいの速さで取ればよいか。同じ信号を違う速さで取って比べる | [サンプリング速度](sampling-speed/README.ja.md) | [<img src="sampling-speed/picture.svg" width="360" alt="">](sampling-speed/README.ja.md) |
+| 線の電圧がどう動き、部品がそれをどう読むか。遅いエッジ、揺れ、ノイズ、しきい値、3.3 V と 5 V、データシートの見方 | [**信号とは**](signal/README.ja.md) | [<img src="signal/picture.svg" width="360" alt="">](signal/README.ja.md) |
+| どのくらいの速さで取ればよいか。同じ信号を違う速さで取って比べる。目安は、見たい信号の 5〜10 倍 | [**サンプリング速度**](sampling-speed/README.ja.md) | [<img src="sampling-speed/picture.svg" width="360" alt="">](sampling-speed/README.ja.md) |
+| 何を使えばよいか。ロジックアナライザーとオシロスコープの違い、線の数、USB とメモリー、画面で見るか、CI や AI に任せるか | [**測る道具の選び方**](choosing/README.ja.md) | [<img src="choosing/picture.svg" width="360" alt="">](choosing/README.ja.md) |
+| おかしな波形の形から、原因と直し方を探す | [**どのノイズ？**](noise/README.ja.md) | [<img src="signal/crossing.svg" width="360" alt="">](noise/README.ja.md) |
+
+その次は、使っているバスの「正常な見本」です。どのページも、線の役割と言葉の説明から始まります: [I2C](i2c-clean/README.ja.md)、[UART](uart-clean/README.ja.md)、[SPI](spi-clean/README.ja.md)、[I2S](i2s-clean/README.ja.md)、[CAN](can-clean/README.ja.md)、[RGB LED](led-order/README.ja.md)。
+
+困っていることがあるなら、下の表の左の列から、自分の症状に近いものを探してください。
+
+## 波形の形から探す（どのバスでも）
+
+波形に細い線や変な形が見えるとき、形はきれいなのに届かないときは、ここから見てください。行き先は[どのノイズ？](noise/README.ja.md)の中の説明で、なぜ起こるのかと直し方を書いています。
+
+| 見えるもの | 説明 | |
+|---|---|---|
+| エッジの後で、電圧が行ったり来たりする | [エッジが振動している](noise/README.ja.md#エッジが振動している) | [<img src="signal/crossing-zoom.svg" width="360" alt="">](noise/README.ja.md#エッジが振動している) |
+| High へゆっくり曲がって上がる | [立ち上がりが遅い](noise/README.ja.md#立ち上がりが遅い) | [<img src="signal/zoom.svg" width="360" alt="">](noise/README.ja.md#立ち上がりが遅い) |
+| 変わらないはずの線に、隣の線のエッジと同時に細いパルスが出る | [隣の線から入っている](noise/README.ja.md#隣の線から入っている) | [<img src="choosing/loose-wires.svg" width="360" alt="">](noise/README.ja.md#隣の線から入っている) |
+| きれいな波形なのに、部品に届かない（3.3 V の出力を 5 V の部品へ） | [電圧が足りない](noise/README.ja.md#電圧が足りない) | [<img src="signal/level-short.svg" width="360" alt="">](noise/README.ja.md#電圧が足りない) |
+| 3.3 V の部品に、5 V の信号が来ている | [電圧が高すぎる](noise/README.ja.md#電圧が高すぎる) | [<img src="signal/level-over.svg" width="360" alt="">](noise/README.ja.md#電圧が高すぎる) |
+| Low が 0 V 近くまで下がらない | [Low が下がりきらない](noise/README.ja.md#low-が下がりきらない) | [<img src="signal/too-strong.svg" width="360" alt="">](noise/README.ja.md#low-が下がりきらない) |
+| 何もしていないのに、ゆっくり波打つ | [どこにもつながっていない](noise/README.ja.md#どこにもつながっていない) | [<img src="signal/floating.svg" width="360" alt="">](noise/README.ja.md#どこにもつながっていない) |
+
+## 取り込みと、保存したファイル
+
+| 症状 | サンプル | |
+|---|---|---|
 | クロックの幅がばらばらに見える。バスが見つからない | [取り込みが遅すぎて、信号が違う形に見える](slow-sampling/README.ja.md) | [<img src="slow-sampling/picture.svg" width="360" alt="">](slow-sampling/README.ja.md) |
-| オシロスコープで保存した CSV から、中身を読みたい | [保存した CSV を開いて、中身を読む](scope-csv/README.ja.md) | [<img src="scope-csv/picture.svg" width="360" alt="">](scope-csv/README.ja.md) |
-
-## どのノイズか分からないとき
-
-どのバスでも、波形に細い線や変な形が見えるとき、形はきれいなのに届かないときは、[どのノイズ？](noise/README.ja.md)から見てください。原因ごとに、なぜ起こるのかと直し方を説明しています。
+| オシロスコープで保存した CSV から、中身を読みたい | [オシロスコープ: 保存した CSV を開いて、中身を読む](scope-csv/README.ja.md) | [<img src="scope-csv/picture.svg" width="360" alt="">](scope-csv/README.ja.md) |
 
 ## I2C
 

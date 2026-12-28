@@ -13,6 +13,8 @@ If you are in a hurry:
 - **Your first instrument**, for a microcontroller and its sensors: a logic analyzer. We suggest an **ESP32-P4** board with the OEP firmware.
 - **More than 8 lines, or signals above 10 MHz**: a USB 3 instrument, such as **WeAct's CH32H417 board** or a **Sipeed SLogic**.
 - **The voltage or the shape is wrong**: you need an oscilloscope. A logic analyzer cannot stand in for it.
+- **One instrument for both**: an oscilloscope with digital inputs (MSO), or a USB instrument with many functions. For up to 4 lines, an ordinary 4-channel oscilloscope can read the data too.
+- **Nobody looks at a screen** (tests in CI, or an AI does the work): before anything else, ask **whether a program can control it**.
 
 ## First: the two keep different things
 
@@ -53,13 +55,34 @@ By symptom:
 | The microcontroller restarts by itself | the oscilloscope, on the supply |
 | You want to know which part of the program is slow | the logic analyzer |
 
+### An oscilloscope alone can read the data too
+
+There are ways to read a bus without a logic analyzer.
+
+- **Inside the oscilloscope**: many recent ones can read (decode) I2C, SPI, UART, CAN and others, and write the values below the wave. On some models you pay extra for this.
+- **On the computer, from a saved file**: even without decoding, save the recording as CSV or similar, and WireSkein reads it ([open a saved CSV and read what is in it](../scope-csv/README.md)).
+
+The limits are the number of lines and the length.
+
+| Channels | What you can read |
+|---|---|
+| 2 | Both directions of a UART, or I2C (SCL and SDA) |
+| 4 | SPI (CLK, MOSI, MISO, CS), or I2C with an interrupt line and so on |
+
+With 2 channels, SPI is down to CLK and one of the data lines. Without CS, where a byte begins has to be guessed from the pauses.
+
+The length depends on how many points the memory holds. With 25 million points, I2C at 400 kHz recorded at 8 MS/s lasts about 3 seconds. A cheap model, or one that saves only the points on its screen, gives you far less. **For up to 4 lines, when you know where it fails, an oscilloscope alone is enough.**
+
 ### Instruments that take both at once
 
-A **mixed signal oscilloscope** (MSO) is an oscilloscope with 8 or 16 inputs of a logic analyzer added.
+A **mixed signal oscilloscope** (MSO) is an oscilloscope with 8 or 16 inputs of a logic analyzer added. You read the bus on the digital inputs, and look at the suspicious line on an analog one as well.
 
-**Saleae's** Logic series is the other way round: a logic analyzer that also measures voltage. It records the voltage and the high/low of one line at the same time.
+- Even where the box says "16 digital channels", **the probe for them may be sold separately** (as with RIGOL's DHO900 series). Compare the total price.
+- It records for as long as its memory lasts, like any oscilloscope. Most cannot stream for minutes.
 
-- The benefit is that you see the voltage at the very moment the data went wrong, without lining up two recordings.
+**Saleae's** Logic series is the other way round: a logic analyzer that also measures voltage. It records the voltage and the high/low of one line at the same time. Saleae makes an MSO too (Logic MSO).
+
+- The benefit of having both at once is that you see the voltage at the very moment the data went wrong, without lining up two recordings.
 - The analog side is much slower than the digital one. The highest published rates are 100 MS/s digital and 10 MS/s analog for the Logic 8, and 500 MS/s digital and 50 MS/s analog for the Logic Pro 8 and Pro 16. At 10 MS/s you cannot see a swing faster than a few MHz. For that you need an oscilloscope.
 - Analog data is large, so using more lines slows everything down.
 
@@ -75,6 +98,76 @@ The recordings of this collection go the opposite way. They hold voltages only; 
 To record one moment with both, **connect one line to both**, CS for example. Its edges let you line up the two recordings afterwards. Connect the ground of both.
 
 On many oscilloscopes the ground clip of the probe is connected to the earth of the mains socket. **Connect it to the ground of the circuit and nothing else.** On a supply line it makes a short circuit.
+
+## Shapes of oscilloscopes
+
+With the same performance, the shape makes a great difference in use.
+
+| Shape | For example | Good | Watch out for |
+|---|---|---|---|
+| **Benchtop** (screen and knobs) | RIGOL DHO800 / DHO900 | Switch it on and use it. With the knobs you adjust quickly while you watch the wave | Takes up space. A screen of 7 to 10 inches is small for reading long recordings |
+| **Tablet** (screen and touch) | Micsig TO series | Runs on a battery, easy to carry. A large screen that takes little room on the desk | You pay for the screen and the battery: **dearer for the same performance, or weaker for the same price**. Knobs are quicker for fine adjustment |
+| **USB** (no screen) | PicoScope | Uses the large screen of your computer. The recordings are on the computer from the start. Small | Useless without a computer. Adjusting with a mouse is awkward while both hands hold probes |
+| **USB, many functions** | Digilent Analog Discovery 3 | Oscilloscope, logic analyzer, signal generator and power supply in one | Each part is weaker than an instrument made for it |
+
+### One that does everything, like the Analog Discovery 3
+
+By its published specifications it has 2 analog channels (14 bits, 125 MS/s), 16 digital lines (125 MS/s), a 2-channel signal generator and 2 power supplies. It also reads I2C, SPI, UART, CAN and more. For learning, and for trying out small circuits, it is very handy.
+
+Mind two of its figures.
+
+- **The memory holds 32,768 points a line.** At 125 MS/s that is only **0.26 ms**. Streaming, it reaches about 10 MS/s in total. It is not made for long recordings.
+- The analog bandwidth is 9 MHz with the wires in the box, and 30 MHz or more with the BNC adapter and probes, which are sold separately. **What you connect it with changes what you see.**
+
+Its digital inputs are made for 3.3 V, and 5 V does not harm them.
+
+### What you need for looking at voltage
+
+- **Bandwidth**: to see the shape of a digital signal, at least 5 times its clock; 50 MHz or more for SPI at 10 MHz. With less, corners get round and swings look smaller.
+- **Sample rate**: 5 to 10 times the bandwidth is plenty. On many models it drops when you use 2 or 4 channels, so look at the rate for the number you will use.
+- **Bits**: 8 are enough. For small swings, or noise on the supply, 12 or 14 bits show more.
+
+## Who operates it, and where?
+
+Often the **way you work** decides before performance does.
+
+| Use | Suited | Why |
+|---|---|---|
+| Watching while you touch the wiring or turn a knob | a benchtop oscilloscope | Its knobs are at hand, and the wave moves all the time |
+| Carrying it to where the trouble is | a tablet | Runs on a battery, and is all in one piece |
+| Keeping recordings, zooming in, comparing | a USB oscilloscope, a logic analyzer | A large screen and a mouse; copes with long recordings |
+| **Checking the same thing every time** (scripts, CI) | one that records from a command | Works with nobody there. Needs no screen |
+| **Leaving it to an AI** | one with commands or an API that gives its results as text | An AI handles text and numbers more accurately than pictures |
+
+For the last two, **a large screen and good knobs are money wasted**. Check these instead:
+
+- **Is there a published way to control it from a program?** On benchtop models that is commands over LAN or USB (SCPI). On USB models it is something like PicoSDK for the PicoScope, the WaveForms SDK for the Analog Discovery, or Saleae's Automation API. Instruments that work with sigrok-cli, and OEP probes, record from a plain command.
+- **Does it run on your computer?** In CI that is often Linux without a screen.
+- **Does it keep going when left alone?** If you must press a button on it to start, or if it opens a window that asks something, you cannot automate it.
+- **Can it stay connected?** If the wires have to be moved each time, it is not automatic. A cheap one left on each board under test can be more useful than one expensive one shared by all.
+
+### WireSkein does both
+
+WireSkein has a screen for looking at waveforms, in the desktop app and in the browser. It is also **a test tool for CI**. A person sees a recording on the screen; a program gets the same recording as text.
+
+For example, this is [an I2C recording where a part does not answer](../i2c-nak/README.md), read without a screen:
+
+```
+$ wireskein summary i2c-nak.wireskein
+i2c-nak.wireskein: 0.0005625 s at 20 MS/s, 2 channels, complete
+i2c  confirmed  scl=SCL sda=SDA  3 transactions, 0 errors, no answer from 0x48
+quality: the rate is enough for every clock, no noise, no line stopped
+```
+
+It says which lines are which bus, who did not answer, and whether the rate was high enough.
+
+- **CI**: write down what you expect, such as "0x48 answers" or "the UART runs at 115200 bps and prints this". Every recording then passes or fails. A recording that failed is kept, and only then do you open it on the screen.
+- **AI**: from the command line or the MCP server, an AI can record, read, and decide what to look into next.
+- **You**: for a signal you have never seen, or to find out why a test failed, the screen is the quickest way.
+
+For more, see the [advanced guide](https://github.com/open-embedded-probe/wireskein/blob/main/docs/guide-advanced.md) (commands and CI) and the [guide for AI agents](https://github.com/open-embedded-probe/wireskein/blob/main/docs/ai-guide.md).
+
+WireSkein does not control a benchtop oscilloscope directly. Save the recording in the oscilloscope's own way, and WireSkein reads the file: CSV, Tektronix `.isf`, LeCroy `.trc`, or the `.bin` of Keysight, RIGOL and Siglent.
 
 ## How many lines do you need?
 
@@ -200,7 +293,7 @@ Some instruments use the pins of a microcontroller directly as inputs: ESP32-P4,
 
 ## Choosing for real
 
-These are the figures the makers publish, as of December 2026; every rate is a maximum. Those of the ESP32-P4 and the CH32H417 were measured with the OEP firmware. Kingst, SLogic and Saleae were not measured for this page.
+These are instruments that record logic, with the figures the makers publish, as of December 2026; every rate is a maximum. Those of the ESP32-P4 and the CH32H417 were measured with the OEP firmware. The others were not measured for this page.
 
 | Instrument | Connection | Streams | Memory | Threshold | Good for |
 |---|---|---|---|---|---|
@@ -212,6 +305,8 @@ These are the figures the makers publish, as of December 2026; every rate is a m
 | **WeAct CH32H417 (OEP)** | USB 3, 5 Gbps | 8 lines at 200, 16 at 160 MS/s | none | depends on the board's supply setting | **16 lines for long, at a low price** |
 | Sipeed SLogic16U3 | USB 3, 5 Gbps | 16 lines at 200, 8 at 400, 4 at 800 MS/s | — | 0 to 6 V | fast signals; 5 V directly |
 | Sipeed SLogic32U3 | USB 3.2, 10 Gbps | 32 lines at 200, 16 at 400, 8 at 800 MS/s | — | 0 to 6 V | many lines, and fast |
+| Digilent Analog Discovery 3 | USB 2.0 | about 10 MS/s in total | 16 lines at 125 MS/s, 32,768 points a line | fixed (for 3.3 V, accepts 5 V) | everything in one; learning and trying out circuits |
+| PicoScope 2000 MSO | USB | — | 2 analog channels at up to 1 GS/s, 16 digital lines; up to 128 million points in all | — | voltage and data on the computer's screen |
 | Saleae Logic Pro 8 / 16 | USB 3 | 500 MS/s digital, 50 MS/s analog | — | can be chosen | seeing voltage and data together |
 
 ### ESP32-P4: a first instrument
@@ -275,11 +370,12 @@ sigrok-cli is a command-line program that records from many instruments. Some ma
 
 ## In short: the order to decide in
 
-1. **Is it the voltage, or the data?** Voltage: an oscilloscope. Data: a logic analyzer.
-2. **How many lines?** Up to 8: an ESP32-P4. More: a CH32H417 or an SLogic.
-3. **How many MHz is the fastest signal?** Check that you get 5 to 10 times that with your number of lines.
-4. **Do you know when it happens?** If not, take an instrument that streams.
-5. **How many volts?** At 1.8 V or less, one with a threshold you can set. At 5 V, one that accepts 5 V, or something to bring it down.
+1. **Is it the voltage, or the data?** Voltage: an oscilloscope. Data: a logic analyzer. Both in one: an MSO, or a USB instrument with many functions.
+2. **Who operates it, and where?** With your hands on the circuit: one with a screen and knobs. At the computer: a USB one. By CI or an AI: one that runs from commands.
+3. **How many lines?** Up to 8: an ESP32-P4. More: a CH32H417 or an SLogic.
+4. **How many MHz is the fastest signal?** Check that you get 5 to 10 times that with your number of lines.
+5. **Do you know when it happens?** If not, take an instrument that streams.
+6. **How many volts?** At 1.8 V or less, one with a threshold you can set. At 5 V, one that accepts 5 V, or something to bring it down.
 
 ## Where to go next
 
@@ -289,4 +385,4 @@ sigrok-cli is a command-line program that records from many instruments. Some ma
 
 ### Where the figures come from
 
-[Kingst's products](http://www.qdkingst.com/en/products) ・ [Sipeed SLogic16U3](https://wiki.sipeed.com/hardware/en/logic_analyzer/slogic16u3/Introduction) (with a table that compares it to the SLogic32U3) ・ [Saleae's comparison](https://saleae.com/compare-logic) ・ [the WeAct board at CNX Software](https://www.cnx-software.com/2026/11/12/weact-logic-analyzer-v2-a-10-usb-3-0-logic-analyzer-board-compatible-with-sigrok-pulseview/) ・ [capturing with OEP probes](https://github.com/Open-Embedded-Probe/oep-probe-arduino/blob/main/docs/guide/capture.md)
+[Kingst's products](http://www.qdkingst.com/en/products) ・ [Sipeed SLogic16U3](https://wiki.sipeed.com/hardware/en/logic_analyzer/slogic16u3/Introduction) (with a table that compares it to the SLogic32U3) ・ [Saleae's comparison](https://saleae.com/compare-logic) ・ [Analog Discovery 3 specifications](https://studica.com/images/uploaded/Resources/Digilent/Analog_Discovery_3_specifications.pdf) ・ [PicoScope 2000](https://www.picotech.com/oscilloscope/2000/picoscope-2000-overview) ・ [RIGOL DHO900](https://www.rigol.com/intl/products/oscilloscope/DHO900.html) ・ [Saleae's API](https://docs.saleae.com/) ・ [the WeAct board at CNX Software](https://www.cnx-software.com/2026/11/12/weact-logic-analyzer-v2-a-10-usb-3-0-logic-analyzer-board-compatible-with-sigrok-pulseview/) ・ [capturing with OEP probes](https://github.com/Open-Embedded-Probe/oep-probe-arduino/blob/main/docs/guide/capture.md)

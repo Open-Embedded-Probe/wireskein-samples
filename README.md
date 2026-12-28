@@ -6,33 +6,41 @@ What a bus looks like when it works, and when it does not. Each sample has a pic
 
 The frames on the waves, with a few words beside each (*Clock stretch 608 µs*, *Thin pulse*), are what WireSkein finds by itself: red did not work, orange is close to not working, blue is good to know. Names on the ruler above the waves are markers put there by hand.
 
-## Where to start
+## Read these first
 
-If you are new to waveforms, go in this order:
+If you are new to waveforms, go from top to bottom.
 
-1. **[What a signal is](signal/)**: how the voltage on a wire moves, and how a part reads it. It goes step by step through slow edges, ringing, noise, thresholds, 3.3 V and 5 V, and what to look for in a data sheet.
-2. **The normal sample of the bus you use**: [I2C](i2c-clean/), [UART](uart-clean/), [SPI](spi-clean/), [I2S](i2s-clean/), [CAN](can-clean/), [RGB LEDs](led-order/). Each begins with what the lines do and what the words mean.
-3. **The sample closest to your trouble**: look in the left column of the tables below.
-
-## Instruments and sample rate
-
-There are two kinds of tools for looking at waveforms.
-
-- **A logic analyzer** records many lines for a long time. It keeps only high and low, not the voltage.
-- **An oscilloscope** shows the shape of the voltage itself, on fewer lines.
-
-For both, the **sample rate** says how often they measure: 1 MS/s is a million times a second. Aim for **5 to 10 times the signal you want to see**.
-
-| What you want to know | Page | |
+| What you learn | Page | |
 |---|---|---|
-| Which one to buy: lines, rate, threshold, cheap or expensive, and using both together | [Choosing an instrument](choosing/) | [<img src="choosing/picture.svg" width="360" alt="">](choosing/) |
-| How fast to record: one signal compared at different rates | [Sample rate](sampling-speed/) | [<img src="sampling-speed/picture.svg" width="360" alt="">](sampling-speed/) |
+| How the voltage on a wire moves, and how a part reads it: slow edges, ringing, noise, thresholds, 3.3 V and 5 V, data sheets | [**What a signal is**](signal/) | [<img src="signal/picture.svg" width="360" alt="">](signal/) |
+| How fast to record: one signal compared at different rates. Aim for 5 to 10 times the signal you want to see | [**Sample rate**](sampling-speed/) | [<img src="sampling-speed/picture.svg" width="360" alt="">](sampling-speed/) |
+| What to use: logic analyzer or oscilloscope, how many lines, USB and memory, on a screen or left to CI and AI | [**Choosing an instrument**](choosing/) | [<img src="choosing/picture.svg" width="360" alt="">](choosing/) |
+| From the shape of an odd waveform to its cause and its cure | [**Which noise is it?**](noise/) | [<img src="signal/crossing.svg" width="360" alt="">](noise/) |
+
+Next, the normal sample of the bus you use. Each begins with what the lines do and what the words mean: [I2C](i2c-clean/), [UART](uart-clean/), [SPI](spi-clean/), [I2S](i2s-clean/), [CAN](can-clean/), [RGB LEDs](led-order/).
+
+If something does not work, look for your symptom in the left column of the tables below.
+
+## By the shape of the wave, on any bus
+
+Start here for thin lines and odd shapes, or for a clean wave that does not get through. The links lead into [which noise is it?](noise/), which explains why each happens and how to cure it.
+
+| What you see | Explained | |
+|---|---|---|
+| The voltage swings to and fro after an edge | [The edge rings](noise/README.md#the-edge-rings) | [<img src="signal/crossing-zoom.svg" width="360" alt="">](noise/README.md#the-edge-rings) |
+| It climbs to high in a slow curve | [The rise is too slow](noise/README.md#the-rise-is-too-slow) | [<img src="signal/zoom.svg" width="360" alt="">](noise/README.md#the-rise-is-too-slow) |
+| Thin pulses on a line that should not change, at the edges of the one beside it | [A neighbouring wire leaks in](noise/README.md#a-neighbouring-wire-leaks-in) | [<img src="choosing/loose-wires.svg" width="360" alt="">](noise/README.md#a-neighbouring-wire-leaks-in) |
+| A clean wave, but the part does not get it (a 3.3 V output to a 5 V part) | [The voltage is too low](noise/README.md#the-voltage-is-too-low) | [<img src="signal/level-short.svg" width="360" alt="">](noise/README.md#the-voltage-is-too-low) |
+| A 5 V signal goes to a 3.3 V part | [The voltage is too high](noise/README.md#the-voltage-is-too-high) | [<img src="signal/level-over.svg" width="360" alt="">](noise/README.md#the-voltage-is-too-high) |
+| The low does not come down near 0 V | [The low does not get low](noise/README.md#the-low-does-not-get-low) | [<img src="signal/too-strong.svg" width="360" alt="">](noise/README.md#the-low-does-not-get-low) |
+| It drifts up and down although nothing happens | [Nothing drives the line](noise/README.md#nothing-drives-the-line) | [<img src="signal/floating.svg" width="360" alt="">](noise/README.md#nothing-drives-the-line) |
+
+## Recording, and saved files
+
+| What you see | Sample | |
+|---|---|---|
 | The clock's pulses are of all widths, and no bus is found | [Recorded too slowly: the signal looks like something else](slow-sampling/) | [<img src="slow-sampling/picture.svg" width="360" alt="">](slow-sampling/) |
-| Reading what is in a CSV saved by an oscilloscope | [Open a saved CSV and read what is in it](scope-csv/) | [<img src="scope-csv/picture.svg" width="360" alt="">](scope-csv/) |
-
-## When you do not know which noise it is
-
-Thin lines or odd shapes on the wave, or a clean one that does not get through, whatever the bus? Start with [which noise is it?](noise/). It explains why each happens and how to cure it.
+| You want to read what is in a CSV saved by an oscilloscope | [Oscilloscope: open a saved CSV and read what is in it](scope-csv/) | [<img src="scope-csv/picture.svg" width="360" alt="">](scope-csv/) |
 
 ## I2C
 
