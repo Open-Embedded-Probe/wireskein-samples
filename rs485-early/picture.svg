@@ -100,14 +100,10 @@
 <path class="f3" fill-opacity="0.35" d="M926.97 397.5H927.97V418.5H926.97Z"/>
 <path class="f10" d="M944.83 397.5H962.7V418.5H944.83Z"/>
 <path class="f3" fill-opacity="0.35" d="M944.83 397.5H945.83V418.5H944.83Z"/>
-<path class="f6" fill-opacity="0.1" d="M366.34 289H378.34V395H366.34Z"/>
-<path class="f6" d="M366.34 289H378.34V290.5H366.34ZM366.34 393.5H378.34V395H366.34ZM366.34 290.5H367.84V393.5H366.34ZM376.84 290.5H378.34V393.5H376.84Z"/>
 <path class="f17" fill-opacity="0.1" d="M369.51 25H391.25V131H369.51Z"/>
 <path class="f17" d="M369.51 25H391.25V26.5H369.51ZM369.51 129.5H391.25V131H369.51ZM369.51 26.5H371.01V129.5H369.51ZM389.75 26.5H391.25V129.5H389.75Z"/>
 <path class="f17" fill-opacity="0.1" d="M369.51 181H391.25V287H369.51Z"/>
 <path class="f17" d="M369.51 181H391.25V182.5H369.51ZM369.51 285.5H391.25V287H369.51ZM369.51 182.5H371.01V285.5H369.51ZM389.75 182.5H391.25V285.5H389.75Z"/>
-<path class="f6" fill-opacity="0.1" d="M956.88 289H968.88V395H956.88Z"/>
-<path class="f6" d="M956.88 289H968.88V290.5H956.88ZM956.88 393.5H968.88V395H956.88ZM956.88 290.5H958.38V393.5H956.88ZM967.38 290.5H968.88V393.5H967.38Z"/>
 <path class="f17" fill-opacity="0.1" d="M960.04 25H981.79V131H960.04Z"/>
 <path class="f17" d="M960.04 25H981.79V26.5H960.04ZM960.04 129.5H981.79V131H960.04ZM960.04 26.5H961.54V129.5H960.04ZM980.29 26.5H981.79V129.5H980.29Z"/>
 <path class="f17" fill-opacity="0.1" d="M960.04 181H981.79V287H960.04Z"/>
@@ -141,12 +137,8 @@
 <text x="14" y="411.85" font-size="11" class="f4">UART<tspan dx="4" font-size="11" class="f3">9600</tspan></text>
 </svg>
 <svg x="211.09" y="24" width="788.91" height="400" viewBox="211.09 24 788.91 400">
-<rect class="f0" x="382.34" y="320.85" width="92.88" height="14.3"/>
-<text x="384.34" y="331.85" font-size="11" class="f6">Thin pulse 20 µs</text>
 <rect class="f0" x="395.25" y="56.85" width="183.41" height="14.3"/>
 <text x="397.25" y="67.85" font-size="11" class="f17">Switched off while TX still sends</text>
-<rect class="f0" x="860" y="320.85" width="92.88" height="14.3"/>
-<text x="862" y="331.85" font-size="11" class="f6">Thin pulse 20 µs</text>
 <rect class="f0" x="772.63" y="56.85" width="183.41" height="14.3"/>
 <text x="774.63" y="67.85" font-size="11" class="f17">Switched off while TX still sends</text>
 </svg>

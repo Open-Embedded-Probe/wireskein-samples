@@ -56,8 +56,6 @@
 <path class="f3" fill-opacity="0.35" d="M211.09 397.5H212.09V418.5H211.09Z"/>
 <path class="f10" d="M337.88 397.5H631.47V418.5H337.88Z"/>
 <path class="f3" fill-opacity="0.35" d="M337.88 397.5H338.88V418.5H337.88Z"/>
-<path class="f6" fill-opacity="0.1" d="M628.42 289H640.42V395H628.42Z"/>
-<path class="f6" d="M628.42 289H640.42V290.5H628.42ZM628.42 393.5H640.42V395H628.42ZM628.42 290.5H629.92V393.5H628.42ZM638.92 290.5H640.42V393.5H638.92Z"/>
 <path class="f17" fill-opacity="0.1" d="M634.1 25H898.75V131H634.1Z"/>
 <path class="f17" d="M634.1 25H898.75V26.5H634.1ZM634.1 129.5H898.75V131H634.1ZM634.1 26.5H635.6V129.5H634.1ZM897.25 26.5H898.75V129.5H897.25Z"/>
 <path class="f17" fill-opacity="0.1" d="M634.1 181H898.75V287H634.1Z"/>
@@ -146,8 +144,6 @@
 <svg x="211.09" y="24" width="788.91" height="400" viewBox="211.09 24 788.91 400">
 <text x="274.48" y="411.85" font-size="11" text-anchor="middle" class="m f3">02</text>
 <text x="484.67" y="411.85" font-size="11" text-anchor="middle" class="m f3">c4</text>
-<rect class="f0" x="644.42" y="320.85" width="92.88" height="14.3"/>
-<text x="646.42" y="331.85" font-size="11" class="f6">Thin pulse 20 µs</text>
 <rect class="f0" x="674.72" y="56.85" width="183.41" height="14.3"/>
 <text x="676.72" y="67.85" font-size="11" class="f17">Switched off while TX still sends</text>
 </svg>
