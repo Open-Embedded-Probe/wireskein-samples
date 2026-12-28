@@ -35,7 +35,8 @@ An **interrupt** stops what the program is doing, at a set time for example, to 
 - Closer up, the fifth pulse should have ended at 83.5 ms. It ends at **84.2 ms, just after the last LED was written**.
 - A bit for an RGB LED is only 1.25 µs. An interrupt in the middle would spoil it, so many libraries **turn the interrupts off until all is sent**. The end of the servo's pulse fell into that time, and had to wait.
 - The other pulses do not end while the LEDs are written, so they are right. 20 ms and 25 ms drift past each other and meet now and then: that is why it happens only sometimes.
-- WireSkein sees that SERVO is a servo's signal, and gives the range of its pulses (1.5 to 2.21 ms) in the Summary, under *In no bus*. **A wide range on a servo that should stand still means the fault is in the signal.**
+- WireSkein sees that SERVO is a servo's signal. Where one pulse is of another length than those before and after it, it finds it by itself and frames it: *2.21 ms pulse, the others 1.5 ms*.
+- The Summary gives the range of the pulses (1.5 to 2.21 ms), under *In no bus*. **A wide range on a servo that should stand still means the fault is in the signal.**
 
 ## How to fix it
 

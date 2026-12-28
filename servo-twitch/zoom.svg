@@ -43,6 +43,8 @@
 <path class="f16" d="M3.5 248.5H10.5V255.5H3.5Z"/>
 <path class="f10" d="M536.39 241.5H758.93V262.5H536.39Z"/>
 <path class="f3" fill-opacity="0.35" d="M536.39 241.5H537.39V262.5H536.39Z"/>
+<path class="f6" fill-opacity="0.1" d="M347.95 25H763.8V131H347.95Z"/>
+<path class="f6" d="M347.95 25H763.8V26.5H347.95ZM347.95 129.5H763.8V131H347.95ZM347.95 26.5H349.45V129.5H347.95ZM762.3 26.5H763.8V129.5H762.3Z"/>
 <path class="f2" d="M165.01 24H166.01V268H165.01Z"/>
 <svg x="165.51" y="0" width="834.49" height="268" viewBox="165.51 0 834.49 268">
 <text x="168.51" y="12.5" font-size="10.5" class="m f4">81.0 ms</text>
@@ -66,5 +68,7 @@
 </svg>
 <svg x="165.51" y="24" width="834.49" height="244" viewBox="165.51 24 834.49 244">
 <text x="647.66" y="255.85" font-size="11" text-anchor="middle" class="m f3">40 LEDs 20 30 08 20 30 08 20…</text>
+<rect class="f0" x="466.59" y="56.85" width="178.57" height="14.3"/>
+<text x="468.59" y="67.85" font-size="11" class="f6">2.21 ms pulse, the others 1.5 ms</text>
 </svg>
 </svg>
