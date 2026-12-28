@@ -36,3 +36,10 @@ SPI **sends in both directions at once, in step with a clock**. It needs more wi
 - Both directions run at once. While the master sends the command, the chip has nothing to say yet, so MISO is `FF`. While the chip answers, the master sends zeros nobody reads.
 - `9F`, then `EF 40 18` on MISO: a Winbond chip of 16 MB. **If you can read a chip's identity, the wiring and the mode are right.** It is the first thing to try.
 - Mode 0: the clock rests low, and each bit is read at the **rising** edge. The data changes at the falling edge, so it has settled for half a clock when it is read.
+
+## To measure your own bus
+
+- Connect **five wires: CLK, MOSI, MISO, CS and GND**. With two parts or more, connect every CS: nothing else tells which part is being talked to ([connecting the instrument](../connecting/)).
+- Take about 10 times the clock: 80 MS/s for 8 MHz ([sampling speed](../sampling-speed/)). If your instrument is not that fast, **set the clock to 1 MHz** in your program and measure that. Wrong wiring, a wrong mode and wrong commands look the same at a slower clock.
+- An SPI clock is fast, so the wires you connect disturb it more easily. Keep the ground short and close. If the bus stops working once you connect to it, lower the clock first here too.
+- If it is right most of the time and fails now and then, record for longer ([catching a fault that happens only now and then](../rare-fault/)).

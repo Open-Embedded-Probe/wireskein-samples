@@ -17,7 +17,7 @@ The master calls 0x48 three times and nobody answers. This is the most common I2
 
 ## Usual causes and what to do
 
-- The address is wrong. Look at the device's address pins (A0 to A2), and whether the datasheet gives the address in 7 bits (0x48) or 8 (0x90). Giving 0x90 to a library that wants 0x48 is the classic mistake.
+- The address is wrong. Look at the device's address pins (A0 to A2), and whether the datasheet gives the address in 7 bits (0x48) or 8 (0x90). Giving 0x90 to a library that wants 0x48 is the classic mistake. If you do not know the address, [look for it with a scanner](../i2c-scan/).
 - The device has no power or ground, or is held in reset.
 - Its SDA or SCL is not connected, or the two are swapped **at the device**. Probe at the device's own pins.
 - It is busy: an EEPROM does not answer for some 5 ms after a write ([read straight after a write, it gives 255](../eeprom-busy/)), and a sensor may need time after power-on. Then a later try is answered.

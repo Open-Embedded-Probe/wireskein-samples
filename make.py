@@ -1315,6 +1315,80 @@ def motion(woken):
     return {k: volts(x, b.t, 0.15e-6, HZ=RATE["mpu-asleep"]) for k, x in (("SCL", b.scl), ("SDA", b.sda))}, []
 
 
+def bme280(started):
+    """A BME280 asked who it is, then for its 8 bytes of measurements, twice; `started`: told to measure before (the
+    humidity first, then the pressure and the temperature, over and over). Else its registers hold what they start with."""
+    b = I2C()
+
+    def write(*data):
+        b.start()
+        for x in (0x76 << 1, *data):
+            b.byte(x)
+        b.stop()
+
+    def read(register, data):
+        write(register)
+        b.start()
+        b.byte(0x76 << 1 | 1)
+        for k, x in enumerate(data):
+            b.byte(x, nak=k == len(data) - 1)
+        b.stop()
+
+    read(0xD0, [0x60])
+    if started:
+        write(0xF2, 0x01)
+        write(0xF4, 0x27)
+        b.t += 10e-3
+    for said in ROOM if started else [NOT_YET] * 2:
+        read(0xF7, said)
+        b.t += 1.5e-3
+    return {k: volts(x, b.t, 0.33e-6, HZ=RATE["bme-same"]) for k, x in (("SCL", b.scl), ("SDA", b.sda))}, []
+
+
+NOT_YET = bytes([0x80, 0, 0, 0x80, 0, 0, 0x80, 0])
+ROOM = [bytes.fromhex(x) for x in ("655ac07eed006d60", "655a807eee006d72")]
+
+
+def max7219(on):
+    """A MAX7219's 8 x 8 LEDs driven as LedControl does (its begin leaves the chip shut down), the brightness and a heart
+    sent to it; `on`: woken before the heart. Then nothing for a while."""
+    spi = SPI(khz=100)
+    del spi.lines["MISO"]
+    sent = [(0x0F, 0), (0x0B, 7), (0x09, 0), *((d, 0) for d in range(1, 9)), (0x0C, 0)]
+    for register, value in [*sent, *([(0x0C, 1)] if on else []), (0x0A, 8), *enumerate(HEART, 1)]:
+        spi.cs(0)
+        spi.byte(register)
+        spi.byte(value)
+        spi.cs(1)
+        spi.t += 60e-6
+    names = {"CS": "CS", "CLK": "CLK", "MOSI": "DIN"}
+    hz = RATE["max7219-dark"]
+    return {names[k]: driven(v, spi.t + 0.25, slew=0.2e-6, hz=hz) for k, v in spi.lines.items()}, []
+
+
+HEART = [0x66, 0xFF, 0xFF, 0xFF, 0x7E, 0x3C, 0x18, 0x00]
+
+
+def at_commands(ends):
+    """Three commands to a Bluetooth module (an HC-05 in its AT mode, 38400 baud) typed 0.8 s apart, with `ends` after
+    each; it answers those that end with CR LF."""
+    lines = {"TX": [(0, 1)], "RX": [(0, 1)]}
+
+    def send(line, at, text):
+        steps, end = uart(text.encode(), 38400)
+        lines[line] += [(at + t, v) for t, v in steps[1:]]
+        return at + end
+
+    for k, (asked, said) in enumerate(TYPED):
+        t = send("TX", 0.05 + 0.8 * k, asked + ends)
+        if ends:
+            send("RX", t + 4e-3, said)
+    return {k: driven(v, 2.45, slew=1e-6, hz=RATE["at-no-answer"]) for k, v in lines.items()}, []
+
+
+TYPED = [("AT", "OK\r\n"), ("AT+VERSION?", "+VERSION:2.0-20100601\r\nOK\r\n"), ("AT+NAME?", "+NAME:HC-05\r\nOK\r\n")]
+
+
 FLAT = [np.array(x, ">i2").tobytes() for x in ([212, -148, 16510, -3816, -38, 21, -9], [196, -160, 16486, -3816, -41, 17, -12])]
 
 
@@ -1867,6 +1941,17 @@ ZERO = f"read ACCEL_XOUT: {bytes(14).hex(' ')} (temperature 36.53 \u00b0C), all 
 SAMPLES["mpu-asleep"] = (lambda: motion(False), {"picture": None}, "i2c", ["read WHO_AM_I: 68", ZERO, ZERO])
 SAMPLES["mpu-awake"] = (lambda: motion(True), {"mpu-awake": None}, "i2c", ["read WHO_AM_I: 68", "write PWR_MGMT_1: 00", *(
     f"read ACCEL_XOUT: {x.hex(' ')} (temperature 25.31 \u00b0C)" for x in FLAT)])
+SAMPLES["bme-same"] = (lambda: bme280(False), {"picture": None}, "i2c", [
+    "read id: 60", *[f"read press: {NOT_YET.hex(' ')}"] * 2])
+SAMPLES["bme-started"] = (lambda: bme280(True), {"bme-started": None}, "i2c", [
+    "read id: 60", "write ctrl_hum: 01", "write ctrl_meas: 27", *(f"read press: {x.hex(' ')}" for x in ROOM)])
+SAMPLES["max7219-dark"] = (lambda: max7219(False), {"picture": ("0ms", "7.4ms"), "zoom": ("2.95ms", "3.85ms")}, "spi", [
+    "off", "brightness 9/16", "row 1: .##..##."])
+SAMPLES["max7219-lit"] = (lambda: max7219(True), {"max7219-lit": ("0ms", "7.4ms")}, "spi", [
+    "off", "on", "brightness 9/16", "row 1: .##..##."])
+SAMPLES["at-no-answer"] = (lambda: at_commands(""), {"picture": None, "zoom": ("849ms", "855ms")}, "uart", "".join(x for x, _ in TYPED).encode().hex())
+SAMPLES["at-answered"] = (lambda: at_commands("\r\n"), {"at-answered": ("849ms", "866ms")}, "uart", {
+    "TX": [x for x, _ in TYPED], "RX": "".join(x for _, x in TYPED).split()})
 SAMPLES["gps-no-fix"] = (lambda: gps(GPS_NONE), {"picture": None}, "uart", [f"${x}" for x in GPS_NONE])
 SAMPLES["gps-found"] = (lambda: gps(GPS_FOUND), {"gps-found": None}, "uart", [f"${x}" for x in GPS_FOUND])
 SAMPLES["eeprom-protected"] = (lambda: eeprom_wp("eeprom-protected", b"\xff" * 16), {"picture": None}, "i2c", [
@@ -1888,7 +1973,7 @@ SAMPLES["rare-fault"] = (rare, {"picture": None, "zoom": ("14.49s", "14.54s"), "
 SAMPLES["rare-trigger"] = (lambda: rare(True), {"rare-trigger": None}, "uart", ["temp=25.4", "temp<25.5"])
 EEPROMS = ("eeprom-busy", "eeprom-waited", "eeprom-page", "eeprom-paged", "eeprom-protected", "eeprom-writable")
 # more recordings of a page
-DIR = {"divider": "connecting", "probe-load": "connecting", "rare-trigger": "rare-fault", "eeprom-writable": "eeprom-protected", "ads-waited": "ads-early", "shape-speed": "sampling-speed", "spike-speed": "sampling-speed", "threshold": "choosing", "loose-wires": "choosing", "mpu-awake": "mpu-asleep", "rtc-set": "rtc-lost", "gps-found": "gps-no-fix", "eeprom-waited": "eeprom-busy", "eeprom-paged": "eeprom-page", "button-pulled": "button-floating", "stepper-good": "stepper-dir", "fast-enough": "slow-sampling", "just-enough": "slow-sampling", "one-sensor": "i2c-same-address", "spi-shared-good": "spi-shared-miso", "rs485-answered": "rs485-early", "ds18b20-none": "ds18b20", "sd-answers": "sd-no-answer"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
+DIR = {"bme-started": "bme-same", "max7219-lit": "max7219-dark", "at-answered": "at-no-answer", "divider": "connecting", "probe-load": "connecting", "rare-trigger": "rare-fault", "eeprom-writable": "eeprom-protected", "ads-waited": "ads-early", "shape-speed": "sampling-speed", "spike-speed": "sampling-speed", "threshold": "choosing", "loose-wires": "choosing", "mpu-awake": "mpu-asleep", "rtc-set": "rtc-lost", "gps-found": "gps-no-fix", "eeprom-waited": "eeprom-busy", "eeprom-paged": "eeprom-page", "button-pulled": "button-floating", "stepper-good": "stepper-dir", "fast-enough": "slow-sampling", "just-enough": "slow-sampling", "one-sensor": "i2c-same-address", "spi-shared-good": "spi-shared-miso", "rs485-answered": "rs485-early", "ds18b20-none": "ds18b20", "sd-answers": "sd-no-answer"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -1897,7 +1982,7 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"connecting": 200_000_000, "divider": 400_000_000, "probe-load": 50_000_000, "rare-fault": 50_000, "rare-trigger": 50_000, "ads-early": 5_000_000, "ads-waited": 5_000_000, "shape-speed": 500_000_000, "sampling-speed": 200_000_000, "spike-speed": 200_000_000, "loose-wires": 200_000_000, "mpu-asleep": 10_000_000, "mpu-awake": 10_000_000, "rtc-lost": 5_000_000, "rtc-set": 5_000_000, "gps-no-fix": 500_000, "gps-found": 500_000, **dict.fromkeys(EEPROMS, 5_000_000), "button-floating": 100_000, "button-pulled": 100_000, "stepper-dir": 20_000_000, "stepper-good": 20_000_000, "slow-sampling": 5_000_000, "just-enough": 10_000_000, "fast-enough": 50_000_000, "uart-boot": 5_000_000, "rs485-early": 1_000_000, "rs485-answered": 1_000_000, "spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
+RATE = {"bme-same": 5_000_000, "bme-started": 5_000_000, "max7219-dark": 2_000_000, "max7219-lit": 2_000_000, "at-no-answer": 400_000, "at-answered": 400_000, "connecting": 200_000_000, "divider": 400_000_000, "probe-load": 50_000_000, "rare-fault": 50_000, "rare-trigger": 50_000, "ads-early": 5_000_000, "ads-waited": 5_000_000, "shape-speed": 500_000_000, "sampling-speed": 200_000_000, "spike-speed": 200_000_000, "loose-wires": 200_000_000, "mpu-asleep": 10_000_000, "mpu-awake": 10_000_000, "rtc-lost": 5_000_000, "rtc-set": 5_000_000, "gps-no-fix": 500_000, "gps-found": 500_000, **dict.fromkeys(EEPROMS, 5_000_000), "button-floating": 100_000, "button-pulled": 100_000, "stepper-dir": 20_000_000, "stepper-good": 20_000_000, "slow-sampling": 5_000_000, "just-enough": 10_000_000, "fast-enough": 50_000_000, "uart-boot": 5_000_000, "rs485-early": 1_000_000, "rs485-answered": 1_000_000, "spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
 # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 RANGE = {"shape-speed": (0.7, 4.8), "connecting": (0.7, 4.8), "divider": (0.5, 6.0), "loose-wires": (0.7, 4.8), "spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),
@@ -1978,7 +2063,8 @@ def check(name, f, protocol, want, verdicts):
         got = {c["roles"].get("cs") or c["roles"].get("data"): said(protocol, c["result"]) for c in claims}
     elif name == "i2c-switch":
         got = behind(f)
-    elif name in ("i2c-lcd", "i2c-parts", "rtc-lost", "rtc-set", "mpu-asleep", "mpu-awake", "ads-early", "ads-waited", *EEPROMS):
+    elif name in ("i2c-lcd", "i2c-parts", "rtc-lost", "rtc-set", "mpu-asleep", "mpu-awake", "ads-early", "ads-waited", "bme-same", "bme-started",
+                  "max7219-dark", "max7219-lit", *EEPROMS):
         got = [x for x in shown(f) if x in want]
     else:
         got = said(protocol, claims[0]["result"]) if claims else None

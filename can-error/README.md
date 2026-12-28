@@ -27,3 +27,7 @@ A spike breaks one bit of a frame. The nodes notice, throw the frame away togeth
 - **Two nodes send the same identifier.** Then it is always that identifier that breaks, in its data, when both send at once. Each identifier may have only one sender.
 - **Every** frame breaks: one node has another bit rate, and its error flags spoil everything. Take the nodes off one by one.
 - The same frame again and again with no ACK is another matter: [nobody acknowledges](../can-no-ack/).
+
+## To catch it on your own lines
+
+Error frames come every few seconds at the most. A short recording holds only good frames. [Catching a fault that happens only now and then](../rare-fault/) explains two ways: a long recording, and waiting with a trigger.

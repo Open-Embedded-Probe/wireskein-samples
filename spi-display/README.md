@@ -20,7 +20,7 @@ A small colour display (ILI9341, ST7789 and the like) on SPI at 2 MHz, mode 0. T
 | What you see | What to check |
 |---|---|
 | Nothing at all, though the bytes are right | **D/C**: does it go low for the first byte of each transfer? With the wrong pin number in the program it never moves, and every command is taken for data |
-| Nothing at all, and D/C is right | The reset pin and the backlight, then the `11` (wake up) and `29` (display on) at the start |
+| Nothing at all, and D/C is right | The reset pin and the backlight, then the `11` (wake up) and `29` (display on) at the start. If the recording holds the start and one of the two is missing, WireSkein marks the picture as sent to a display that is still off |
 | Red and blue are swapped | The order of the colours: the value sent with `36` |
 | Every colour is wrong, white and black are right | The two bytes of each pixel are swapped: `00 F8` for red |
 | The picture is off by a few pixels | The columns and rows sent with `2A` and `2B`: some modules begin at another number than 0 |

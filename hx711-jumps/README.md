@@ -36,3 +36,7 @@ The recording holds three readings. The first and the last are right; the pictur
 - Let a peripheral make the clock: SPI or an RP2040's PIO is not held up by interrupts.
 - As a last resort, throw out what cannot be: a value far from the ones before and after it, or one that ends in many ones.
 - The value is always 8388607 or -8388608: the clock is fine. The input is out of range, most often because one of the load cell's four wires is off or two are swapped.
+
+## To catch it on your own lines
+
+The value jumps once in dozens of times. A recording of a single reading mostly shows a good one. [Catching a fault that happens only now and then](../rare-fault/) explains two ways: a long recording, and waiting with a trigger.

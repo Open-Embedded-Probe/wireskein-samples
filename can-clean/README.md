@@ -29,4 +29,4 @@ CAN lets **many devices share two wires**, in cars and in machines. Each device 
 
 - Put the probe on the transceiver's **RX** pin (RXD, R), and join the grounds. TX shows only what your own node sends.
 - Do not connect a logic analyzer to CANH or CANL. CANH moves between about 2.5 and 3.5 V, CANL between 2.5 and 1.5 V, and a logic input does not tell those apart reliably.
-- Capture at 10 times the bit rate or more: 5 MS/s for 500 kbit/s.
+- Capture at 10 times the bit rate or more: 5 MS/s for 500 kbit/s ([sampling speed](../sampling-speed/)). For how to join the grounds, see [connecting the instrument](../connecting/).

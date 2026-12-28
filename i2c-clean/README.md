@@ -34,3 +34,10 @@ On the waveform, `S` is a start, `P` a stop, `W` a write, `R` a read, `ACK` mean
 - `R 0x48`, `0x19`, `0x80`: the sensor answers 0x1980, which is 25.5 °C.
 - The **NAK** after the last byte is normal: the master says "no more, thank you".
 - On the voltage lines, the falls are sharp and the rises are rounded. A transistor pulls the line down; only the pull-up resistor (4.7 kΩ here) brings it up.
+
+## To measure your own bus
+
+- Connect **three wires: SCL, SDA and GND**, at a chip's pins or a board's connector. The bus can go on working: you only listen, and neither the controller nor the parts act differently. If the bus runs on 5 V, make sure first that your inputs stand 5 V ([connecting the instrument](../connecting/)).
+- Take 1 MS/s or more for a bus at 100 kHz, about 8 MS/s for 400 kHz ([sampling speed](../sampling-speed/)). To see how round the rises are, use an oscilloscope.
+- If nothing shows up, check first that the program uses the I2C at all. Some parts are talked to only once, just after power-on: start the recording, then reset the microcontroller.
+- If it is right most of the time and fails now and then, record for longer ([catching a fault that happens only now and then](../rare-fault/)).

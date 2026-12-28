@@ -21,5 +21,9 @@ The same exchange as [a normal read](../i2c-clean/), beside a wire whose fast ed
 
 - SCL or SDA runs beside a fast wire (SPI clock, PWM, a motor's supply). Move them apart, or put a ground wire between them.
 - Long jumper wires with one ground at the far end. Shorten them, and add a ground wire beside the signals.
-- The logic analyzer's own leads: check that its ground is connected near the signals before blaming the circuit.
+- The logic analyzer's own leads: check that its ground is connected near the signals before blaming the circuit ([connecting the instrument](../connecting/#gnd-near-and-short)).
 - A smaller pull-up (2.2 kΩ to 4.7 kΩ) also makes the high level harder to disturb.
+
+## To catch it on your own lines
+
+Nobody knows when the next spike comes. [Catching a fault that happens only now and then](../rare-fault/) explains two ways: a long recording, and waiting with a trigger.

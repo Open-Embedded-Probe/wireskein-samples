@@ -56,6 +56,7 @@ Start here for thin lines and odd shapes, or for a clean wave that does not get 
 | The device is not found; every call ends in NAK | [I2C: nobody answers the address](i2c-nak/) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/) |
 | One sensor reads fine; with a second one of the same kind the values are wrong, or reading fails | [I2C: two of the same sensor, and the values are wrong](i2c-same-address/) | [<img src="i2c-same-address/picture.svg" width="360" alt="">](i2c-same-address/) |
 | An accelerometer and gyroscope (MPU-6050) gives 0 all the time | [MPU-6050: every value stays 0](mpu-asleep/) | [<img src="mpu-asleep/picture.svg" width="360" alt="">](mpu-asleep/) |
+| The temperature, humidity and pressure of a BME280 look right and never change, or are `nan` | [BME280: the values never change](bme-same/) | [<img src="bme-same/picture.svg" width="360" alt="">](bme-same/) |
 | An ADS1115 gives the values of two inputs swapped, or always the one before | [ADS1115: two inputs swapped, or always the value before](ads-early/) | [<img src="ads-early/picture.svg" width="360" alt="">](ads-early/) |
 | Every call fails after the microcontroller was reset; SDA stays low | [I2C: SDA stays low and the bus is stuck](i2c-stuck/) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/) |
 | A read times out; SCL is low for a long time (a working bus) | [I2C: the chip holds the clock](i2c-stretch/) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/) |
@@ -79,6 +80,7 @@ Start here for thin lines and odd shapes, or for a clean wave that does not get 
 | Nothing but rubbish at any speed; the line rests low | [UART: upside down](uart-inverted/) | [<img src="uart-inverted/picture.svg" width="360" alt="">](uart-inverted/) |
 | Nothing arrives; a logic analyzer reads it correctly (3.3 V into 5 V) | [UART: the voltage is too low for the input](uart-low-voltage/) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/) |
 | Nothing arrives; the low stops at half the voltage | [UART: TX wired to TX](uart-tx-tx/) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/) |
+| `AT` is sent and no `OK` comes back (HC-05, ESP8266 and others) | [AT commands: the module does not answer](at-no-answer/) | [<img src="at-no-answer/picture.svg" width="360" alt="">](at-no-answer/) |
 | One board reads it, another gets rubbish. The rises are slow | [UART: the line rises too slowly](uart-slow-rise/) | [<img src="uart-slow-rise/picture.svg" width="360" alt="">](uart-slow-rise/) |
 | Rubbish at start-up only, fine after it (an ESP8266) | [UART: rubbish at start-up only](uart-boot/) | [<img src="uart-boot/picture.svg" width="360" alt="">](uart-boot/) |
 | A 0x00 nobody sent now and then, with a framing error | [UART: a stray 0x00 when the other board starts again](uart-break/) | [<img src="uart-break/picture.svg" width="360" alt="">](uart-break/) |
@@ -100,6 +102,7 @@ Start here for thin lines and odd shapes, or for a clean wave that does not get 
 | (normal: four data lines) | [SPI: a flash read over four lines](spi-quad/) | [<img src="spi-quad/picture.svg" width="360" alt="">](spi-quad/) |
 | (normal: a display, with its D/C line) | [SPI: drawing on a display](spi-display/) | [<img src="spi-display/picture.svg" width="360" alt="">](spi-display/) |
 | LEDs or relays show the pattern sent before, or are off by some places (74HC595) | [Shift register (74HC595): the LEDs show the pattern sent before](shift-register/) | [<img src="shift-register/picture.svg" width="360" alt="">](shift-register/) |
+| An LED matrix or a display of digits (MAX7219) stays dark | [MAX7219: the LED matrix stays dark](max7219-dark/) | [<img src="max7219-dark/picture.svg" width="360" alt="">](max7219-dark/) |
 
 ## I2S
 

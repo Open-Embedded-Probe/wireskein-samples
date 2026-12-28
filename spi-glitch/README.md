@@ -34,3 +34,7 @@ WireSkein leaves the thin pulse out as the master does, so the bytes shown are e
 - Run a ground wire right next to CLK. In a ribbon cable, alternate signals and ground.
 - Put 22 to 47 Ω in series with CLK and, if needed, some tens of pF at the chip, to swallow thin pulses. Too much slows the clock's edges.
 - **Guard against it in software too.** Read in short pieces: a shift ends with the next CS. Give data that matters a CRC and read it again when it does not match.
+
+## To catch it on your own lines
+
+Nobody knows when the next stray pulse comes. [Catching a fault that happens only now and then](../rare-fault/) explains two ways: a long recording, and waiting with a trigger.

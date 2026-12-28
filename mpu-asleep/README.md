@@ -64,7 +64,7 @@ void setup() {
 | ADXL345 (acceleration) | write `0x08` to `POWER_CTL` (`0x2D`) |
 | LSM6DS3 and others (acceleration and gyroscope) | choose how often to measure in `CTRL1_XL` (`0x10`) and `CTRL2_G` (`0x11`) |
 | BH1750 (light) | send a command such as `0x10` (keep measuring) |
-| BME280 (temperature, humidity, pressure) | choose how to measure in `ctrl_meas` (`0xF4`). Asleep, it gives `80 00 00` again and again, not 0 |
+| [BME280](../bme-same/) (temperature, humidity, pressure) | choose how to measure in `ctrl_meas` (`0xF4`). Asleep, it gives `80 00 00` again and again, not 0 |
 
 The datasheet tells you under *power-on*, *sleep mode* or *standby*.
 

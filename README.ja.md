@@ -56,6 +56,7 @@
 | 部品が見つからない。呼ぶたびに NAK になる | [I2C: アドレスに誰も応えない](i2c-nak/README.ja.md) | [<img src="i2c-nak/picture.svg" width="360" alt="">](i2c-nak/README.ja.md) |
 | 1 つなら読めるセンサーが、同じものを 2 つつなぐと、読めない、値がおかしい | [I2C: 同じセンサーを 2 つつないだら、値がおかしい](i2c-same-address/README.ja.md) | [<img src="i2c-same-address/picture.svg" width="360" alt="">](i2c-same-address/README.ja.md) |
 | 加速度とジャイロのセンサー（MPU-6050）の値が、ずっと 0 のまま | [MPU-6050: 値がずっと 0 のまま](mpu-asleep/README.ja.md) | [<img src="mpu-asleep/picture.svg" width="360" alt="">](mpu-asleep/README.ja.md) |
+| 温度、湿度、気圧（BME280）が、それらしい値のまま、まったく動かない。または `nan` になる | [BME280: 値がずっと同じで動かない](bme-same/README.ja.md) | [<img src="bme-same/picture.svg" width="360" alt="">](bme-same/README.ja.md) |
 | ADS1115 で測ると、2 つの入力の値が入れ替わる。いつも 1 回前の値が出る | [ADS1115: 2 つの入力の値が入れ替わる、1 回前の値が出る](ads-early/README.ja.md) | [<img src="ads-early/picture.svg" width="360" alt="">](ads-early/README.ja.md) |
 | マイコンをリセットしてから全部失敗する。SDA が Low のまま | [I2C: SDA が Low のままで、バスが固まる](i2c-stuck/README.ja.md) | [<img src="i2c-stuck/picture.svg" width="360" alt="">](i2c-stuck/README.ja.md) |
 | 読み出しだけタイムアウトする。SCL が長い間 Low になる（正常な動き） | [I2C: 部品がクロックを止めて待たせる](i2c-stretch/README.ja.md) | [<img src="i2c-stretch/picture.svg" width="360" alt="">](i2c-stretch/README.ja.md) |
@@ -79,6 +80,7 @@
 | どの速度でも意味のない文字になる。休みのとき Low | [UART: 上下が逆](uart-inverted/README.ja.md) | [<img src="uart-inverted/picture.svg" width="360" alt="">](uart-inverted/README.ja.md) |
 | 何も届かない。ロジックアナライザーでは正しく読める（3.3 V から 5 V へ） | [UART: 電圧が入力に足りない](uart-low-voltage/README.ja.md) | [<img src="uart-low-voltage/picture.svg" width="360" alt="">](uart-low-voltage/README.ja.md) |
 | 何も届かない。Low が半分の電圧までしか下がらない | [UART: TX どうしをつないでいる](uart-tx-tx/README.ja.md) | [<img src="uart-tx-tx/picture.svg" width="360" alt="">](uart-tx-tx/README.ja.md) |
+| `AT` と送っても `OK` が返らない（HC-05、ESP8266 など） | [AT コマンド: モジュールから返事がない](at-no-answer/README.ja.md) | [<img src="at-no-answer/picture.svg" width="360" alt="">](at-no-answer/README.ja.md) |
 | ある基板では読めるのに、別の基板では全部化ける。立ち上がりがゆっくり | [UART: 立ち上がりが遅い](uart-slow-rise/README.ja.md) | [<img src="uart-slow-rise/picture.svg" width="360" alt="">](uart-slow-rise/README.ja.md) |
 | 起動のときだけ文字が化ける。その後は正しい（ESP8266） | [UART: 起動のときだけ文字が化ける](uart-boot/README.ja.md) | [<img src="uart-boot/picture.svg" width="360" alt="">](uart-boot/README.ja.md) |
 | 送っていない 0x00 がときどき届く。フレーミングエラーが 1 つ出る | [UART: 相手の再起動で 0x00 が届く](uart-break/README.ja.md) | [<img src="uart-break/picture.svg" width="360" alt="">](uart-break/README.ja.md) |
@@ -100,6 +102,7 @@
 | （正常な見本、データ線が 4 本） | [SPI: 4 本の線でのフラッシュの読み出し](spi-quad/README.ja.md) | [<img src="spi-quad/picture.svg" width="360" alt="">](spi-quad/README.ja.md) |
 | （正常な見本、D/C 線のある液晶） | [SPI: 液晶に描く](spi-display/README.ja.md) | [<img src="spi-display/picture.svg" width="360" alt="">](spi-display/README.ja.md) |
 | LED やリレーが 1 回前の形で動く、並びがずれる（74HC595） | [シフトレジスター（74HC595）: LED が 1 回前の形で光る](shift-register/README.ja.md) | [<img src="shift-register/picture.svg" width="360" alt="">](shift-register/README.ja.md) |
+| LED マトリクスや 7 セグメントの表示器（MAX7219）が、1 つも光らない | [MAX7219: LED マトリクスが光らない](max7219-dark/README.ja.md) | [<img src="max7219-dark/picture.svg" width="360" alt="">](max7219-dark/README.ja.md) |
 
 ## I2S
 

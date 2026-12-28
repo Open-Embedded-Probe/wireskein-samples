@@ -33,3 +33,7 @@ The next sending puts the colours right, so all there is to see is a flash. With
 - Turning interrupts off while sending works as well. It takes 30 µs per LED, so 9 ms for 300 of them, and in that time received data can be lost, clocks fall behind, and [a servo may twitch](../servo-twitch/).
 - How long a pause counts as the end depends on the LED. The older WS2812B data sheets say 50 µs or more, some parts take 10 µs or so, and newer ones ask for 280 µs. That can be why **another strip cured it, or brought it on**.
 - The wrong LEDs are all over the strip and the line never pauses: look at the voltage. [A 3.3 V signal into a 5 V strip](../led-level/README.md) is the usual case.
+
+## To catch it on your own lines
+
+Nobody knows when the next flicker comes. [Catching a fault that happens only now and then](../rare-fault/) explains two ways: a long recording, and waiting with a trigger.

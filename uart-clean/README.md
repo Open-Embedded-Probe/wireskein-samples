@@ -22,5 +22,12 @@ A UART sends one character after another, **in one direction over one wire**. It
 - The line rests **high**. A byte begins with a low bit (the start bit), then come its eight bits, **the lowest first**, then a high bit (the stop bit).
 - The first byte is `t`, 0x74 = 0111 0100. Read from the left, after the start bit: 0 0 1 0 1 1 1 0.
 - One bit lasts 1 / 115200 s = 8.7 µs. The shortest pulse on the line is one bit, so its width tells the speed: 1 / 8.7 µs. This is how WireSkein finds the speed without being told.
-- `\r\n` at the end of a line is two bytes, 0x0D and 0x0A.
+- `\r\n` at the end of a line is two bytes, 0x0D and 0x0A. A screen does not show them, but some devices wait for them ([AT commands: the module does not answer](../at-no-answer/)).
 - The voltage goes straight up as well as straight down. A UART's output drives both ways; there is no pull-up to wait for, as there is on I2C.
+
+## To measure your own line
+
+- Connect **three wires: TX, RX and GND**. One direction alone can be read too, but with both you can tell "nothing was sent" from "nothing was answered". Boards do not agree on whose TX the label means, so see on the waveform which line is whose output ([connecting the instrument](../connecting/)).
+- **Never connect the pins of a 9-pin RS-232 connector directly.** They carry ±3 to 15 V and can destroy a logic analyzer's inputs. Measure on the microcontroller's side of the chip in between (a MAX3232, say).
+- Take 10 times the baud rate: 1.2 MS/s or more for 115200 baud ([sampling speed](../sampling-speed/)). You need not know the baud rate. Record fast enough, and WireSkein works it out from the waveform.
+- If it is right most of the time and garbled now and then, record for longer ([catching a fault that happens only now and then](../rare-fault/)).
