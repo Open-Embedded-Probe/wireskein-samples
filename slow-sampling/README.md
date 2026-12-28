@@ -1,6 +1,6 @@
 # Recorded too slowly: the signal looks like something else
 
-[All samples](../README.md) ・ [日本語](README.ja.md)
+[All samples](../README.md) ・ [日本語](README.ja.md) ・ [Sample rate](../sampling-speed/README.md)
 
 [![Recorded too slowly: the pulses of the clock are all of different widths](picture.svg)](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/slow-sampling/slow-sampling.wireskein)
 
@@ -44,17 +44,19 @@ The widths are even, and close to what they really are. You can also see at whic
 
 ## How fast is fast enough?
 
-Aim for **10 times the clock**. The least you need is 4 times. For a signal without a clock, measure at least 4 times within its shortest pulse.
+Record at **5 to 10 times the signal you want to see**. 5 times is the least, 10 times is comfortable. For a signal without a clock, measure 5 to 10 times within one bit.
 
-| Signal | Shortest pulse | Aim for |
+| Signal | Least (5 times) | Better (10 times) |
 |---|---|---|
-| UART, 115200 bps | 8.7 µs | 1 MS/s or more |
-| I2C, 100 kHz | about 4 µs | 1 MS/s or more |
-| I2C, 400 kHz | about 0.6 µs | 8 MS/s or more |
-| SPI, 1 MHz | 0.5 µs | 10 MS/s or more |
-| SPI, 8 MHz | 0.06 µs | 80 MS/s or more |
-| CAN, 500 kbps | 2 µs | 5 MS/s or more |
-| RGB LEDs (WS2812B) | about 0.35 µs | 12 MS/s or more |
+| UART, 115200 bps | 0.6 MS/s | 1.2 MS/s |
+| I2C, 100 kHz | 0.5 MS/s | 1 MS/s |
+| I2C, 400 kHz (faster, as its highs are short) | 4 MS/s | 8 MS/s |
+| SPI, 1 MHz | 5 MS/s | 10 MS/s |
+| SPI, 8 MHz | 40 MS/s | 80 MS/s |
+| CAN, 500 kbps | 2.5 MS/s | 5 MS/s |
+| RGB LEDs (WS2812B; faster, as its highs are short) | 8 MS/s | 16 MS/s |
+
+[Sample rate: one signal, recorded at different speeds](../sampling-speed/README.md) shows one clock at five rates, from 1.25 to 25 times, one below the other.
 
 This is enough to read the data. To look for thin noise, or at the time between data and clock, go faster.
 
@@ -65,7 +67,7 @@ The faster you record, the more data there is.
 - An instrument that records into its own memory **records for a shorter time**: ten times the rate, a tenth of the time.
 - One that sends the data to the computer as it goes may not keep up, and stops halfway.
 
-To record for longer, lower the rate to suit the signal you want to see. For the lines of a slow sensor, 1 MS/s is plenty. Leaving out channels you do not need lets some instruments go faster.
+To record for longer, lower the rate to suit the signal you want to see. For the lines of a slow sensor, 1 MS/s is plenty. Leaving out channels you do not need lets some instruments go faster. [Choosing an instrument](../choosing/README.md) explains how they differ.
 
 ## How to tell that it is too slow
 

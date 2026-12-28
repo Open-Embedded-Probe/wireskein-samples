@@ -672,6 +672,70 @@ def i2s_format():
     return i2s(late=0)
 
 
+def seen(v, every, top=VDD):
+    """What a logic analyzer that looks at `v` once in `every` ticks has of it: high or low as it was then, kept until it
+    looks again."""
+    return np.repeat(np.where(v[::every] > top / 2, top, 0.0), every)[:len(v)]
+
+
+def speeds():
+    """A clock of 4 MHz, and what is left of it at five sampling rates (200 MS/s and its parts)."""
+    hz, half = RATE["sampling-speed"], 125e-9
+    v = driven([(0, 0), *((0.537e-6 + half * k, 1 - k % 2) for k in range(32))], 5.4e-6, slew=8e-9, hz=hz)
+    return {"SIGNAL 4MHz": v, **{f"{hz // n // 1_000_000} MS/s": seen(v, n) for n in (40, 20, 10, 5, 2)}}, []
+
+
+def spike_speeds():
+    """A slow signal (100 kHz) with three spikes of 30 ns on it, and what is left of them at four sampling rates."""
+    hz = RATE["spike-speed"]
+    v = driven([(0, 0), *((5e-6 * (k + 1), 1 - k % 2) for k in range(11))], 60e-6, slew=8e-9, hz=hz)
+    for at, to in ((12.545e-6, 3.3), (28.090e-6, 0.0), (42.955e-6, 3.3)):
+        a, b = round(at * hz), round((at + 30e-9) * hz)
+        v[a:b] = to
+    return {"SIGNAL + SPIKES": v, **{f"{hz // n // 1_000_000} MS/s": seen(v, n) for n in (200, 20, 4)}}, []
+
+
+def shape_speeds():
+    """One pulse over a long wire, ringing at 25 MHz, and its dots joined as an oscilloscope has them at three rates."""
+    hz, end = RATE["shape-speed"], 1.2e-6
+    v = rings([(0, 0), (0.203e-6, 1), (0.703e-6, 0)], end, hz, mhz=25, damping=0.09)
+    at = np.arange(len(v))
+    return {"500 MS/s": v, **{f"{hz // n // 1_000_000} MS/s": np.interp(at, at[::n], v[::n]) for n in (5, 10, 25)}}, []
+
+
+def scope_or_logic():
+    """One pulse train four times: good, rising slowly, its high too low, its low too high. High and low as a logic
+    analyzer with a threshold of 1.5 V has them are the same (SHOWN)."""
+    end = 170e-6
+    return {"GOOD": driven(PULSES, end), "SLOW RISE": volts(PULSES, end, 2.2e-6, low=0.02),
+            "HIGH ONLY 2.0V": driven(PULSES, end, top=2.0),
+            "LOW ONLY 1.0V": 1.0 + driven(PULSES, end, top=VDD - 1.0)}, []
+
+
+def threshold():
+    """A signal of 1.8 V with a little noise on it, as inputs with two thresholds take it (SHOWN)."""
+    v = driven(PULSES, 170e-6, top=1.8)
+    rng = np.random.default_rng(3)
+    noise = np.convolve(rng.normal(size=len(v)), np.ones(8) / 8, "same")
+    return {"1.8V SIGNAL": v + noise * 0.13 / noise.std()}, []
+
+
+def loose_wires():
+    """The same slow line measured twice beside a clock: over short wires with a ground of their own, and over long ones
+    side by side, where each edge of the clock is coupled into it and rings."""
+    hz, end = RATE["loose-wires"], 24e-6
+    clock = [(0, 0), *((2e-6 + 1e-6 * k, 1 - k % 2) for k in range(20))]
+    line = [(0, 1), (6.5e-6, 0), (16.5e-6, 1)]
+    t = np.arange(round(end * hz)) / hz
+    picked = np.zeros(len(t))
+    for at, level in clock[1:]:
+        x = np.maximum(t - at, 0)
+        picked += (t >= at) * (1 if level else -1) * 2.6 * np.exp(-x / 45e-9) * np.cos(2 * np.pi * 9e6 * x)
+    good = driven(line, end, slew=20e-9, hz=hz)
+    return {"CLOCK": driven(clock, end, hz=hz), "SHORT WIRES": good + 0.05 * picked,
+            "LONG WIRES": np.clip(good + picked, -0.7, 4.0)}, []
+
+
 def spi_ringing():
     """The clock over a long wire with no resistor: each edge crosses the input's threshold again on its way back."""
     spi = SPI()
@@ -1647,6 +1711,19 @@ SAMPLES["slow-sampling"] = (lambda: sampled("slow-sampling"), {"picture": ("10us
     "CS": {"does": "moves"}, "CLK": {"does": "fast"}, "MOSI": {"does": "fast"}, "MISO": {"does": "fast"}})
 SAMPLES["fast-enough"] = (lambda: sampled("fast-enough"), {"fast-enough": ("10us", "25us")}, "spi", READ)
 SAMPLES["just-enough"] = (lambda: sampled("just-enough"), {"just-enough": ("10us", "25us")}, "spi", READ)
+SAMPLES["sampling-speed"] = (speeds, {"picture": None}, None, {
+    "SIGNAL 4MHz": {"changes": 32}, "5 MS/s": {"changes": 10}, "10 MS/s": {"changes": 32},
+    **{f"{x} MS/s": {"does": "clock"} for x in (20, 40, 100)}})
+SAMPLES["spike-speed"] = (spike_speeds, {"spike-speed": None, "spike-zoom": ("12.2us", "13us")}, None, {
+    "SIGNAL + SPIKES": {"changes": 17}, "1 MS/s": {"changes": 11}, "10 MS/s": {"changes": 13}, "50 MS/s": {"changes": 17}})
+SAMPLES["shape-speed"] = (shape_speeds, {"shape-speed": None}, None, {
+    "20 MS/s": {"does": "voltage"}, **{f"{x} MS/s": {"does": "moves"} for x in (500, 100, 50)}})
+SAMPLES["choosing"] = (scope_or_logic, {"picture": None}, None, {
+    x: {"does": "moves", "changes": 12} for x in ("GOOD", "SLOW RISE", "HIGH ONLY 2.0V", "LOW ONLY 1.0V")})
+SAMPLES["threshold"] = (threshold, {"threshold": None}, None, {"1.8V SIGNAL": {"does": "moves", "changes": 12}})
+SAMPLES["loose-wires"] = (loose_wires, {"loose-wires": None}, None, {
+    "CLOCK": {"does": "clock"}, "SHORT WIRES": {"does": "moves", "changes": 2},
+    "LONG WIRES": {"does": "moves", "changes": 22}})
 SAMPLES["i2c-scan"] = (i2c_scan, {"picture": None, "zoom": ("6.68ms", "7.08ms")}, "i2c", [
     ("write", a, "") for a in range(0x08, 0x78)])
 for _name, _does, _want in (
@@ -1673,7 +1750,7 @@ SAMPLES["gps-no-fix"] = (lambda: gps(GPS_NONE), {"picture": None}, "uart", [f"${
 SAMPLES["gps-found"] = (lambda: gps(GPS_FOUND), {"gps-found": None}, "uart", [f"${x}" for x in GPS_FOUND])
 EEPROMS = ("eeprom-busy", "eeprom-waited", "eeprom-page", "eeprom-paged")
 # more recordings of a page
-DIR = {"mpu-awake": "mpu-asleep", "rtc-set": "rtc-lost", "gps-found": "gps-no-fix", "eeprom-waited": "eeprom-busy", "eeprom-paged": "eeprom-page", "button-pulled": "button-floating", "stepper-good": "stepper-dir", "fast-enough": "slow-sampling", "just-enough": "slow-sampling", "one-sensor": "i2c-same-address", "spi-shared-good": "spi-shared-miso", "rs485-answered": "rs485-early", "ds18b20-none": "ds18b20", "sd-answers": "sd-no-answer"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
+DIR = {"shape-speed": "sampling-speed", "spike-speed": "sampling-speed", "threshold": "choosing", "loose-wires": "choosing", "mpu-awake": "mpu-asleep", "rtc-set": "rtc-lost", "gps-found": "gps-no-fix", "eeprom-waited": "eeprom-busy", "eeprom-paged": "eeprom-page", "button-pulled": "button-floating", "stepper-good": "stepper-dir", "fast-enough": "slow-sampling", "just-enough": "slow-sampling", "one-sensor": "i2c-same-address", "spi-shared-good": "spi-shared-miso", "rs485-answered": "rs485-early", "ds18b20-none": "ds18b20", "sd-answers": "sd-no-answer"} | {x: "signal" for x in ("floating", "crossing", "too-strong", "level-short", "level-over")} | {"shift-late": "shift-register"}
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -1682,15 +1759,24 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"mpu-asleep": 10_000_000, "mpu-awake": 10_000_000, "rtc-lost": 5_000_000, "rtc-set": 5_000_000, "gps-no-fix": 500_000, "gps-found": 500_000, **dict.fromkeys(EEPROMS, 5_000_000), "button-floating": 100_000, "button-pulled": 100_000, "stepper-dir": 20_000_000, "stepper-good": 20_000_000, "slow-sampling": 5_000_000, "just-enough": 10_000_000, "fast-enough": 50_000_000, "uart-boot": 5_000_000, "rs485-early": 1_000_000, "rs485-answered": 1_000_000, "spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
+RATE = {"shape-speed": 500_000_000, "sampling-speed": 200_000_000, "spike-speed": 200_000_000, "loose-wires": 200_000_000, "mpu-asleep": 10_000_000, "mpu-awake": 10_000_000, "rtc-lost": 5_000_000, "rtc-set": 5_000_000, "gps-no-fix": 500_000, "gps-found": 500_000, **dict.fromkeys(EEPROMS, 5_000_000), "button-floating": 100_000, "button-pulled": 100_000, "stepper-dir": 20_000_000, "stepper-good": 20_000_000, "slow-sampling": 5_000_000, "just-enough": 10_000_000, "fast-enough": 50_000_000, "uart-boot": 5_000_000, "rs485-early": 1_000_000, "rs485-answered": 1_000_000, "spi-ringing": 200_000_000, "servo-twitch": 10_000_000, "brownout": 5_000_000, "ds18b20": 1_000_000, "ds18b20-none": 1_000_000, "dimmer": 200_000, "crossing": 500_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
 # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
-RANGE = {"spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),
+RANGE = {"shape-speed": (0.7, 4.8), "loose-wires": (0.7, 4.8), "spi-ringing": (0.7, 4.7), "crossing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0),
          "level-over": (0.5, 6.0), "dimmer": (2.5, 6.5)}
 # The voltages drawn on one scale (in V; else each as high as its lane), and the lines as an input at the other end takes
 # them: (its name, of which voltage, low below, high above). WireSkein's own threshold suits the signal, whatever its
 # voltage, so by itself it shows a signal too low, or a low too high, as a good one. `own`: its own line too.
 SHOWN = {
+    "sampling-speed": {"range": (-0.3, 3.6), "inputs": [], "own": False},
+    "spike-speed": {"range": (-0.3, 3.6), "inputs": [], "own": False},
+    "shape-speed": {"range": (-0.7, 4.0), "inputs": [], "own": False},
+    "choosing": {"range": (-0.3, 3.6), "own": False, "inputs": [
+        (f"LOGIC {i + 1}", x, 1.5, 1.5) for i, x in enumerate(("GOOD", "SLOW RISE", "HIGH ONLY 2.0V", "LOW ONLY 1.0V"))]},
+    "threshold": {"range": (-0.3, 3.6), "own": False, "inputs": [
+        ("THRESHOLD 1.5V", "1.8V SIGNAL", 1.5, 1.5), ("THRESHOLD 0.9V", "1.8V SIGNAL", 0.9, 0.9)]},
+    "loose-wires": {"range": (-0.7, 4.0), "own": False, "inputs": [
+        ("SHORT: LOGIC", "SHORT WIRES", 1.5, 1.5), ("LONG: LOGIC", "LONG WIRES", 1.5, 1.5)]},
     "uart-low-voltage": {"range": (-0.3, 5.3), "inputs": [("5V INPUT", "TX", 3.5, 3.5)], "own": True},
     "uart-tx-tx": {"range": (-0.3, 3.6), "inputs": [("3.3V INPUT", "TX", 0.8, 2.0)], "own": True},
     "led-level": {"range": (-0.3, 5.3), "inputs": [], "own": True},
@@ -1707,7 +1793,7 @@ TABLES = {
     "scope-memory": ("scope-csv", lambda: scope_csv(6000), "uart", SAVED.decode().split()),
     "scope-screen": ("scope-csv", lambda: scope_csv(1200), None, {"CH1": {"does": "fast"}}),
 }
-COLOURS_OF = [(0x4E, 0xA8, 0xDE), (0x6C, 0xC0, 0x4A), (0xE8, 0xA2, 0x3A), (0xD0, 0x5C, 0xC8)]      # (WireSkein's own)
+COLOURS_OF = [(0x4E, 0xA8, 0xDE), (0x6C, 0xC0, 0x4A), (0xE8, 0xA2, 0x3A), (0xD0, 0x5C, 0xC8), (0x3F, 0xB8, 0xAF), (0xD9, 0x6A, 0x5A)]
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte; no select
 UNSURE = {x: ["likely"] for x in ("ds18b20-none", "spi-ringing", "i2c-stuck", "shift-register", "shift-late")} | {
     "rs485-early": ["confirmed", "likely"]}

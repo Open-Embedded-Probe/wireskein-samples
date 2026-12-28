@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="324" viewBox="0 0 1000 324" role="img">
+<title>spike-speed.wireskein: 12.2000 µs .. 13.0000 µs</title>
+<style>text{font-family:system-ui,-apple-system,'Segoe UI','Noto Sans JP','Yu Gothic UI',Meiryo,sans-serif;white-space:pre}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans Mono CJK JP',monospace}.f0{fill:#fbfbfc}.s0{stroke:#fbfbfc}.f1{fill:#f1f3f6}.s1{stroke:#f1f3f6}.f2{fill:#dce0e6}.s2{stroke:#dce0e6}.f3{fill:#1d222b}.s3{stroke:#1d222b}.f4{fill:#6a7280}.s4{stroke:#6a7280}.f5{fill:#1d6fd6}.s5{stroke:#1d6fd6}.f6{fill:#c27a00}.s6{stroke:#c27a00}.f7{fill:#d02fa8}.s7{stroke:#d02fa8}.f8{fill:#008eb0}.s8{stroke:#008eb0}.f9{fill:#c86a00}.s9{stroke:#c86a00}.f10{fill:#c9dcf2}.s10{stroke:#c9dcf2}.f11{fill:#f3e1a6}.s11{stroke:#f3e1a6}.f12{fill:#f6c699}.s12{stroke:#f6c699}.f13{fill:#f2aeb3}.s13{stroke:#f2aeb3}.f14{fill:#c8c8d0}.s14{stroke:#c8c8d0}.f15{fill:#101010}.s15{stroke:#101010}.f16{fill:#1e8e3e}.s16{stroke:#1e8e3e}.f17{fill:#d02424}.s17{stroke:#d02424}.f18{fill:#e3b341}.s18{stroke:#e3b341}.f19{fill:#f07a3a}.s19{stroke:#f07a3a}.f20{fill:#e39a2a}.s20{stroke:#e39a2a}.f21{fill:#6a4fd0}.s21{stroke:#6a4fd0}@media (prefers-color-scheme:dark){.f0{fill:#15171c}.s0{stroke:#15171c}.f1{fill:#1a1d23}.s1{stroke:#1a1d23}.f2{fill:#2a2e36}.s2{stroke:#2a2e36}.f3{fill:#dde1e8}.s3{stroke:#dde1e8}.f4{fill:#8a93a3}.s4{stroke:#8a93a3}.f5{fill:#6cb4ff}.s5{stroke:#6cb4ff}.f6{fill:#ffd14a}.s6{stroke:#ffd14a}.f7{fill:#ff6bd6}.s7{stroke:#ff6bd6}.f8{fill:#5fe3ff}.s8{stroke:#5fe3ff}.f9{fill:#f2a63b}.s9{stroke:#f2a63b}.f10{fill:#2f5d8c}.s10{stroke:#2f5d8c}.f11{fill:#8a6d1f}.s11{stroke:#8a6d1f}.f12{fill:#a0561a}.s12{stroke:#a0561a}.f13{fill:#b0303a}.s13{stroke:#b0303a}.f14{fill:#5a5a66}.s14{stroke:#5a5a66}.f15{fill:#ffffff}.s15{stroke:#ffffff}.f16{fill:#3fb950}.s16{stroke:#3fb950}.f17{fill:#f04a4a}.s17{stroke:#f04a4a}.f18{fill:#e3b341}.s18{stroke:#e3b341}.f19{fill:#f07a3a}.s19{stroke:#f07a3a}.f20{fill:#e39a2a}.s20{stroke:#e39a2a}.f21{fill:#a48cf5}.s21{stroke:#a48cf5}}</style>
+<rect class="f0" width="100%" height="100%"/>
+<path class="f4" d="M139.13 15H140.13V22H139.13Z"/>
+<path class="f2" fill-opacity="0.6" d="M139.13 24H140.13V324H139.13Z"/>
+<path class="f4" d="M160.63 19H161.63V22H160.63ZM182.14 19H183.14V22H182.14ZM203.65 19H204.65V22H203.65ZM225.16 19H226.16V22H225.16ZM246.67 15H247.67V22H246.67Z"/>
+<path class="f2" fill-opacity="0.6" d="M246.67 24H247.67V324H246.67Z"/>
+<path class="f4" d="M268.18 19H269.18V22H268.18ZM289.69 19H290.69V22H289.69ZM311.2 19H312.2V22H311.2ZM332.71 19H333.71V22H332.71ZM354.22 15H355.22V22H354.22Z"/>
+<path class="f2" fill-opacity="0.6" d="M354.22 24H355.22V324H354.22Z"/>
+<path class="f4" d="M375.73 19H376.73V22H375.73ZM397.24 19H398.24V22H397.24ZM418.75 19H419.75V22H418.75ZM440.26 19H441.26V22H440.26ZM461.77 15H462.77V22H461.77Z"/>
+<path class="f2" fill-opacity="0.6" d="M461.77 24H462.77V324H461.77Z"/>
+<path class="f4" d="M483.28 19H484.28V22H483.28ZM504.78 19H505.78V22H504.78ZM526.29 19H527.29V22H526.29ZM547.8 19H548.8V22H547.8ZM569.31 15H570.31V22H569.31Z"/>
+<path class="f2" fill-opacity="0.6" d="M569.31 24H570.31V324H569.31Z"/>
+<path class="f4" d="M590.82 19H591.82V22H590.82ZM612.33 19H613.33V22H612.33ZM633.84 19H634.84V22H633.84ZM655.35 19H656.35V22H655.35ZM676.86 15H677.86V22H676.86Z"/>
+<path class="f2" fill-opacity="0.6" d="M676.86 24H677.86V324H676.86Z"/>
+<path class="f4" d="M698.37 19H699.37V22H698.37ZM719.88 19H720.88V22H719.88ZM741.39 19H742.39V22H741.39ZM762.9 19H763.9V22H762.9ZM784.41 15H785.41V22H784.41Z"/>
+<path class="f2" fill-opacity="0.6" d="M784.41 24H785.41V324H784.41Z"/>
+<path class="f4" d="M805.92 19H806.92V22H805.92ZM827.43 19H828.43V22H827.43ZM848.93 19H849.93V22H848.93ZM870.44 19H871.44V22H870.44ZM891.95 15H892.95V22H891.95Z"/>
+<path class="f2" fill-opacity="0.6" d="M891.95 24H892.95V324H891.95Z"/>
+<path class="f4" d="M913.46 19H914.46V22H913.46ZM934.97 19H935.97V22H934.97ZM956.48 19H957.48V22H956.48ZM977.99 19H978.99V22H977.99ZM999.5 15H1000V22H999.5Z"/>
+<path class="f2" fill-opacity="0.6" d="M999.5 24H1000V324H999.5Z"/>
+<path fill="#4ea8de" d="M3 28H6V94H3Z"/>
+<path class="f2" fill-opacity="0.5" d="M139.63 88.92H1000V89.92H139.63ZM139.63 55.08H1000V56.08H139.63Z"/>
+<path stroke="#4ea8de" fill="none" stroke-linejoin="round" stroke-width="1.5" d="M139.63 89.02L505.28 89.02L510.66 33.18L537.55 33.18L542.93 89.02L1000 89.02"/>
+<path class="f1" d="M0 98H1000V172H0Z"/>
+<path fill="#6cc04a" d="M3 102H6V168H3Z"/>
+<path class="f2" fill-opacity="0.5" d="M139.63 162.92H1000V163.92H139.63ZM139.63 129.08H1000V130.08H139.63Z"/>
+<path stroke="#6cc04a" fill="none" stroke-linejoin="round" stroke-width="1.5" d="M139.63 163.02L1000 163.02"/>
+<path fill="#e8a23a" d="M3 176H6V242H3Z"/>
+<path class="f2" fill-opacity="0.5" d="M139.63 236.92H1000V237.92H139.63ZM139.63 203.08H1000V204.08H139.63Z"/>
+<path stroke="#e8a23a" fill="none" stroke-linejoin="round" stroke-width="1.5" d="M139.63 237.02L1000 237.02"/>
+<path class="f1" d="M0 246H1000V320H0Z"/>
+<path fill="#d05cc8" d="M3 250H6V316H3Z"/>
+<path class="f2" fill-opacity="0.5" d="M139.63 310.92H1000V311.92H139.63ZM139.63 277.08H1000V278.08H139.63Z"/>
+<path stroke="#d05cc8" fill="none" stroke-linejoin="round" stroke-width="1.5" d="M139.63 311.02L521.42 311.02L526.79 255.18L542.93 255.18L548.3 311.02L1000 311.02"/>
+<path class="f2" d="M139.13 24H140.13V324H139.13Z"/>
+<svg x="139.63" y="0" width="860.38" height="324" viewBox="139.63 0 860.38 324">
+<text x="142.63" y="12.5" font-size="10.5" class="m f4">12.2 µs</text>
+<text x="250.17" y="12.5" font-size="10.5" class="m f4">12.3 µs</text>
+<text x="357.72" y="12.5" font-size="10.5" class="m f4">12.4 µs</text>
+<text x="465.27" y="12.5" font-size="10.5" class="m f4">12.5 µs</text>
+<text x="572.81" y="12.5" font-size="10.5" class="m f4">12.6 µs</text>
+<text x="680.36" y="12.5" font-size="10.5" class="m f4">12.7 µs</text>
+<text x="787.91" y="12.5" font-size="10.5" class="m f4">12.8 µs</text>
+<text x="895.45" y="12.5" font-size="10.5" class="m f4">12.9 µs</text>
+</svg>
+<svg x="0" y="24" width="137.63" height="300" viewBox="0 24 137.63 300">
+<text x="10" y="65.38" font-size="12.5" class="f3">SIGNAL + SPIKES</text>
+<text x="135.63" y="93.15" font-size="9.5" text-anchor="end" class="f4">-0.30…3.60 V</text>
+<text x="10" y="139.38" font-size="12.5" class="f3">1 MS/s</text>
+<text x="135.63" y="167.15" font-size="9.5" text-anchor="end" class="f4">-0.30…3.60 V</text>
+<text x="10" y="213.38" font-size="12.5" class="f3">10 MS/s</text>
+<text x="135.63" y="241.15" font-size="9.5" text-anchor="end" class="f4">-0.30…3.60 V</text>
+<text x="10" y="287.38" font-size="12.5" class="f3">50 MS/s</text>
+<text x="135.63" y="315.15" font-size="9.5" text-anchor="end" class="f4">-0.30…3.60 V</text>
+</svg>
+</svg>

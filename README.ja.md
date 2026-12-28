@@ -14,14 +14,21 @@
 2. **使っているバスの「正常な見本」**: [I2C](i2c-clean/README.ja.md)、[UART](uart-clean/README.ja.md)、[SPI](spi-clean/README.ja.md)、[I2S](i2s-clean/README.ja.md)、[CAN](can-clean/README.ja.md)、[RGB LED](led-order/README.ja.md)。どのページも、線の役割と言葉の説明から始まります。
 3. **自分の症状に近いサンプル**: 下の表の左の列から探します。
 
+## 波形を見る道具と、速さ
+
 波形を見る道具は 2 種類あります。
 
 - **ロジックアナライザー**: たくさんの線を長い時間取れます。記録するのは High と Low だけで、電圧は分かりません。
 - **オシロスコープ**: 電圧の形がそのまま見えます。見られる線の数は少なめです。
 
-オシロスコープで保存した CSV も、そのまま開いて中身を読めます。保存のしかたは[オシロスコープ: 保存した CSV を開いて、中身を読む](scope-csv/README.ja.md)で説明しています。
+どちらも、1 秒に何回測るかを**サンプリング速度**（MS/s。1 MS/s は 1 秒に 100 万回）で表します。**見たい信号の 5〜10 倍**が目安です。
 
-どちらも、1 秒に何回測るかを**サンプリング速度**（MS/s。1 MS/s は 1 秒に 100 万回）で表します。遅いと、細いパルスを見落としたり、本当はない波形が見えたりします。どのくらいの速さにすればよいかは、[取り込みが遅すぎて、信号が違う形に見える](slow-sampling/README.ja.md)で説明しています。
+| 知りたいこと | ページ | |
+|---|---|---|
+| 何を買えばよいか。線の数、速さ、しきい値、安い機材と高い機材の違い、2 つの道具の組み合わせ方 | [測る道具の選び方](choosing/README.ja.md) | [<img src="choosing/picture.svg" width="360" alt="">](choosing/README.ja.md) |
+| どのくらいの速さで取ればよいか。同じ信号を違う速さで取って比べる | [サンプリング速度](sampling-speed/README.ja.md) | [<img src="sampling-speed/picture.svg" width="360" alt="">](sampling-speed/README.ja.md) |
+| クロックの幅がばらばらに見える。バスが見つからない | [取り込みが遅すぎて、信号が違う形に見える](slow-sampling/README.ja.md) | [<img src="slow-sampling/picture.svg" width="360" alt="">](slow-sampling/README.ja.md) |
+| オシロスコープで保存した CSV から、中身を読みたい | [保存した CSV を開いて、中身を読む](scope-csv/README.ja.md) | [<img src="scope-csv/picture.svg" width="360" alt="">](scope-csv/README.ja.md) |
 
 ## どのノイズか分からないとき
 

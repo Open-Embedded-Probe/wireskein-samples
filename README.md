@@ -14,14 +14,21 @@ If you are new to waveforms, go in this order:
 2. **The normal sample of the bus you use**: [I2C](i2c-clean/), [UART](uart-clean/), [SPI](spi-clean/), [I2S](i2s-clean/), [CAN](can-clean/), [RGB LEDs](led-order/). Each begins with what the lines do and what the words mean.
 3. **The sample closest to your trouble**: look in the left column of the tables below.
 
+## Instruments and sample rate
+
 There are two kinds of tools for looking at waveforms.
 
 - **A logic analyzer** records many lines for a long time. It keeps only high and low, not the voltage.
 - **An oscilloscope** shows the shape of the voltage itself, on fewer lines.
 
-A CSV saved by an oscilloscope can be opened and read as it is. [Oscilloscope: open a saved CSV and read what is in it](scope-csv/) shows how to save one.
+For both, the **sample rate** says how often they measure: 1 MS/s is a million times a second. Aim for **5 to 10 times the signal you want to see**.
 
-For both, the **sample rate** says how often they measure: 1 MS/s is a million times a second. If it is too low, thin pulses are missed, or you see a waveform that is not there. [Recorded too slowly: the signal looks like something else](slow-sampling/) shows how fast is fast enough.
+| What you want to know | Page | |
+|---|---|---|
+| Which one to buy: lines, rate, threshold, cheap or expensive, and using both together | [Choosing an instrument](choosing/) | [<img src="choosing/picture.svg" width="360" alt="">](choosing/) |
+| How fast to record: one signal compared at different rates | [Sample rate](sampling-speed/) | [<img src="sampling-speed/picture.svg" width="360" alt="">](sampling-speed/) |
+| The clock's pulses are of all widths, and no bus is found | [Recorded too slowly: the signal looks like something else](slow-sampling/) | [<img src="slow-sampling/picture.svg" width="360" alt="">](slow-sampling/) |
+| Reading what is in a CSV saved by an oscilloscope | [Open a saved CSV and read what is in it](scope-csv/) | [<img src="scope-csv/picture.svg" width="360" alt="">](scope-csv/) |
 
 ## When you do not know which noise it is
 
