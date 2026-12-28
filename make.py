@@ -908,6 +908,29 @@ def remote_433():
     return {"DATA": driven(steps, t + 0.2e-3, slew=8e-6, hz=RATE["remote-433"])}, []
 
 
+def signal():
+    """One signal put out in three ways into the same 70 pF of wire and inputs: by an output that drives both ways, and by
+    a transistor that only pulls down, the way up left to 4.7 kohm or to 47 kohm."""
+    half, wire = 10e-6, 70e-12
+    steps, end = [(0, 0), *((half * (k + 1), 1 - k % 2) for k in range(12))], 13 * half
+    return {"OUTPUT": driven(steps, end),
+            **{f"PULLUP {r}k": volts(steps, end, r * 1e3 * wire, low=0.02) for r in (4.7, 47)}}, []
+
+
+def floating():
+    """A pin that is an output, then let go with nothing else on its wire: the charge leaks away in some milliseconds,
+    and the mains' field (50 Hz, and a little of its third harmonic) moves what is left up and down."""
+    hz = RATE["floating"]
+    let_go, end = 260e-3, 380e-3
+    v = driven([(0, 0), *((10e-3 * (k + 1), 1 - k % 2) for k in range(25))], end, hz=hz)
+    t = np.arange(len(v)) / hz - let_go
+    left = np.exp(-np.maximum(t, 0) / 12e-3)
+    hum = 1.0 * np.sin(2 * np.pi * 50 * t) + 0.4 * np.sin(2 * np.pi * 150 * t + 1)
+    rng = np.random.default_rng(5)
+    loose = VDD * left + (1.6 + hum) * (1 - left) + 0.03 * rng.normal(size=len(v))
+    return {"PIN": np.where(t < 0, v, np.clip(loose, -0.3, VDD + 0.3))}, [(round(let_go * hz), None, "let go", "PIN")]
+
+
 def said(protocol, r):
     """What a claim read, for the check against what its page says."""
     if protocol == "i2c":
@@ -1002,6 +1025,10 @@ SAMPLES["half-bridge"] = (half_bridge, {"picture": ("830us", "1030us"), "zoom": 
                           {"HIGH": {"does": "bridge", "on": 1, "both_on": 3}, "LOW": {"does": "bridge", "with": "HIGH"}})
 SAMPLES["dht-no-answer"] = (dht_no_answer, {"picture": None, "zoom": ("190ms", "240ms")}, None,
                             {"DATA": {"does": "asked", "to": "dht", "count": 3}})
+SAMPLES["signal"] = (signal, {"picture": ("5us", "55us"), "zoom": ("28us", "42us")}, None, {
+    x: {"does": "clock"} for x in ("OUTPUT", "PULLUP 4.7k", "PULLUP 47k")})
+SAMPLES["floating"] = (floating, {"floating": ("205ms", "380ms")}, None, {"PIN": {"does": "moves"}})
+DIR = {"floating": "signal"}           # a second recording of a page
 REAL = {
     # name: ({picture: its range}, protocol, what WireSkein must read)
     "i2c-sensor": ({"picture": None}, "i2c", [("read", 0x44, "5e6dfca3760d")]),
@@ -1010,7 +1037,7 @@ REAL = {
 }
 SAMPLES["led-level"] = (led_level, {"picture": ("50us", "215us"), "zoom": ("99us", "105us")}, "rgb_led",
                         {"DIN": ["50f010" * 5], "DOUT": ["50b01050f01040f01050f010"]})
-RATE = {"spi-ringing": 200_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "distance": 500_000,
+RATE = {"spi-ringing": 200_000_000, "hx711-jumps": 5_000_000, "remote-433": 200_000, "button-bounce": 200_000, "floating": 100_000, "distance": 500_000,
         "rotary-encoder": 200_000, "dht-no-answer": 20_000}          # the ticks a second, where not HZ
 RANGE = {"spi-ringing": (0.7, 4.7), "led-level": (0.5, 6.0), "distance": (0.5, 6.0)}          # the converter's range: how far below 0 V, and how wide; where not (0.5, 4.5)
 # read as sent, as likely: a recording too short to be sure of; a read that ends in the middle of a byte
@@ -1086,7 +1113,7 @@ def held(f):
 
 def make(name):
     maker, window, protocol, want = SAMPLES[name]
-    d = HERE / name
+    d = HERE / DIR.get(name, name)
     d.mkdir(exist_ok=True)
     f, new = d / f"{name}.wireskein", d / f".{name}.new.wireskein"
     lines, marks = maker()

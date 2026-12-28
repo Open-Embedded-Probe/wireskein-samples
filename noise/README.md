@@ -2,7 +2,7 @@
 
 [All samples](../README.md) ・ [日本語](README.ja.md)
 
-Noise is cured at its cause, and the cause shows in the shape. Look first at **where the thin lines are**: a logic capture is enough for that. The voltage, if you have it, then settles it.
+Noise is cured at its cause, and the cause shows in the shape. Look first at **where the thin lines are**: a logic capture is enough for that. The voltage, if you have it, then settles it. Why each of these happens is in [what a signal is](../signal/).
 
 | Where the thin lines are | What it is |
 |---|---|
