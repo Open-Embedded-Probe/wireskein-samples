@@ -6,7 +6,7 @@
 
 [**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/can-clean/can-clean.wireskein) ・ [can-clean.wireskein](can-clean.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
-500 kbit/s で、2 つのメッセージが交互に流れています。`0x120` の中身は `19 80`、`0x2a4` の中身は `01 f4 02 58` です。RX は、CAN トランシーバーがバスの状態をマイコンに渡すピンです。ロジックアナライザーの線は 1 本で足ります。
+500 kbps で、2 つのメッセージが交互に流れています。`0x120` の中身は `19 80`、`0x2a4` の中身は `01 f4 02 58` です。RX は、CAN トランシーバーがバスの状態をマイコンに渡すピンです。ロジックアナライザーの線は 1 本で足ります。
 
 ## はじめに: CAN のしくみ
 
@@ -29,4 +29,4 @@ CAN は、車や機械の中で、**たくさんの装置が 2 本の線を分�
 
 - トランシーバーの **RX** ピン（RXD、R と書かれることもあります）に当て、GND もつなぎます。TX では、自分のノードが送ったものしか見えません。
 - ロジックアナライザーは CANH や CANL につながないでください。CANH は約 2.5〜3.5 V、CANL は約 2.5〜1.5 V の間で動くので、ロジックの入力では High と Low をうまく見分けられません。
-- サンプリングはビットレートの 10 倍以上にします。500 kbit/s なら 5 MS/s 以上です（[サンプリング速度](../sampling-speed/README.ja.md)）。GND のつなぎ方は[測るときのつなぎ方](../connecting/README.ja.md)にあります。
+- サンプリングはビットレートの 10 倍以上にします。500 kbps なら 5 MS/s 以上です（[サンプリング速度](../sampling-speed/README.ja.md)）。GND のつなぎ方は[測るときのつなぎ方](../connecting/README.ja.md)にあります。

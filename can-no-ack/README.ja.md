@@ -6,7 +6,7 @@
 
 [**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/can-no-ack/can-no-ack.wireskein) ・ [can-no-ack.wireskein](can-no-ack.wireskein) ・ [SVG](picture.svg) ・ [SVG, 印刷用](print.svg)
 
-**実機の記録**です。ESP32-P4 の CAN コントローラーを 1 台だけで（TX と RX を 1 本の線にまとめ、トランシーバーなしで）動かし、500 kbit/s でメッセージを 1 つ（`0x123`、中身は `01 02`）送らせました。初めて CAN を試したときによく見る波形で、同じフレームが止まらずに繰り返されます。
+**実機の記録**です。ESP32-P4 の CAN コントローラーを 1 台だけで（TX と RX を 1 本の線にまとめ、トランシーバーなしで）動かし、500 kbps でメッセージを 1 つ（`0x123`、中身は `01 02`）送らせました。初めて CAN を試したときによく見る波形で、同じフレームが止まらずに繰り返されます。
 
 ## 見るところ
 
