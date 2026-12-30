@@ -398,7 +398,7 @@ OEP のファームウェアで、8 本のロジックアナライザーにな�
 | 機材 | 使い方 |
 |---|---|
 | OEP のプローブ（ESP32-P4、WeAct Logic Analyzer V2、Pico など） | USB でつなぐと、デバイスの一覧に出る |
-| FX2 のボード、Kingst LA2016、DSLogic など | [sigrok](https://sigrok.org/) の `sigrok-cli` を入れておくと、デバイスの一覧に出る |
+| FX2 のボードなど、sigrok が対応する機種 | [sigrok](https://sigrok.org/) の `sigrok-cli` を入れておくと、デバイスの一覧に出る。Kingst や DSLogic など、追加の準備が要る機種や使えない機種もある（[機種別の表](https://github.com/open-embedded-probe/wireskein/blob/main/docs/devices.ja.md#6-機種別-直接取り込めるか)） |
 | メーカーが、独自の sigrok-cli を配っている機材 | そのプログラムの場所を、WireSkein に登録する |
 | それ以外（Saleae、オシロスコープなど） | メーカーのソフトで取って保存し、そのファイルを開く |
 

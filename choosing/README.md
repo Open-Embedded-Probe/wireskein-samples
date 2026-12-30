@@ -398,7 +398,7 @@ The OEP firmware makes it a logic analyzer with 8 lines. But its USB runs at onl
 | Instrument | How |
 |---|---|
 | OEP probes (ESP32-P4, WeAct Logic Analyzer V2, Pico and others) | connect it by USB, and it is in the list of devices |
-| FX2 boards, Kingst LA2016, DSLogic and others | with `sigrok-cli` of [sigrok](https://sigrok.org/) installed, it is in the list of devices |
+| FX2 boards and others sigrok supports | with `sigrok-cli` of [sigrok](https://sigrok.org/) installed, it is in the list of devices. Some, as Kingst's and DSLogic's, need more to be set up, or do not work ([the table of devices](https://github.com/open-embedded-probe/wireskein/blob/main/docs/devices.md#6-which-devices-can-be-captured-from-directly)) |
 | Instruments whose maker offers its own sigrok-cli | tell WireSkein where that program is |
 | Anything else (Saleae, oscilloscopes) | record and save with the maker's software, then open the file |
 
