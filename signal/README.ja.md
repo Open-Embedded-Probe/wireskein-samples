@@ -47,7 +47,7 @@
 
 [**ブラウザで開く**](https://open-embedded-probe.github.io/wireskein/?file=https://open-embedded-probe.github.io/wireskein-samples/signal/signal.wireskein) ・ [signal.wireskein](signal.wireskein) ・ [SVG, 全体](picture.svg) ・ [SVG, 印刷用](print.svg)
 
-電圧の線が 3 本あります（それぞれのすぐ下の「└ digital」は、次の節で使います）。線の容量は、どれも同じ 70 pF です。違うのは、High にするときの電荷の通り道だけです。
+電圧の線が 3 本あります（それぞれのすぐ下の「└ digital」は、次の節で使います。日本語の画面では「└ デジタル」です）。線の容量は、どれも同じ 70 pF です。違うのは、High にするときの電荷の通り道だけです。
 
 | 線 | High にするもの | 電圧が半分に上がるまで |
 |---|---|---|

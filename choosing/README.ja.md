@@ -205,7 +205,7 @@ claude mcp add wireskein -- wireskein mcp
 
 くわしくは、[上級者向けの手引き](https://github.com/open-embedded-probe/wireskein/blob/main/docs/guide-advanced.ja.md)（コマンドと CI）と、[AI エージェント向けのガイド](https://github.com/open-embedded-probe/wireskein/blob/main/docs/ai-guide.ja.md)にあります。
 
-WireSkein は、据え置きのオシロスコープを直接は操作しません。オシロスコープの側の方法で保存し、そのファイル（CSV、Tektronix の `.isf`、LeCroy の `.trc`、Keysight、RIGOL、Siglent の `.bin`）を読みます。
+対応するオシロスコープ（RIGOL、Siglent、Keysight など）なら、LAN か USB でつないで、波形を直接読み込めます。電圧の目盛りやトリガーは、オシロスコープの側で合わせます。ほかの機種は、オシロスコープの側の方法で保存し、そのファイル（CSV、Tektronix の `.isf`、LeCroy の `.trc`、Keysight、RIGOL、Siglent の `.bin`）を開きます。
 
 ## 線は何本要るか
 
@@ -331,7 +331,7 @@ I2C、UART、CAN、数 MHz までの SPI なら、USB 2.0 で足ります。
 
 ## 実際に選ぶ
 
-ロジックを取る機材を並べました。2026 年 12 月に、各社が公表している数字です。速さは「最大で」です。ESP32-P4 と WeAct Logic Analyzer V2 は、OEP のファームウェアで実際に測って決めた値です。ほかの機材は、このページのために測ったものではありません。
+ロジックを取る機材を並べました。2026 年 12 月に、各社が公表している数字です。速さは、どれも最大の値です。ESP32-P4 と WeAct Logic Analyzer V2 は、OEP のファームウェアで実際に測って決めた値です。ほかの機材は、このページのために測ったものではありません。
 
 | 機材 | つなぎ方 | 流し続ける速さ | メモリー | しきい値 | 向いている使い方 |
 |---|---|---|---|---|---|
@@ -400,11 +400,12 @@ OEP のファームウェアで、8 本のロジックアナライザーにな�
 | OEP のプローブ（ESP32-P4、WeAct Logic Analyzer V2、Pico など） | USB でつなぐと、デバイスの一覧に出る |
 | FX2 のボードなど、sigrok が対応する機種 | [sigrok](https://sigrok.org/) の `sigrok-cli` を入れておくと、デバイスの一覧に出る。Kingst や DSLogic など、追加の準備が要る機種や使えない機種もある（[機種別の表](https://github.com/open-embedded-probe/wireskein/blob/main/docs/devices.ja.md#6-機種別-直接取り込めるか)） |
 | メーカーが、独自の sigrok-cli を配っている機材 | そのプログラムの場所を、WireSkein に登録する |
-| それ以外（Saleae、オシロスコープなど） | メーカーのソフトで取って保存し、そのファイルを開く |
+| Saleae、PicoScope、Digilent、Ikalogic、対応するオシロスコープ | メーカーのソフトやライブラリーを通すか、LAN や USB でつないで、直接取り込む（[機材の表](https://github.com/Open-Embedded-Probe/wireskein/blob/main/docs/tutorial.ja.md#31-使える機材)） |
+| それ以外 | メーカーのソフトで取って保存し、そのファイルを開く |
 
 sigrok-cli は、たくさんの機材に対応した、コマンドで動く取り込みのソフトです。メーカーが自社の機材を足した派生版を配っていることがあります。たとえば、WeAct Logic Analyzer V2 を買ったときのファームウェアのまま使うなら、`u3logicanalyzer-cli` です。名前が違っても、使い方が sigrok-cli と同じなら、WireSkein の「設定」→「デバイス」で場所を足すだけで使えます。くわしくは [WireSkein の説明](https://github.com/open-embedded-probe/wireskein/blob/main/docs/devices.ja.md)の §5 にあります。
 
-- sigrok-cli を通した取り込みは、**決めた長さを 1 回取る**だけです。流しながら見ることはできません。
+- sigrok-cli を通した取り込みは、FX2 のボードのように USB で送り続ける機材なら、止めるまで続けられます（Linux と macOS）。Windows と、メモリーに貯める機材では、**決めた長さを 1 回**取ります。
 - 対応しているかどうかは、sigrok-cli とその派生版しだいです。買う前に、メーカーの説明で「sigrok」や「PulseView」への対応を確かめてください。
 - sigrok に対応していなくても、VCD や CSV に書き出せれば、WireSkein で開けます。
 

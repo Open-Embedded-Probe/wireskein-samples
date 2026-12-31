@@ -205,7 +205,7 @@ An AI cannot connect the wires, though. You tell it which line goes to which cha
 
 For more, see the [advanced guide](https://github.com/open-embedded-probe/wireskein/blob/main/docs/guide-advanced.md) (commands and CI) and the [guide for AI agents](https://github.com/open-embedded-probe/wireskein/blob/main/docs/ai-guide.md).
 
-WireSkein does not control a benchtop oscilloscope directly. Save the recording in the oscilloscope's own way, and WireSkein reads the file: CSV, Tektronix `.isf`, LeCroy `.trc`, or the `.bin` of Keysight, RIGOL and Siglent.
+WireSkein reads the waveform of an oscilloscope it supports (RIGOL, Siglent, Keysight and others) over the network or USB; the volts a division and the trigger are set at the oscilloscope. With any other, save the recording in the oscilloscope's own way, and WireSkein opens the file: CSV, Tektronix `.isf`, LeCroy `.trc`, or the `.bin` of Keysight, RIGOL and Siglent.
 
 ## How many lines do you need?
 
@@ -400,11 +400,12 @@ The OEP firmware makes it a logic analyzer with 8 lines. But its USB runs at onl
 | OEP probes (ESP32-P4, WeAct Logic Analyzer V2, Pico and others) | connect it by USB, and it is in the list of devices |
 | FX2 boards and others sigrok supports | with `sigrok-cli` of [sigrok](https://sigrok.org/) installed, it is in the list of devices. Some, as Kingst's and DSLogic's, need more to be set up, or do not work ([the table of devices](https://github.com/open-embedded-probe/wireskein/blob/main/docs/devices.md#6-which-devices-can-be-captured-from-directly)) |
 | Instruments whose maker offers its own sigrok-cli | tell WireSkein where that program is |
-| Anything else (Saleae, oscilloscopes) | record and save with the maker's software, then open the file |
+| Saleae, PicoScope, Digilent, Ikalogic, the oscilloscopes supported | record directly, through the maker's software or library, or over the network or USB ([the devices](https://github.com/Open-Embedded-Probe/wireskein/blob/main/docs/tutorial.md#31-the-devices-you-can-use)) |
+| Anything else | record and save with the maker's software, then open the file |
 
 sigrok-cli is a command-line program that records from many instruments. Some makers offer a version of it with their own instrument added. For a WeAct Logic Analyzer V2 with the firmware it came with, that is `u3logicanalyzer-cli`. The name does not matter: if it is used in the same way as sigrok-cli, add its path in WireSkein under Settings, Devices. Section 5 of [WireSkein's page on devices](https://github.com/open-embedded-probe/wireskein/blob/main/docs/devices.md) has the details.
 
-- Through sigrok-cli you make **one recording of a set length**. You cannot watch it as it runs.
+- Through sigrok-cli, a device that keeps sending over USB, such as an FX2 board, records until you stop it (Linux and macOS). On Windows, and with a device that fills its own memory, you make **one recording of a set length**.
 - Which instruments work depends on sigrok-cli and the versions made from it. Before you buy, check that the maker mentions sigrok or PulseView.
 - Without sigrok, a VCD or CSV file saved by the maker's software can still be opened in WireSkein.
 

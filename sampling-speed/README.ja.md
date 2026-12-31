@@ -81,9 +81,9 @@ WireSkein も同じ考え方です。5 倍で取った SPI は、中身を読ん
 | UART 115200 bps | 1 ビット 8.7 µs | 0.6 MS/s | 1.2 MS/s |
 | UART 921600 bps | 1 ビット 1.1 µs | 5 MS/s | 10 MS/s |
 | CAN 500 kbps | 1 ビット 2 µs | 2.5 MS/s | 5 MS/s |
-| RGB LED（WS2812B） | 短い High 0.35 µs（※） | 8 MS/s | 16 MS/s |
+| RGB LED（WS2812B） | 短い High 0.35 µs（※） | 15 MS/s | 30 MS/s |
 | I2C 100 kHz | クロック 100 kHz | 0.5 MS/s | 1 MS/s |
-| I2C 400 kHz | High 約 0.6 µs（※） | 4 MS/s | 8 MS/s |
+| I2C 400 kHz | High 約 0.6 µs（※） | 8 MS/s | 16 MS/s |
 | SPI 1 MHz | クロック 1 MHz | 5 MS/s | 10 MS/s |
 | SPI 8 MHz | クロック 8 MHz | 40 MS/s | 80 MS/s |
 | SPI 20 MHz | クロック 20 MHz | 100 MS/s | 200 MS/s |

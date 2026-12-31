@@ -50,11 +50,11 @@ Record at **5 to 10 times the signal you want to see**. 5 times is the least, 10
 |---|---|---|
 | UART, 115200 bps | 0.6 MS/s | 1.2 MS/s |
 | I2C, 100 kHz | 0.5 MS/s | 1 MS/s |
-| I2C, 400 kHz (faster, as its highs are short) | 4 MS/s | 8 MS/s |
+| I2C, 400 kHz (faster, as its highs are short) | 8 MS/s | 16 MS/s |
 | SPI, 1 MHz | 5 MS/s | 10 MS/s |
 | SPI, 8 MHz | 40 MS/s | 80 MS/s |
 | CAN, 500 kbps | 2.5 MS/s | 5 MS/s |
-| RGB LEDs (WS2812B; faster, as its highs are short) | 8 MS/s | 16 MS/s |
+| RGB LEDs (WS2812B; faster, as its highs are short) | 15 MS/s | 30 MS/s |
 
 [Sample rate: one signal, recorded at different speeds](../sampling-speed/README.md) shows one clock at five rates, from 1.25 to 25 times, one below the other.
 

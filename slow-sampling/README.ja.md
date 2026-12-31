@@ -50,11 +50,11 @@
 |---|---|---|
 | UART 115200 bps | 0.6 MS/s | 1.2 MS/s |
 | I2C 100 kHz | 0.5 MS/s | 1 MS/s |
-| I2C 400 kHz（High が短いので、速め） | 4 MS/s | 8 MS/s |
+| I2C 400 kHz（High が短いので、速め） | 8 MS/s | 16 MS/s |
 | SPI 1 MHz | 5 MS/s | 10 MS/s |
 | SPI 8 MHz | 40 MS/s | 80 MS/s |
 | CAN 500 kbps | 2.5 MS/s | 5 MS/s |
-| RGB LED（WS2812B。High が短いので、速め） | 8 MS/s | 16 MS/s |
+| RGB LED（WS2812B。High が短いので、速め） | 15 MS/s | 30 MS/s |
 
 同じクロックを 1.25 倍から 25 倍まで 5 つの速さで取り、縦に並べて比べたものが、[サンプリング速度: 同じ信号を、違う速さで取ると](../sampling-speed/README.ja.md)にあります。
 

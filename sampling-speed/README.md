@@ -81,9 +81,9 @@ It depends on what you want to see.
 | UART, 115200 bps | one bit, 8.7 µs | 0.6 MS/s | 1.2 MS/s |
 | UART, 921600 bps | one bit, 1.1 µs | 5 MS/s | 10 MS/s |
 | CAN, 500 kbps | one bit, 2 µs | 2.5 MS/s | 5 MS/s |
-| RGB LEDs (WS2812B) | the short high, 0.35 µs (*) | 8 MS/s | 16 MS/s |
+| RGB LEDs (WS2812B) | the short high, 0.35 µs (*) | 15 MS/s | 30 MS/s |
 | I2C, 100 kHz | the clock, 100 kHz | 0.5 MS/s | 1 MS/s |
-| I2C, 400 kHz | a high of about 0.6 µs (*) | 4 MS/s | 8 MS/s |
+| I2C, 400 kHz | a high of about 0.6 µs (*) | 8 MS/s | 16 MS/s |
 | SPI, 1 MHz | the clock, 1 MHz | 5 MS/s | 10 MS/s |
 | SPI, 8 MHz | the clock, 8 MHz | 40 MS/s | 80 MS/s |
 | SPI, 20 MHz | the clock, 20 MHz | 100 MS/s | 200 MS/s |
